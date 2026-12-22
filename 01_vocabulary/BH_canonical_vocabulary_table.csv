@@ -1,0 +1,4049 @@
+shapes,length,auto_tier,verdict
+Circle + Square,2,WEAK,CUT
+Circle + Rhombus,2,STRONG,KEEP
+Circle + Hexagon,2,WEAK,CUT
+Circle + Tri-Up,2,STRONG,KEEP
+Circle + Tri-Right,2,STRONG,KEEP
+Circle + Tri-Inv,2,STRONG,KEEP
+Circle + Tri-Left,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Circle + H-Line,2,STRONG,KEEP
+Circle + F-Slash,2,STRONG,KEEP
+Circle + B-Slash,2,STRONG,KEEP
+Circle + V-Line,2,STRONG,KEEP
+Circle + Dot,2,STRONG,KEEP
+Circle + Infinity,2,STRONG,KEEP
+Circle + Wave,2,STRONG,KEEP
+Circle + Spiral,2,STRONG,KEEP
+Square + Circle,2,WEAK,CUT
+Square + Rhombus,2,STRONG,KEEP
+Square + Hexagon,2,WEAK,CUT
+Square + Tri-Up,2,STRONG,KEEP
+Square + Tri-Right,2,STRONG,KEEP
+Square + Tri-Inv,2,STRONG,KEEP
+Square + Tri-Left,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Square + H-Line,2,STRONG,KEEP
+Square + F-Slash,2,STRONG,KEEP
+Square + B-Slash,2,STRONG,KEEP
+Square + V-Line,2,STRONG,KEEP
+Square + Dot,2,STRONG,KEEP
+Square + Infinity,2,STRONG,KEEP
+Square + Wave,2,STRONG,KEEP
+Square + Spiral,2,STRONG,KEEP
+Rhombus + Circle,2,STRONG,KEEP
+Rhombus + Square,2,STRONG,KEEP
+Rhombus + Hexagon,2,STRONG,KEEP
+Rhombus + Tri-Up,2,STRONG,KEEP
+Rhombus + Tri-Right,2,STRONG,KEEP
+Rhombus + Tri-Inv,2,STRONG,KEEP
+Rhombus + Tri-Left,2,STRONG,KEEP
+Rhombus + H-Line,2,STRONG,KEEP
+Rhombus + F-Slash,2,STRONG,KEEP
+Rhombus + B-Slash,2,STRONG,KEEP
+Rhombus + V-Line,2,STRONG,KEEP
+Rhombus + Dot,2,STRONG,KEEP
+Rhombus + Infinity,2,STRONG,KEEP
+Rhombus + Wave,2,STRONG,KEEP
+Rhombus + Spiral,2,STRONG,KEEP
+Hexagon + Circle,2,WEAK,CUT
+Hexagon + Square,2,WEAK,CUT
+Hexagon + Rhombus,2,STRONG,KEEP
+Hexagon + Tri-Up,2,STRONG,KEEP
+Hexagon + Tri-Right,2,STRONG,KEEP
+Hexagon + Tri-Inv,2,STRONG,KEEP
+Hexagon + Tri-Left,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Hexagon + H-Line,2,STRONG,KEEP
+Hexagon + F-Slash,2,STRONG,KEEP
+Hexagon + B-Slash,2,STRONG,KEEP
+Hexagon + V-Line,2,STRONG,KEEP
+Hexagon + Dot,2,STRONG,KEEP
+Hexagon + Infinity,2,STRONG,KEEP
+Hexagon + Wave,2,STRONG,KEEP
+Hexagon + Spiral,2,STRONG,KEEP
+Tri-Up + Circle,2,STRONG,KEEP
+Tri-Up + Square,2,STRONG,KEEP
+Tri-Up + Rhombus,2,STRONG,KEEP
+Tri-Up + Hexagon,2,STRONG,KEEP
+Tri-Up + Tri-Right,2,NEUTRAL,CUT
+Tri-Up + Tri-Inv,2,RESERVE,RESERVE
+Tri-Up + Tri-Left,2,NEUTRAL,CUT
+Tri-Up + H-Line,2,STRONG,KEEP
+Tri-Up + F-Slash,2,STRONG,KEEP
+Tri-Up + B-Slash,2,STRONG,KEEP
+Tri-Up + V-Line,2,STRONG,KEEP
+Tri-Up + Dot,2,STRONG,KEEP
+Tri-Up + Infinity,2,STRONG,KEEP
+Tri-Up + Wave,2,STRONG,KEEP
+Tri-Up + Spiral,2,STRONG,KEEP
+Tri-Right + Circle,2,STRONG,KEEP
+Tri-Right + Square,2,STRONG,KEEP
+Tri-Right + Rhombus,2,STRONG,KEEP
+Tri-Right + Hexagon,2,STRONG,KEEP
+Tri-Right + Tri-Up,2,NEUTRAL,CUT
+Tri-Right + Tri-Inv,2,NEUTRAL,CUT
+Tri-Right + Tri-Left,2,RESERVE,RESERVE
+Tri-Right + H-Line,2,STRONG,KEEP
+Tri-Right + F-Slash,2,STRONG,KEEP
+Tri-Right + B-Slash,2,STRONG,KEEP
+Tri-Right + V-Line,2,STRONG,KEEP
+Tri-Right + Dot,2,STRONG,KEEP
+Tri-Right + Infinity,2,STRONG,KEEP
+Tri-Right + Wave,2,STRONG,KEEP
+Tri-Right + Spiral,2,STRONG,KEEP
+Tri-Inv + Circle,2,STRONG,KEEP
+Tri-Inv + Square,2,STRONG,KEEP
+Tri-Inv + Rhombus,2,STRONG,KEEP
+Tri-Inv + Hexagon,2,STRONG,KEEP
+Tri-Inv + Tri-Up,2,RESERVE,RESERVE
+Tri-Inv + Tri-Right,2,NEUTRAL,CUT
+Tri-Inv + Tri-Left,2,NEUTRAL,CUT
+Tri-Inv + H-Line,2,STRONG,KEEP
+Tri-Inv + F-Slash,2,STRONG,KEEP
+Tri-Inv + B-Slash,2,STRONG,KEEP
+Tri-Inv + V-Line,2,STRONG,KEEP
+Tri-Inv + Dot,2,STRONG,KEEP
+Tri-Inv + Infinity,2,STRONG,KEEP
+Tri-Inv + Wave,2,STRONG,KEEP
+Tri-Inv + Spiral,2,STRONG,KEEP
+Tri-Left + Circle,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Tri-Left + Square,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Tri-Left + Rhombus,2,STRONG,KEEP
+Tri-Left + Hexagon,2,STRONG,CUT (manual: redundant w/ Right Bracket)
+Tri-Left + Tri-Up,2,NEUTRAL,CUT
+Tri-Left + Tri-Right,2,RESERVE,RESERVE
+Tri-Left + Tri-Inv,2,NEUTRAL,CUT
+Tri-Left + H-Line,2,STRONG,KEEP
+Tri-Left + F-Slash,2,STRONG,KEEP
+Tri-Left + B-Slash,2,STRONG,KEEP
+Tri-Left + V-Line,2,STRONG,KEEP
+Tri-Left + Dot,2,STRONG,KEEP
+Tri-Left + Infinity,2,STRONG,KEEP
+Tri-Left + Wave,2,STRONG,KEEP
+Tri-Left + Spiral,2,STRONG,KEEP
+H-Line + Circle,2,STRONG,KEEP
+H-Line + Square,2,STRONG,KEEP
+H-Line + Rhombus,2,STRONG,KEEP
+H-Line + Hexagon,2,STRONG,KEEP
+H-Line + Tri-Up,2,STRONG,KEEP
+H-Line + Tri-Right,2,STRONG,KEEP
+H-Line + Tri-Inv,2,STRONG,KEEP
+H-Line + Tri-Left,2,STRONG,KEEP
+H-Line + F-Slash,2,STRONG,KEEP
+H-Line + B-Slash,2,STRONG,KEEP
+H-Line + V-Line,2,WEAK,CUT
+H-Line + Dot,2,STRONG,KEEP
+H-Line + Infinity,2,STRONG,KEEP
+H-Line + Wave,2,STRONG,KEEP
+H-Line + Spiral,2,STRONG,KEEP
+F-Slash + Circle,2,STRONG,KEEP
+F-Slash + Square,2,STRONG,KEEP
+F-Slash + Rhombus,2,STRONG,KEEP
+F-Slash + Hexagon,2,STRONG,KEEP
+F-Slash + Tri-Up,2,STRONG,KEEP
+F-Slash + Tri-Right,2,STRONG,KEEP
+F-Slash + Tri-Inv,2,STRONG,KEEP
+F-Slash + Tri-Left,2,STRONG,KEEP
+F-Slash + H-Line,2,STRONG,KEEP
+F-Slash + B-Slash,2,RESERVE,RESERVE
+F-Slash + V-Line,2,STRONG,KEEP
+F-Slash + Dot,2,STRONG,KEEP
+F-Slash + Infinity,2,STRONG,KEEP
+F-Slash + Wave,2,STRONG,KEEP
+F-Slash + Spiral,2,STRONG,KEEP
+B-Slash + Circle,2,STRONG,KEEP
+B-Slash + Square,2,STRONG,KEEP
+B-Slash + Rhombus,2,STRONG,KEEP
+B-Slash + Hexagon,2,STRONG,KEEP
+B-Slash + Tri-Up,2,STRONG,KEEP
+B-Slash + Tri-Right,2,STRONG,KEEP
+B-Slash + Tri-Inv,2,STRONG,KEEP
+B-Slash + Tri-Left,2,STRONG,KEEP
+B-Slash + H-Line,2,STRONG,KEEP
+B-Slash + F-Slash,2,RESERVE,RESERVE
+B-Slash + V-Line,2,STRONG,KEEP
+B-Slash + Dot,2,STRONG,KEEP
+B-Slash + Infinity,2,STRONG,KEEP
+B-Slash + Wave,2,STRONG,KEEP
+B-Slash + Spiral,2,STRONG,KEEP
+V-Line + Circle,2,STRONG,KEEP
+V-Line + Square,2,STRONG,KEEP
+V-Line + Rhombus,2,STRONG,KEEP
+V-Line + Hexagon,2,STRONG,KEEP
+V-Line + Tri-Up,2,STRONG,KEEP
+V-Line + Tri-Right,2,STRONG,KEEP
+V-Line + Tri-Inv,2,STRONG,KEEP
+V-Line + Tri-Left,2,STRONG,KEEP
+V-Line + H-Line,2,WEAK,CUT
+V-Line + F-Slash,2,STRONG,KEEP
+V-Line + B-Slash,2,STRONG,KEEP
+V-Line + Dot,2,STRONG,KEEP
+V-Line + Infinity,2,STRONG,KEEP
+V-Line + Wave,2,STRONG,KEEP
+V-Line + Spiral,2,STRONG,KEEP
+Dot + Circle,2,STRONG,KEEP
+Dot + Square,2,STRONG,KEEP
+Dot + Rhombus,2,STRONG,KEEP
+Dot + Hexagon,2,STRONG,KEEP
+Dot + Tri-Up,2,STRONG,KEEP
+Dot + Tri-Right,2,STRONG,KEEP
+Dot + Tri-Inv,2,STRONG,KEEP
+Dot + Tri-Left,2,STRONG,KEEP
+Dot + H-Line,2,STRONG,KEEP
+Dot + F-Slash,2,STRONG,KEEP
+Dot + B-Slash,2,STRONG,KEEP
+Dot + V-Line,2,STRONG,KEEP
+Dot + Infinity,2,STRONG,KEEP
+Dot + Wave,2,STRONG,KEEP
+Dot + Spiral,2,STRONG,KEEP
+Infinity + Circle,2,STRONG,KEEP
+Infinity + Square,2,STRONG,KEEP
+Infinity + Rhombus,2,STRONG,KEEP
+Infinity + Hexagon,2,STRONG,KEEP
+Infinity + Tri-Up,2,STRONG,KEEP
+Infinity + Tri-Right,2,STRONG,KEEP
+Infinity + Tri-Inv,2,STRONG,KEEP
+Infinity + Tri-Left,2,STRONG,KEEP
+Infinity + H-Line,2,STRONG,KEEP
+Infinity + F-Slash,2,STRONG,KEEP
+Infinity + B-Slash,2,STRONG,KEEP
+Infinity + V-Line,2,STRONG,KEEP
+Infinity + Dot,2,STRONG,KEEP
+Infinity + Wave,2,STRONG,KEEP
+Infinity + Spiral,2,STRONG,KEEP
+Wave + Circle,2,STRONG,KEEP
+Wave + Square,2,STRONG,KEEP
+Wave + Rhombus,2,STRONG,KEEP
+Wave + Hexagon,2,STRONG,KEEP
+Wave + Tri-Up,2,STRONG,KEEP
+Wave + Tri-Right,2,STRONG,KEEP
+Wave + Tri-Inv,2,STRONG,KEEP
+Wave + Tri-Left,2,STRONG,KEEP
+Wave + H-Line,2,STRONG,KEEP
+Wave + F-Slash,2,STRONG,KEEP
+Wave + B-Slash,2,STRONG,KEEP
+Wave + V-Line,2,STRONG,KEEP
+Wave + Dot,2,STRONG,KEEP
+Wave + Infinity,2,STRONG,KEEP
+Wave + Spiral,2,STRONG,KEEP
+Spiral + Circle,2,STRONG,KEEP
+Spiral + Square,2,STRONG,KEEP
+Spiral + Rhombus,2,STRONG,KEEP
+Spiral + Hexagon,2,STRONG,KEEP
+Spiral + Tri-Up,2,STRONG,KEEP
+Spiral + Tri-Right,2,STRONG,KEEP
+Spiral + Tri-Inv,2,STRONG,KEEP
+Spiral + Tri-Left,2,STRONG,KEEP
+Spiral + H-Line,2,STRONG,KEEP
+Spiral + F-Slash,2,STRONG,KEEP
+Spiral + B-Slash,2,STRONG,KEEP
+Spiral + V-Line,2,STRONG,KEEP
+Spiral + Dot,2,STRONG,KEEP
+Spiral + Infinity,2,STRONG,KEEP
+Spiral + Wave,2,STRONG,KEEP
+Circle + Square + Rhombus,3,WEAK,CUT
+Circle + Square + Hexagon,3,WEAK,CUT
+Circle + Square + Tri-Up,3,WEAK,CUT
+Circle + Square + Tri-Right,3,WEAK,CUT
+Circle + Square + Tri-Inv,3,WEAK,CUT
+Circle + Square + Tri-Left,3,WEAK,CUT
+Circle + Square + H-Line,3,WEAK,CUT
+Circle + Square + F-Slash,3,WEAK,CUT
+Circle + Square + B-Slash,3,WEAK,CUT
+Circle + Square + V-Line,3,WEAK,CUT
+Circle + Square + Dot,3,WEAK,CUT
+Circle + Square + Infinity,3,WEAK,CUT
+Circle + Square + Wave,3,WEAK,CUT
+Circle + Square + Spiral,3,WEAK,CUT
+Circle + Rhombus + Square,3,WEAK,CUT
+Circle + Rhombus + Hexagon,3,WEAK,CUT
+Circle + Rhombus + Tri-Up,3,STRONG,KEEP
+Circle + Rhombus + Tri-Right,3,STRONG,KEEP
+Circle + Rhombus + Tri-Inv,3,STRONG,KEEP
+Circle + Rhombus + Tri-Left,3,STRONG,KEEP
+Circle + Rhombus + H-Line,3,STRONG,KEEP
+Circle + Rhombus + F-Slash,3,STRONG,KEEP
+Circle + Rhombus + B-Slash,3,STRONG,KEEP
+Circle + Rhombus + V-Line,3,STRONG,KEEP
+Circle + Rhombus + Dot,3,STRONG,KEEP
+Circle + Rhombus + Infinity,3,STRONG,KEEP
+Circle + Rhombus + Wave,3,STRONG,KEEP
+Circle + Rhombus + Spiral,3,STRONG,KEEP
+Circle + Hexagon + Square,3,WEAK,CUT
+Circle + Hexagon + Rhombus,3,WEAK,CUT
+Circle + Hexagon + Tri-Up,3,WEAK,CUT
+Circle + Hexagon + Tri-Right,3,WEAK,CUT
+Circle + Hexagon + Tri-Inv,3,WEAK,CUT
+Circle + Hexagon + Tri-Left,3,WEAK,CUT
+Circle + Hexagon + H-Line,3,WEAK,CUT
+Circle + Hexagon + F-Slash,3,WEAK,CUT
+Circle + Hexagon + B-Slash,3,WEAK,CUT
+Circle + Hexagon + V-Line,3,WEAK,CUT
+Circle + Hexagon + Dot,3,WEAK,CUT
+Circle + Hexagon + Infinity,3,WEAK,CUT
+Circle + Hexagon + Wave,3,WEAK,CUT
+Circle + Hexagon + Spiral,3,WEAK,CUT
+Circle + Tri-Up + Square,3,WEAK,CUT
+Circle + Tri-Up + Rhombus,3,STRONG,KEEP
+Circle + Tri-Up + Hexagon,3,WEAK,CUT
+Circle + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Circle + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Circle + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Circle + Tri-Up + H-Line,3,STRONG,KEEP
+Circle + Tri-Up + F-Slash,3,STRONG,KEEP
+Circle + Tri-Up + B-Slash,3,STRONG,KEEP
+Circle + Tri-Up + V-Line,3,STRONG,KEEP
+Circle + Tri-Up + Dot,3,STRONG,KEEP
+Circle + Tri-Up + Infinity,3,STRONG,KEEP
+Circle + Tri-Up + Wave,3,STRONG,KEEP
+Circle + Tri-Up + Spiral,3,STRONG,KEEP
+Circle + Tri-Right + Square,3,WEAK,CUT
+Circle + Tri-Right + Rhombus,3,STRONG,KEEP
+Circle + Tri-Right + Hexagon,3,WEAK,CUT
+Circle + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Circle + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Circle + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Circle + Tri-Right + H-Line,3,STRONG,KEEP
+Circle + Tri-Right + F-Slash,3,STRONG,KEEP
+Circle + Tri-Right + B-Slash,3,STRONG,KEEP
+Circle + Tri-Right + V-Line,3,STRONG,KEEP
+Circle + Tri-Right + Dot,3,STRONG,KEEP
+Circle + Tri-Right + Infinity,3,STRONG,KEEP
+Circle + Tri-Right + Wave,3,STRONG,KEEP
+Circle + Tri-Right + Spiral,3,STRONG,KEEP
+Circle + Tri-Inv + Square,3,WEAK,CUT
+Circle + Tri-Inv + Rhombus,3,STRONG,KEEP
+Circle + Tri-Inv + Hexagon,3,WEAK,CUT
+Circle + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Circle + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Circle + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Circle + Tri-Inv + H-Line,3,STRONG,KEEP
+Circle + Tri-Inv + F-Slash,3,STRONG,KEEP
+Circle + Tri-Inv + B-Slash,3,STRONG,KEEP
+Circle + Tri-Inv + V-Line,3,STRONG,KEEP
+Circle + Tri-Inv + Dot,3,STRONG,KEEP
+Circle + Tri-Inv + Infinity,3,STRONG,KEEP
+Circle + Tri-Inv + Wave,3,STRONG,KEEP
+Circle + Tri-Inv + Spiral,3,STRONG,KEEP
+Circle + Tri-Left + Square,3,WEAK,CUT
+Circle + Tri-Left + Rhombus,3,STRONG,KEEP
+Circle + Tri-Left + Hexagon,3,WEAK,CUT
+Circle + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Circle + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Circle + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Circle + Tri-Left + H-Line,3,STRONG,KEEP
+Circle + Tri-Left + F-Slash,3,STRONG,KEEP
+Circle + Tri-Left + B-Slash,3,STRONG,KEEP
+Circle + Tri-Left + V-Line,3,STRONG,KEEP
+Circle + Tri-Left + Dot,3,STRONG,KEEP
+Circle + Tri-Left + Infinity,3,STRONG,KEEP
+Circle + Tri-Left + Wave,3,STRONG,KEEP
+Circle + Tri-Left + Spiral,3,STRONG,KEEP
+Circle + H-Line + Square,3,WEAK,CUT
+Circle + H-Line + Rhombus,3,STRONG,KEEP
+Circle + H-Line + Hexagon,3,WEAK,CUT
+Circle + H-Line + Tri-Up,3,STRONG,KEEP
+Circle + H-Line + Tri-Right,3,STRONG,KEEP
+Circle + H-Line + Tri-Inv,3,STRONG,KEEP
+Circle + H-Line + Tri-Left,3,STRONG,KEEP
+Circle + H-Line + F-Slash,3,STRONG,KEEP
+Circle + H-Line + B-Slash,3,STRONG,KEEP
+Circle + H-Line + V-Line,3,WEAK,CUT
+Circle + H-Line + Dot,3,STRONG,KEEP
+Circle + H-Line + Infinity,3,STRONG,KEEP
+Circle + H-Line + Wave,3,STRONG,KEEP
+Circle + H-Line + Spiral,3,STRONG,KEEP
+Circle + F-Slash + Square,3,WEAK,CUT
+Circle + F-Slash + Rhombus,3,STRONG,KEEP
+Circle + F-Slash + Hexagon,3,WEAK,CUT
+Circle + F-Slash + Tri-Up,3,STRONG,KEEP
+Circle + F-Slash + Tri-Right,3,STRONG,KEEP
+Circle + F-Slash + Tri-Inv,3,STRONG,KEEP
+Circle + F-Slash + Tri-Left,3,STRONG,KEEP
+Circle + F-Slash + H-Line,3,STRONG,KEEP
+Circle + F-Slash + B-Slash,3,RESERVE,RESERVE
+Circle + F-Slash + V-Line,3,STRONG,KEEP
+Circle + F-Slash + Dot,3,STRONG,KEEP
+Circle + F-Slash + Infinity,3,STRONG,KEEP
+Circle + F-Slash + Wave,3,STRONG,KEEP
+Circle + F-Slash + Spiral,3,STRONG,KEEP
+Circle + B-Slash + Square,3,WEAK,CUT
+Circle + B-Slash + Rhombus,3,STRONG,KEEP
+Circle + B-Slash + Hexagon,3,WEAK,CUT
+Circle + B-Slash + Tri-Up,3,STRONG,KEEP
+Circle + B-Slash + Tri-Right,3,STRONG,KEEP
+Circle + B-Slash + Tri-Inv,3,STRONG,KEEP
+Circle + B-Slash + Tri-Left,3,STRONG,KEEP
+Circle + B-Slash + H-Line,3,STRONG,KEEP
+Circle + B-Slash + F-Slash,3,RESERVE,RESERVE
+Circle + B-Slash + V-Line,3,STRONG,KEEP
+Circle + B-Slash + Dot,3,STRONG,KEEP
+Circle + B-Slash + Infinity,3,STRONG,KEEP
+Circle + B-Slash + Wave,3,STRONG,KEEP
+Circle + B-Slash + Spiral,3,STRONG,KEEP
+Circle + V-Line + Square,3,WEAK,CUT
+Circle + V-Line + Rhombus,3,STRONG,KEEP
+Circle + V-Line + Hexagon,3,WEAK,CUT
+Circle + V-Line + Tri-Up,3,STRONG,KEEP
+Circle + V-Line + Tri-Right,3,STRONG,KEEP
+Circle + V-Line + Tri-Inv,3,STRONG,KEEP
+Circle + V-Line + Tri-Left,3,STRONG,KEEP
+Circle + V-Line + H-Line,3,WEAK,CUT
+Circle + V-Line + F-Slash,3,STRONG,KEEP
+Circle + V-Line + B-Slash,3,STRONG,KEEP
+Circle + V-Line + Dot,3,STRONG,KEEP
+Circle + V-Line + Infinity,3,STRONG,KEEP
+Circle + V-Line + Wave,3,STRONG,KEEP
+Circle + V-Line + Spiral,3,STRONG,KEEP
+Circle + Dot + Square,3,WEAK,CUT
+Circle + Dot + Rhombus,3,STRONG,KEEP
+Circle + Dot + Hexagon,3,WEAK,CUT
+Circle + Dot + Tri-Up,3,STRONG,KEEP
+Circle + Dot + Tri-Right,3,STRONG,KEEP
+Circle + Dot + Tri-Inv,3,STRONG,KEEP
+Circle + Dot + Tri-Left,3,STRONG,KEEP
+Circle + Dot + H-Line,3,STRONG,KEEP
+Circle + Dot + F-Slash,3,STRONG,KEEP
+Circle + Dot + B-Slash,3,STRONG,KEEP
+Circle + Dot + V-Line,3,STRONG,KEEP
+Circle + Dot + Infinity,3,STRONG,KEEP
+Circle + Dot + Wave,3,STRONG,KEEP
+Circle + Dot + Spiral,3,STRONG,KEEP
+Circle + Infinity + Square,3,WEAK,CUT
+Circle + Infinity + Rhombus,3,STRONG,KEEP
+Circle + Infinity + Hexagon,3,WEAK,CUT
+Circle + Infinity + Tri-Up,3,STRONG,KEEP
+Circle + Infinity + Tri-Right,3,STRONG,KEEP
+Circle + Infinity + Tri-Inv,3,STRONG,KEEP
+Circle + Infinity + Tri-Left,3,STRONG,KEEP
+Circle + Infinity + H-Line,3,STRONG,KEEP
+Circle + Infinity + F-Slash,3,STRONG,KEEP
+Circle + Infinity + B-Slash,3,STRONG,KEEP
+Circle + Infinity + V-Line,3,STRONG,KEEP
+Circle + Infinity + Dot,3,STRONG,KEEP
+Circle + Infinity + Wave,3,STRONG,KEEP
+Circle + Infinity + Spiral,3,STRONG,KEEP
+Circle + Wave + Square,3,WEAK,CUT
+Circle + Wave + Rhombus,3,STRONG,KEEP
+Circle + Wave + Hexagon,3,WEAK,CUT
+Circle + Wave + Tri-Up,3,STRONG,KEEP
+Circle + Wave + Tri-Right,3,STRONG,KEEP
+Circle + Wave + Tri-Inv,3,STRONG,KEEP
+Circle + Wave + Tri-Left,3,STRONG,KEEP
+Circle + Wave + H-Line,3,STRONG,KEEP
+Circle + Wave + F-Slash,3,STRONG,KEEP
+Circle + Wave + B-Slash,3,STRONG,KEEP
+Circle + Wave + V-Line,3,STRONG,KEEP
+Circle + Wave + Dot,3,STRONG,KEEP
+Circle + Wave + Infinity,3,STRONG,KEEP
+Circle + Wave + Spiral,3,STRONG,KEEP
+Circle + Spiral + Square,3,WEAK,CUT
+Circle + Spiral + Rhombus,3,STRONG,KEEP
+Circle + Spiral + Hexagon,3,WEAK,CUT
+Circle + Spiral + Tri-Up,3,STRONG,KEEP
+Circle + Spiral + Tri-Right,3,STRONG,KEEP
+Circle + Spiral + Tri-Inv,3,STRONG,KEEP
+Circle + Spiral + Tri-Left,3,STRONG,KEEP
+Circle + Spiral + H-Line,3,STRONG,KEEP
+Circle + Spiral + F-Slash,3,STRONG,KEEP
+Circle + Spiral + B-Slash,3,STRONG,KEEP
+Circle + Spiral + V-Line,3,STRONG,KEEP
+Circle + Spiral + Dot,3,STRONG,KEEP
+Circle + Spiral + Infinity,3,STRONG,KEEP
+Circle + Spiral + Wave,3,STRONG,KEEP
+Square + Circle + Rhombus,3,WEAK,CUT
+Square + Circle + Hexagon,3,WEAK,CUT
+Square + Circle + Tri-Up,3,WEAK,CUT
+Square + Circle + Tri-Right,3,WEAK,CUT
+Square + Circle + Tri-Inv,3,WEAK,CUT
+Square + Circle + Tri-Left,3,WEAK,CUT
+Square + Circle + H-Line,3,WEAK,CUT
+Square + Circle + F-Slash,3,WEAK,CUT
+Square + Circle + B-Slash,3,WEAK,CUT
+Square + Circle + V-Line,3,WEAK,CUT
+Square + Circle + Dot,3,WEAK,CUT
+Square + Circle + Infinity,3,WEAK,CUT
+Square + Circle + Wave,3,WEAK,CUT
+Square + Circle + Spiral,3,WEAK,CUT
+Square + Rhombus + Circle,3,WEAK,CUT
+Square + Rhombus + Hexagon,3,WEAK,CUT
+Square + Rhombus + Tri-Up,3,STRONG,KEEP
+Square + Rhombus + Tri-Right,3,STRONG,KEEP
+Square + Rhombus + Tri-Inv,3,STRONG,KEEP
+Square + Rhombus + Tri-Left,3,STRONG,KEEP
+Square + Rhombus + H-Line,3,STRONG,KEEP
+Square + Rhombus + F-Slash,3,STRONG,KEEP
+Square + Rhombus + B-Slash,3,STRONG,KEEP
+Square + Rhombus + V-Line,3,STRONG,KEEP
+Square + Rhombus + Dot,3,STRONG,KEEP
+Square + Rhombus + Infinity,3,STRONG,KEEP
+Square + Rhombus + Wave,3,STRONG,KEEP
+Square + Rhombus + Spiral,3,STRONG,KEEP
+Square + Hexagon + Circle,3,WEAK,CUT
+Square + Hexagon + Rhombus,3,WEAK,CUT
+Square + Hexagon + Tri-Up,3,WEAK,CUT
+Square + Hexagon + Tri-Right,3,WEAK,CUT
+Square + Hexagon + Tri-Inv,3,WEAK,CUT
+Square + Hexagon + Tri-Left,3,WEAK,CUT
+Square + Hexagon + H-Line,3,WEAK,CUT
+Square + Hexagon + F-Slash,3,WEAK,CUT
+Square + Hexagon + B-Slash,3,WEAK,CUT
+Square + Hexagon + V-Line,3,WEAK,CUT
+Square + Hexagon + Dot,3,WEAK,CUT
+Square + Hexagon + Infinity,3,WEAK,CUT
+Square + Hexagon + Wave,3,WEAK,CUT
+Square + Hexagon + Spiral,3,WEAK,CUT
+Square + Tri-Up + Circle,3,WEAK,CUT
+Square + Tri-Up + Rhombus,3,STRONG,KEEP
+Square + Tri-Up + Hexagon,3,WEAK,CUT
+Square + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Square + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Square + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Square + Tri-Up + H-Line,3,STRONG,KEEP
+Square + Tri-Up + F-Slash,3,STRONG,KEEP
+Square + Tri-Up + B-Slash,3,STRONG,KEEP
+Square + Tri-Up + V-Line,3,STRONG,KEEP
+Square + Tri-Up + Dot,3,STRONG,KEEP
+Square + Tri-Up + Infinity,3,STRONG,KEEP
+Square + Tri-Up + Wave,3,STRONG,KEEP
+Square + Tri-Up + Spiral,3,STRONG,KEEP
+Square + Tri-Right + Circle,3,WEAK,CUT
+Square + Tri-Right + Rhombus,3,STRONG,KEEP
+Square + Tri-Right + Hexagon,3,WEAK,CUT
+Square + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Square + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Square + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Square + Tri-Right + H-Line,3,STRONG,KEEP
+Square + Tri-Right + F-Slash,3,STRONG,KEEP
+Square + Tri-Right + B-Slash,3,STRONG,KEEP
+Square + Tri-Right + V-Line,3,STRONG,KEEP
+Square + Tri-Right + Dot,3,STRONG,KEEP
+Square + Tri-Right + Infinity,3,STRONG,KEEP
+Square + Tri-Right + Wave,3,STRONG,KEEP
+Square + Tri-Right + Spiral,3,STRONG,KEEP
+Square + Tri-Inv + Circle,3,WEAK,CUT
+Square + Tri-Inv + Rhombus,3,STRONG,KEEP
+Square + Tri-Inv + Hexagon,3,WEAK,CUT
+Square + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Square + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Square + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Square + Tri-Inv + H-Line,3,STRONG,KEEP
+Square + Tri-Inv + F-Slash,3,STRONG,KEEP
+Square + Tri-Inv + B-Slash,3,STRONG,KEEP
+Square + Tri-Inv + V-Line,3,STRONG,KEEP
+Square + Tri-Inv + Dot,3,STRONG,KEEP
+Square + Tri-Inv + Infinity,3,STRONG,KEEP
+Square + Tri-Inv + Wave,3,STRONG,KEEP
+Square + Tri-Inv + Spiral,3,STRONG,KEEP
+Square + Tri-Left + Circle,3,WEAK,CUT
+Square + Tri-Left + Rhombus,3,STRONG,KEEP
+Square + Tri-Left + Hexagon,3,WEAK,CUT
+Square + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Square + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Square + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Square + Tri-Left + H-Line,3,STRONG,KEEP
+Square + Tri-Left + F-Slash,3,STRONG,KEEP
+Square + Tri-Left + B-Slash,3,STRONG,KEEP
+Square + Tri-Left + V-Line,3,STRONG,KEEP
+Square + Tri-Left + Dot,3,STRONG,KEEP
+Square + Tri-Left + Infinity,3,STRONG,KEEP
+Square + Tri-Left + Wave,3,STRONG,KEEP
+Square + Tri-Left + Spiral,3,STRONG,KEEP
+Square + H-Line + Circle,3,WEAK,CUT
+Square + H-Line + Rhombus,3,STRONG,KEEP
+Square + H-Line + Hexagon,3,WEAK,CUT
+Square + H-Line + Tri-Up,3,STRONG,KEEP
+Square + H-Line + Tri-Right,3,STRONG,KEEP
+Square + H-Line + Tri-Inv,3,STRONG,KEEP
+Square + H-Line + Tri-Left,3,STRONG,KEEP
+Square + H-Line + F-Slash,3,STRONG,KEEP
+Square + H-Line + B-Slash,3,STRONG,KEEP
+Square + H-Line + V-Line,3,WEAK,CUT
+Square + H-Line + Dot,3,STRONG,KEEP
+Square + H-Line + Infinity,3,STRONG,KEEP
+Square + H-Line + Wave,3,STRONG,KEEP
+Square + H-Line + Spiral,3,STRONG,KEEP
+Square + F-Slash + Circle,3,WEAK,CUT
+Square + F-Slash + Rhombus,3,STRONG,KEEP
+Square + F-Slash + Hexagon,3,WEAK,CUT
+Square + F-Slash + Tri-Up,3,STRONG,KEEP
+Square + F-Slash + Tri-Right,3,STRONG,KEEP
+Square + F-Slash + Tri-Inv,3,STRONG,KEEP
+Square + F-Slash + Tri-Left,3,STRONG,KEEP
+Square + F-Slash + H-Line,3,STRONG,KEEP
+Square + F-Slash + B-Slash,3,RESERVE,RESERVE
+Square + F-Slash + V-Line,3,STRONG,KEEP
+Square + F-Slash + Dot,3,STRONG,KEEP
+Square + F-Slash + Infinity,3,STRONG,KEEP
+Square + F-Slash + Wave,3,STRONG,KEEP
+Square + F-Slash + Spiral,3,STRONG,KEEP
+Square + B-Slash + Circle,3,WEAK,CUT
+Square + B-Slash + Rhombus,3,STRONG,KEEP
+Square + B-Slash + Hexagon,3,WEAK,CUT
+Square + B-Slash + Tri-Up,3,STRONG,KEEP
+Square + B-Slash + Tri-Right,3,STRONG,KEEP
+Square + B-Slash + Tri-Inv,3,STRONG,KEEP
+Square + B-Slash + Tri-Left,3,STRONG,KEEP
+Square + B-Slash + H-Line,3,STRONG,KEEP
+Square + B-Slash + F-Slash,3,RESERVE,RESERVE
+Square + B-Slash + V-Line,3,STRONG,KEEP
+Square + B-Slash + Dot,3,STRONG,KEEP
+Square + B-Slash + Infinity,3,STRONG,KEEP
+Square + B-Slash + Wave,3,STRONG,KEEP
+Square + B-Slash + Spiral,3,STRONG,KEEP
+Square + V-Line + Circle,3,WEAK,CUT
+Square + V-Line + Rhombus,3,STRONG,KEEP
+Square + V-Line + Hexagon,3,WEAK,CUT
+Square + V-Line + Tri-Up,3,STRONG,KEEP
+Square + V-Line + Tri-Right,3,STRONG,KEEP
+Square + V-Line + Tri-Inv,3,STRONG,KEEP
+Square + V-Line + Tri-Left,3,STRONG,KEEP
+Square + V-Line + H-Line,3,WEAK,CUT
+Square + V-Line + F-Slash,3,STRONG,KEEP
+Square + V-Line + B-Slash,3,STRONG,KEEP
+Square + V-Line + Dot,3,STRONG,KEEP
+Square + V-Line + Infinity,3,STRONG,KEEP
+Square + V-Line + Wave,3,STRONG,KEEP
+Square + V-Line + Spiral,3,STRONG,KEEP
+Square + Dot + Circle,3,WEAK,CUT
+Square + Dot + Rhombus,3,STRONG,KEEP
+Square + Dot + Hexagon,3,WEAK,CUT
+Square + Dot + Tri-Up,3,STRONG,KEEP
+Square + Dot + Tri-Right,3,STRONG,KEEP
+Square + Dot + Tri-Inv,3,STRONG,KEEP
+Square + Dot + Tri-Left,3,STRONG,KEEP
+Square + Dot + H-Line,3,STRONG,KEEP
+Square + Dot + F-Slash,3,STRONG,KEEP
+Square + Dot + B-Slash,3,STRONG,KEEP
+Square + Dot + V-Line,3,STRONG,KEEP
+Square + Dot + Infinity,3,STRONG,KEEP
+Square + Dot + Wave,3,STRONG,KEEP
+Square + Dot + Spiral,3,STRONG,KEEP
+Square + Infinity + Circle,3,WEAK,CUT
+Square + Infinity + Rhombus,3,STRONG,KEEP
+Square + Infinity + Hexagon,3,WEAK,CUT
+Square + Infinity + Tri-Up,3,STRONG,KEEP
+Square + Infinity + Tri-Right,3,STRONG,KEEP
+Square + Infinity + Tri-Inv,3,STRONG,KEEP
+Square + Infinity + Tri-Left,3,STRONG,KEEP
+Square + Infinity + H-Line,3,STRONG,KEEP
+Square + Infinity + F-Slash,3,STRONG,KEEP
+Square + Infinity + B-Slash,3,STRONG,KEEP
+Square + Infinity + V-Line,3,STRONG,KEEP
+Square + Infinity + Dot,3,STRONG,KEEP
+Square + Infinity + Wave,3,STRONG,KEEP
+Square + Infinity + Spiral,3,STRONG,KEEP
+Square + Wave + Circle,3,WEAK,CUT
+Square + Wave + Rhombus,3,STRONG,KEEP
+Square + Wave + Hexagon,3,WEAK,CUT
+Square + Wave + Tri-Up,3,STRONG,KEEP
+Square + Wave + Tri-Right,3,STRONG,KEEP
+Square + Wave + Tri-Inv,3,STRONG,KEEP
+Square + Wave + Tri-Left,3,STRONG,KEEP
+Square + Wave + H-Line,3,STRONG,KEEP
+Square + Wave + F-Slash,3,STRONG,KEEP
+Square + Wave + B-Slash,3,STRONG,KEEP
+Square + Wave + V-Line,3,STRONG,KEEP
+Square + Wave + Dot,3,STRONG,KEEP
+Square + Wave + Infinity,3,STRONG,KEEP
+Square + Wave + Spiral,3,STRONG,KEEP
+Square + Spiral + Circle,3,WEAK,CUT
+Square + Spiral + Rhombus,3,STRONG,KEEP
+Square + Spiral + Hexagon,3,WEAK,CUT
+Square + Spiral + Tri-Up,3,STRONG,KEEP
+Square + Spiral + Tri-Right,3,STRONG,KEEP
+Square + Spiral + Tri-Inv,3,STRONG,KEEP
+Square + Spiral + Tri-Left,3,STRONG,KEEP
+Square + Spiral + H-Line,3,STRONG,KEEP
+Square + Spiral + F-Slash,3,STRONG,KEEP
+Square + Spiral + B-Slash,3,STRONG,KEEP
+Square + Spiral + V-Line,3,STRONG,KEEP
+Square + Spiral + Dot,3,STRONG,KEEP
+Square + Spiral + Infinity,3,STRONG,KEEP
+Square + Spiral + Wave,3,STRONG,KEEP
+Rhombus + Circle + Square,3,WEAK,CUT
+Rhombus + Circle + Hexagon,3,WEAK,CUT
+Rhombus + Circle + Tri-Up,3,STRONG,KEEP
+Rhombus + Circle + Tri-Right,3,STRONG,KEEP
+Rhombus + Circle + Tri-Inv,3,STRONG,KEEP
+Rhombus + Circle + Tri-Left,3,STRONG,KEEP
+Rhombus + Circle + H-Line,3,STRONG,KEEP
+Rhombus + Circle + F-Slash,3,STRONG,KEEP
+Rhombus + Circle + B-Slash,3,STRONG,KEEP
+Rhombus + Circle + V-Line,3,STRONG,KEEP
+Rhombus + Circle + Dot,3,STRONG,KEEP
+Rhombus + Circle + Infinity,3,STRONG,KEEP
+Rhombus + Circle + Wave,3,STRONG,KEEP
+Rhombus + Circle + Spiral,3,STRONG,KEEP
+Rhombus + Square + Circle,3,WEAK,CUT
+Rhombus + Square + Hexagon,3,WEAK,CUT
+Rhombus + Square + Tri-Up,3,STRONG,KEEP
+Rhombus + Square + Tri-Right,3,STRONG,KEEP
+Rhombus + Square + Tri-Inv,3,STRONG,KEEP
+Rhombus + Square + Tri-Left,3,STRONG,KEEP
+Rhombus + Square + H-Line,3,STRONG,KEEP
+Rhombus + Square + F-Slash,3,STRONG,KEEP
+Rhombus + Square + B-Slash,3,STRONG,KEEP
+Rhombus + Square + V-Line,3,STRONG,KEEP
+Rhombus + Square + Dot,3,STRONG,KEEP
+Rhombus + Square + Infinity,3,STRONG,KEEP
+Rhombus + Square + Wave,3,STRONG,KEEP
+Rhombus + Square + Spiral,3,STRONG,KEEP
+Rhombus + Hexagon + Circle,3,WEAK,CUT
+Rhombus + Hexagon + Square,3,WEAK,CUT
+Rhombus + Hexagon + Tri-Up,3,STRONG,KEEP
+Rhombus + Hexagon + Tri-Right,3,STRONG,KEEP
+Rhombus + Hexagon + Tri-Inv,3,STRONG,KEEP
+Rhombus + Hexagon + Tri-Left,3,STRONG,KEEP
+Rhombus + Hexagon + H-Line,3,STRONG,KEEP
+Rhombus + Hexagon + F-Slash,3,STRONG,KEEP
+Rhombus + Hexagon + B-Slash,3,STRONG,KEEP
+Rhombus + Hexagon + V-Line,3,STRONG,KEEP
+Rhombus + Hexagon + Dot,3,STRONG,KEEP
+Rhombus + Hexagon + Infinity,3,STRONG,KEEP
+Rhombus + Hexagon + Wave,3,STRONG,KEEP
+Rhombus + Hexagon + Spiral,3,STRONG,KEEP
+Rhombus + Tri-Up + Circle,3,STRONG,KEEP
+Rhombus + Tri-Up + Square,3,STRONG,KEEP
+Rhombus + Tri-Up + Hexagon,3,STRONG,KEEP
+Rhombus + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Rhombus + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Rhombus + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Rhombus + Tri-Up + H-Line,3,STRONG,KEEP
+Rhombus + Tri-Up + F-Slash,3,STRONG,KEEP
+Rhombus + Tri-Up + B-Slash,3,STRONG,KEEP
+Rhombus + Tri-Up + V-Line,3,STRONG,KEEP
+Rhombus + Tri-Up + Dot,3,STRONG,KEEP
+Rhombus + Tri-Up + Infinity,3,STRONG,KEEP
+Rhombus + Tri-Up + Wave,3,STRONG,KEEP
+Rhombus + Tri-Up + Spiral,3,STRONG,KEEP
+Rhombus + Tri-Right + Circle,3,STRONG,KEEP
+Rhombus + Tri-Right + Square,3,STRONG,KEEP
+Rhombus + Tri-Right + Hexagon,3,STRONG,KEEP
+Rhombus + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Rhombus + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Rhombus + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Rhombus + Tri-Right + H-Line,3,STRONG,KEEP
+Rhombus + Tri-Right + F-Slash,3,STRONG,KEEP
+Rhombus + Tri-Right + B-Slash,3,STRONG,KEEP
+Rhombus + Tri-Right + V-Line,3,STRONG,KEEP
+Rhombus + Tri-Right + Dot,3,STRONG,KEEP
+Rhombus + Tri-Right + Infinity,3,STRONG,KEEP
+Rhombus + Tri-Right + Wave,3,STRONG,KEEP
+Rhombus + Tri-Right + Spiral,3,STRONG,KEEP
+Rhombus + Tri-Inv + Circle,3,STRONG,KEEP
+Rhombus + Tri-Inv + Square,3,STRONG,KEEP
+Rhombus + Tri-Inv + Hexagon,3,STRONG,KEEP
+Rhombus + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Rhombus + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Rhombus + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Rhombus + Tri-Inv + H-Line,3,STRONG,KEEP
+Rhombus + Tri-Inv + F-Slash,3,STRONG,KEEP
+Rhombus + Tri-Inv + B-Slash,3,STRONG,KEEP
+Rhombus + Tri-Inv + V-Line,3,STRONG,KEEP
+Rhombus + Tri-Inv + Dot,3,STRONG,KEEP
+Rhombus + Tri-Inv + Infinity,3,STRONG,KEEP
+Rhombus + Tri-Inv + Wave,3,STRONG,KEEP
+Rhombus + Tri-Inv + Spiral,3,STRONG,KEEP
+Rhombus + Tri-Left + Circle,3,STRONG,KEEP
+Rhombus + Tri-Left + Square,3,STRONG,KEEP
+Rhombus + Tri-Left + Hexagon,3,STRONG,KEEP
+Rhombus + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Rhombus + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Rhombus + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Rhombus + Tri-Left + H-Line,3,STRONG,KEEP
+Rhombus + Tri-Left + F-Slash,3,STRONG,KEEP
+Rhombus + Tri-Left + B-Slash,3,STRONG,KEEP
+Rhombus + Tri-Left + V-Line,3,STRONG,KEEP
+Rhombus + Tri-Left + Dot,3,STRONG,KEEP
+Rhombus + Tri-Left + Infinity,3,STRONG,KEEP
+Rhombus + Tri-Left + Wave,3,STRONG,KEEP
+Rhombus + Tri-Left + Spiral,3,STRONG,KEEP
+Rhombus + H-Line + Circle,3,STRONG,KEEP
+Rhombus + H-Line + Square,3,STRONG,KEEP
+Rhombus + H-Line + Hexagon,3,STRONG,KEEP
+Rhombus + H-Line + Tri-Up,3,STRONG,KEEP
+Rhombus + H-Line + Tri-Right,3,STRONG,KEEP
+Rhombus + H-Line + Tri-Inv,3,STRONG,KEEP
+Rhombus + H-Line + Tri-Left,3,STRONG,KEEP
+Rhombus + H-Line + F-Slash,3,STRONG,KEEP
+Rhombus + H-Line + B-Slash,3,STRONG,KEEP
+Rhombus + H-Line + V-Line,3,WEAK,CUT
+Rhombus + H-Line + Dot,3,STRONG,KEEP
+Rhombus + H-Line + Infinity,3,STRONG,KEEP
+Rhombus + H-Line + Wave,3,STRONG,KEEP
+Rhombus + H-Line + Spiral,3,STRONG,KEEP
+Rhombus + F-Slash + Circle,3,STRONG,KEEP
+Rhombus + F-Slash + Square,3,STRONG,KEEP
+Rhombus + F-Slash + Hexagon,3,STRONG,KEEP
+Rhombus + F-Slash + Tri-Up,3,STRONG,KEEP
+Rhombus + F-Slash + Tri-Right,3,STRONG,KEEP
+Rhombus + F-Slash + Tri-Inv,3,STRONG,KEEP
+Rhombus + F-Slash + Tri-Left,3,STRONG,KEEP
+Rhombus + F-Slash + H-Line,3,STRONG,KEEP
+Rhombus + F-Slash + B-Slash,3,RESERVE,RESERVE
+Rhombus + F-Slash + V-Line,3,STRONG,KEEP
+Rhombus + F-Slash + Dot,3,STRONG,KEEP
+Rhombus + F-Slash + Infinity,3,STRONG,KEEP
+Rhombus + F-Slash + Wave,3,STRONG,KEEP
+Rhombus + F-Slash + Spiral,3,STRONG,KEEP
+Rhombus + B-Slash + Circle,3,STRONG,KEEP
+Rhombus + B-Slash + Square,3,STRONG,KEEP
+Rhombus + B-Slash + Hexagon,3,STRONG,KEEP
+Rhombus + B-Slash + Tri-Up,3,STRONG,KEEP
+Rhombus + B-Slash + Tri-Right,3,STRONG,KEEP
+Rhombus + B-Slash + Tri-Inv,3,STRONG,KEEP
+Rhombus + B-Slash + Tri-Left,3,STRONG,KEEP
+Rhombus + B-Slash + H-Line,3,STRONG,KEEP
+Rhombus + B-Slash + F-Slash,3,RESERVE,RESERVE
+Rhombus + B-Slash + V-Line,3,STRONG,KEEP
+Rhombus + B-Slash + Dot,3,STRONG,KEEP
+Rhombus + B-Slash + Infinity,3,STRONG,KEEP
+Rhombus + B-Slash + Wave,3,STRONG,KEEP
+Rhombus + B-Slash + Spiral,3,STRONG,KEEP
+Rhombus + V-Line + Circle,3,STRONG,KEEP
+Rhombus + V-Line + Square,3,STRONG,KEEP
+Rhombus + V-Line + Hexagon,3,STRONG,KEEP
+Rhombus + V-Line + Tri-Up,3,STRONG,KEEP
+Rhombus + V-Line + Tri-Right,3,STRONG,KEEP
+Rhombus + V-Line + Tri-Inv,3,STRONG,KEEP
+Rhombus + V-Line + Tri-Left,3,STRONG,KEEP
+Rhombus + V-Line + H-Line,3,WEAK,CUT
+Rhombus + V-Line + F-Slash,3,STRONG,KEEP
+Rhombus + V-Line + B-Slash,3,STRONG,KEEP
+Rhombus + V-Line + Dot,3,STRONG,KEEP
+Rhombus + V-Line + Infinity,3,STRONG,KEEP
+Rhombus + V-Line + Wave,3,STRONG,KEEP
+Rhombus + V-Line + Spiral,3,STRONG,KEEP
+Rhombus + Dot + Circle,3,STRONG,KEEP
+Rhombus + Dot + Square,3,STRONG,KEEP
+Rhombus + Dot + Hexagon,3,STRONG,KEEP
+Rhombus + Dot + Tri-Up,3,STRONG,KEEP
+Rhombus + Dot + Tri-Right,3,STRONG,KEEP
+Rhombus + Dot + Tri-Inv,3,STRONG,KEEP
+Rhombus + Dot + Tri-Left,3,STRONG,KEEP
+Rhombus + Dot + H-Line,3,STRONG,KEEP
+Rhombus + Dot + F-Slash,3,STRONG,KEEP
+Rhombus + Dot + B-Slash,3,STRONG,KEEP
+Rhombus + Dot + V-Line,3,STRONG,KEEP
+Rhombus + Dot + Infinity,3,STRONG,KEEP
+Rhombus + Dot + Wave,3,STRONG,KEEP
+Rhombus + Dot + Spiral,3,STRONG,KEEP
+Rhombus + Infinity + Circle,3,STRONG,KEEP
+Rhombus + Infinity + Square,3,STRONG,KEEP
+Rhombus + Infinity + Hexagon,3,STRONG,KEEP
+Rhombus + Infinity + Tri-Up,3,STRONG,KEEP
+Rhombus + Infinity + Tri-Right,3,STRONG,KEEP
+Rhombus + Infinity + Tri-Inv,3,STRONG,KEEP
+Rhombus + Infinity + Tri-Left,3,STRONG,KEEP
+Rhombus + Infinity + H-Line,3,STRONG,KEEP
+Rhombus + Infinity + F-Slash,3,STRONG,KEEP
+Rhombus + Infinity + B-Slash,3,STRONG,KEEP
+Rhombus + Infinity + V-Line,3,STRONG,KEEP
+Rhombus + Infinity + Dot,3,STRONG,KEEP
+Rhombus + Infinity + Wave,3,STRONG,KEEP
+Rhombus + Infinity + Spiral,3,STRONG,KEEP
+Rhombus + Wave + Circle,3,STRONG,KEEP
+Rhombus + Wave + Square,3,STRONG,KEEP
+Rhombus + Wave + Hexagon,3,STRONG,KEEP
+Rhombus + Wave + Tri-Up,3,STRONG,KEEP
+Rhombus + Wave + Tri-Right,3,STRONG,KEEP
+Rhombus + Wave + Tri-Inv,3,STRONG,KEEP
+Rhombus + Wave + Tri-Left,3,STRONG,KEEP
+Rhombus + Wave + H-Line,3,STRONG,KEEP
+Rhombus + Wave + F-Slash,3,STRONG,KEEP
+Rhombus + Wave + B-Slash,3,STRONG,KEEP
+Rhombus + Wave + V-Line,3,STRONG,KEEP
+Rhombus + Wave + Dot,3,STRONG,KEEP
+Rhombus + Wave + Infinity,3,STRONG,KEEP
+Rhombus + Wave + Spiral,3,STRONG,KEEP
+Rhombus + Spiral + Circle,3,STRONG,KEEP
+Rhombus + Spiral + Square,3,STRONG,KEEP
+Rhombus + Spiral + Hexagon,3,STRONG,KEEP
+Rhombus + Spiral + Tri-Up,3,STRONG,KEEP
+Rhombus + Spiral + Tri-Right,3,STRONG,KEEP
+Rhombus + Spiral + Tri-Inv,3,STRONG,KEEP
+Rhombus + Spiral + Tri-Left,3,STRONG,KEEP
+Rhombus + Spiral + H-Line,3,STRONG,KEEP
+Rhombus + Spiral + F-Slash,3,STRONG,KEEP
+Rhombus + Spiral + B-Slash,3,STRONG,KEEP
+Rhombus + Spiral + V-Line,3,STRONG,KEEP
+Rhombus + Spiral + Dot,3,STRONG,KEEP
+Rhombus + Spiral + Infinity,3,STRONG,KEEP
+Rhombus + Spiral + Wave,3,STRONG,KEEP
+Hexagon + Circle + Square,3,WEAK,CUT
+Hexagon + Circle + Rhombus,3,WEAK,CUT
+Hexagon + Circle + Tri-Up,3,WEAK,CUT
+Hexagon + Circle + Tri-Right,3,WEAK,CUT
+Hexagon + Circle + Tri-Inv,3,WEAK,CUT
+Hexagon + Circle + Tri-Left,3,WEAK,CUT
+Hexagon + Circle + H-Line,3,WEAK,CUT
+Hexagon + Circle + F-Slash,3,WEAK,CUT
+Hexagon + Circle + B-Slash,3,WEAK,CUT
+Hexagon + Circle + V-Line,3,WEAK,CUT
+Hexagon + Circle + Dot,3,WEAK,CUT
+Hexagon + Circle + Infinity,3,WEAK,CUT
+Hexagon + Circle + Wave,3,WEAK,CUT
+Hexagon + Circle + Spiral,3,WEAK,CUT
+Hexagon + Square + Circle,3,WEAK,CUT
+Hexagon + Square + Rhombus,3,WEAK,CUT
+Hexagon + Square + Tri-Up,3,WEAK,CUT
+Hexagon + Square + Tri-Right,3,WEAK,CUT
+Hexagon + Square + Tri-Inv,3,WEAK,CUT
+Hexagon + Square + Tri-Left,3,WEAK,CUT
+Hexagon + Square + H-Line,3,WEAK,CUT
+Hexagon + Square + F-Slash,3,WEAK,CUT
+Hexagon + Square + B-Slash,3,WEAK,CUT
+Hexagon + Square + V-Line,3,WEAK,CUT
+Hexagon + Square + Dot,3,WEAK,CUT
+Hexagon + Square + Infinity,3,WEAK,CUT
+Hexagon + Square + Wave,3,WEAK,CUT
+Hexagon + Square + Spiral,3,WEAK,CUT
+Hexagon + Rhombus + Circle,3,WEAK,CUT
+Hexagon + Rhombus + Square,3,WEAK,CUT
+Hexagon + Rhombus + Tri-Up,3,STRONG,KEEP
+Hexagon + Rhombus + Tri-Right,3,STRONG,KEEP
+Hexagon + Rhombus + Tri-Inv,3,STRONG,KEEP
+Hexagon + Rhombus + Tri-Left,3,STRONG,KEEP
+Hexagon + Rhombus + H-Line,3,STRONG,KEEP
+Hexagon + Rhombus + F-Slash,3,STRONG,KEEP
+Hexagon + Rhombus + B-Slash,3,STRONG,KEEP
+Hexagon + Rhombus + V-Line,3,STRONG,KEEP
+Hexagon + Rhombus + Dot,3,STRONG,KEEP
+Hexagon + Rhombus + Infinity,3,STRONG,KEEP
+Hexagon + Rhombus + Wave,3,STRONG,KEEP
+Hexagon + Rhombus + Spiral,3,STRONG,KEEP
+Hexagon + Tri-Up + Circle,3,WEAK,CUT
+Hexagon + Tri-Up + Square,3,WEAK,CUT
+Hexagon + Tri-Up + Rhombus,3,STRONG,KEEP
+Hexagon + Tri-Up + Tri-Right,3,STRONG,KEEP
+Hexagon + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Hexagon + Tri-Up + Tri-Left,3,STRONG,KEEP
+Hexagon + Tri-Up + H-Line,3,STRONG,KEEP
+Hexagon + Tri-Up + F-Slash,3,STRONG,KEEP
+Hexagon + Tri-Up + B-Slash,3,STRONG,KEEP
+Hexagon + Tri-Up + V-Line,3,STRONG,KEEP
+Hexagon + Tri-Up + Dot,3,STRONG,KEEP
+Hexagon + Tri-Up + Infinity,3,STRONG,KEEP
+Hexagon + Tri-Up + Wave,3,STRONG,KEEP
+Hexagon + Tri-Up + Spiral,3,STRONG,KEEP
+Hexagon + Tri-Right + Circle,3,WEAK,CUT
+Hexagon + Tri-Right + Square,3,WEAK,CUT
+Hexagon + Tri-Right + Rhombus,3,STRONG,KEEP
+Hexagon + Tri-Right + Tri-Up,3,STRONG,KEEP
+Hexagon + Tri-Right + Tri-Inv,3,STRONG,KEEP
+Hexagon + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Hexagon + Tri-Right + H-Line,3,STRONG,KEEP
+Hexagon + Tri-Right + F-Slash,3,STRONG,KEEP
+Hexagon + Tri-Right + B-Slash,3,STRONG,KEEP
+Hexagon + Tri-Right + V-Line,3,STRONG,KEEP
+Hexagon + Tri-Right + Dot,3,STRONG,KEEP
+Hexagon + Tri-Right + Infinity,3,STRONG,KEEP
+Hexagon + Tri-Right + Wave,3,STRONG,KEEP
+Hexagon + Tri-Right + Spiral,3,STRONG,KEEP
+Hexagon + Tri-Inv + Circle,3,WEAK,CUT
+Hexagon + Tri-Inv + Square,3,WEAK,CUT
+Hexagon + Tri-Inv + Rhombus,3,STRONG,KEEP
+Hexagon + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Hexagon + Tri-Inv + Tri-Right,3,STRONG,KEEP
+Hexagon + Tri-Inv + Tri-Left,3,STRONG,KEEP
+Hexagon + Tri-Inv + H-Line,3,STRONG,KEEP
+Hexagon + Tri-Inv + F-Slash,3,STRONG,KEEP
+Hexagon + Tri-Inv + B-Slash,3,STRONG,KEEP
+Hexagon + Tri-Inv + V-Line,3,STRONG,KEEP
+Hexagon + Tri-Inv + Dot,3,STRONG,KEEP
+Hexagon + Tri-Inv + Infinity,3,STRONG,KEEP
+Hexagon + Tri-Inv + Wave,3,STRONG,KEEP
+Hexagon + Tri-Inv + Spiral,3,STRONG,KEEP
+Hexagon + Tri-Left + Circle,3,WEAK,CUT
+Hexagon + Tri-Left + Square,3,WEAK,CUT
+Hexagon + Tri-Left + Rhombus,3,STRONG,KEEP
+Hexagon + Tri-Left + Tri-Up,3,STRONG,KEEP
+Hexagon + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Hexagon + Tri-Left + Tri-Inv,3,STRONG,KEEP
+Hexagon + Tri-Left + H-Line,3,STRONG,KEEP
+Hexagon + Tri-Left + F-Slash,3,STRONG,KEEP
+Hexagon + Tri-Left + B-Slash,3,STRONG,KEEP
+Hexagon + Tri-Left + V-Line,3,STRONG,KEEP
+Hexagon + Tri-Left + Dot,3,STRONG,KEEP
+Hexagon + Tri-Left + Infinity,3,STRONG,KEEP
+Hexagon + Tri-Left + Wave,3,STRONG,KEEP
+Hexagon + Tri-Left + Spiral,3,STRONG,KEEP
+Hexagon + H-Line + Circle,3,WEAK,CUT
+Hexagon + H-Line + Square,3,WEAK,CUT
+Hexagon + H-Line + Rhombus,3,STRONG,KEEP
+Hexagon + H-Line + Tri-Up,3,STRONG,KEEP
+Hexagon + H-Line + Tri-Right,3,STRONG,KEEP
+Hexagon + H-Line + Tri-Inv,3,STRONG,KEEP
+Hexagon + H-Line + Tri-Left,3,STRONG,KEEP
+Hexagon + H-Line + F-Slash,3,STRONG,KEEP
+Hexagon + H-Line + B-Slash,3,STRONG,KEEP
+Hexagon + H-Line + V-Line,3,WEAK,CUT
+Hexagon + H-Line + Dot,3,STRONG,KEEP
+Hexagon + H-Line + Infinity,3,STRONG,KEEP
+Hexagon + H-Line + Wave,3,STRONG,KEEP
+Hexagon + H-Line + Spiral,3,STRONG,KEEP
+Hexagon + F-Slash + Circle,3,WEAK,CUT
+Hexagon + F-Slash + Square,3,WEAK,CUT
+Hexagon + F-Slash + Rhombus,3,STRONG,KEEP
+Hexagon + F-Slash + Tri-Up,3,STRONG,KEEP
+Hexagon + F-Slash + Tri-Right,3,STRONG,KEEP
+Hexagon + F-Slash + Tri-Inv,3,STRONG,KEEP
+Hexagon + F-Slash + Tri-Left,3,STRONG,KEEP
+Hexagon + F-Slash + H-Line,3,STRONG,KEEP
+Hexagon + F-Slash + B-Slash,3,RESERVE,RESERVE
+Hexagon + F-Slash + V-Line,3,STRONG,KEEP
+Hexagon + F-Slash + Dot,3,STRONG,KEEP
+Hexagon + F-Slash + Infinity,3,STRONG,KEEP
+Hexagon + F-Slash + Wave,3,STRONG,KEEP
+Hexagon + F-Slash + Spiral,3,STRONG,KEEP
+Hexagon + B-Slash + Circle,3,WEAK,CUT
+Hexagon + B-Slash + Square,3,WEAK,CUT
+Hexagon + B-Slash + Rhombus,3,STRONG,KEEP
+Hexagon + B-Slash + Tri-Up,3,STRONG,KEEP
+Hexagon + B-Slash + Tri-Right,3,STRONG,KEEP
+Hexagon + B-Slash + Tri-Inv,3,STRONG,KEEP
+Hexagon + B-Slash + Tri-Left,3,STRONG,KEEP
+Hexagon + B-Slash + H-Line,3,STRONG,KEEP
+Hexagon + B-Slash + F-Slash,3,RESERVE,RESERVE
+Hexagon + B-Slash + V-Line,3,STRONG,KEEP
+Hexagon + B-Slash + Dot,3,STRONG,KEEP
+Hexagon + B-Slash + Infinity,3,STRONG,KEEP
+Hexagon + B-Slash + Wave,3,STRONG,KEEP
+Hexagon + B-Slash + Spiral,3,STRONG,KEEP
+Hexagon + V-Line + Circle,3,WEAK,CUT
+Hexagon + V-Line + Square,3,WEAK,CUT
+Hexagon + V-Line + Rhombus,3,STRONG,KEEP
+Hexagon + V-Line + Tri-Up,3,STRONG,KEEP
+Hexagon + V-Line + Tri-Right,3,STRONG,KEEP
+Hexagon + V-Line + Tri-Inv,3,STRONG,KEEP
+Hexagon + V-Line + Tri-Left,3,STRONG,KEEP
+Hexagon + V-Line + H-Line,3,WEAK,CUT
+Hexagon + V-Line + F-Slash,3,STRONG,KEEP
+Hexagon + V-Line + B-Slash,3,STRONG,KEEP
+Hexagon + V-Line + Dot,3,STRONG,KEEP
+Hexagon + V-Line + Infinity,3,STRONG,KEEP
+Hexagon + V-Line + Wave,3,STRONG,KEEP
+Hexagon + V-Line + Spiral,3,STRONG,KEEP
+Hexagon + Dot + Circle,3,WEAK,CUT
+Hexagon + Dot + Square,3,WEAK,CUT
+Hexagon + Dot + Rhombus,3,STRONG,KEEP
+Hexagon + Dot + Tri-Up,3,STRONG,KEEP
+Hexagon + Dot + Tri-Right,3,STRONG,KEEP
+Hexagon + Dot + Tri-Inv,3,STRONG,KEEP
+Hexagon + Dot + Tri-Left,3,STRONG,KEEP
+Hexagon + Dot + H-Line,3,STRONG,KEEP
+Hexagon + Dot + F-Slash,3,STRONG,KEEP
+Hexagon + Dot + B-Slash,3,STRONG,KEEP
+Hexagon + Dot + V-Line,3,STRONG,KEEP
+Hexagon + Dot + Infinity,3,STRONG,KEEP
+Hexagon + Dot + Wave,3,STRONG,KEEP
+Hexagon + Dot + Spiral,3,STRONG,KEEP
+Hexagon + Infinity + Circle,3,WEAK,CUT
+Hexagon + Infinity + Square,3,WEAK,CUT
+Hexagon + Infinity + Rhombus,3,STRONG,KEEP
+Hexagon + Infinity + Tri-Up,3,STRONG,KEEP
+Hexagon + Infinity + Tri-Right,3,STRONG,KEEP
+Hexagon + Infinity + Tri-Inv,3,STRONG,KEEP
+Hexagon + Infinity + Tri-Left,3,STRONG,KEEP
+Hexagon + Infinity + H-Line,3,STRONG,KEEP
+Hexagon + Infinity + F-Slash,3,STRONG,KEEP
+Hexagon + Infinity + B-Slash,3,STRONG,KEEP
+Hexagon + Infinity + V-Line,3,STRONG,KEEP
+Hexagon + Infinity + Dot,3,STRONG,KEEP
+Hexagon + Infinity + Wave,3,STRONG,KEEP
+Hexagon + Infinity + Spiral,3,STRONG,KEEP
+Hexagon + Wave + Circle,3,WEAK,CUT
+Hexagon + Wave + Square,3,WEAK,CUT
+Hexagon + Wave + Rhombus,3,STRONG,KEEP
+Hexagon + Wave + Tri-Up,3,STRONG,KEEP
+Hexagon + Wave + Tri-Right,3,STRONG,KEEP
+Hexagon + Wave + Tri-Inv,3,STRONG,KEEP
+Hexagon + Wave + Tri-Left,3,STRONG,KEEP
+Hexagon + Wave + H-Line,3,STRONG,KEEP
+Hexagon + Wave + F-Slash,3,STRONG,KEEP
+Hexagon + Wave + B-Slash,3,STRONG,KEEP
+Hexagon + Wave + V-Line,3,STRONG,KEEP
+Hexagon + Wave + Dot,3,STRONG,KEEP
+Hexagon + Wave + Infinity,3,STRONG,KEEP
+Hexagon + Wave + Spiral,3,STRONG,KEEP
+Hexagon + Spiral + Circle,3,WEAK,CUT
+Hexagon + Spiral + Square,3,WEAK,CUT
+Hexagon + Spiral + Rhombus,3,STRONG,KEEP
+Hexagon + Spiral + Tri-Up,3,STRONG,KEEP
+Hexagon + Spiral + Tri-Right,3,STRONG,KEEP
+Hexagon + Spiral + Tri-Inv,3,STRONG,KEEP
+Hexagon + Spiral + Tri-Left,3,STRONG,KEEP
+Hexagon + Spiral + H-Line,3,STRONG,KEEP
+Hexagon + Spiral + F-Slash,3,STRONG,KEEP
+Hexagon + Spiral + B-Slash,3,STRONG,KEEP
+Hexagon + Spiral + V-Line,3,STRONG,KEEP
+Hexagon + Spiral + Dot,3,STRONG,KEEP
+Hexagon + Spiral + Infinity,3,STRONG,KEEP
+Hexagon + Spiral + Wave,3,STRONG,KEEP
+Tri-Up + Circle + Square,3,WEAK,CUT
+Tri-Up + Circle + Rhombus,3,STRONG,KEEP
+Tri-Up + Circle + Hexagon,3,WEAK,CUT
+Tri-Up + Circle + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Circle + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Circle + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Circle + H-Line,3,STRONG,KEEP
+Tri-Up + Circle + F-Slash,3,STRONG,KEEP
+Tri-Up + Circle + B-Slash,3,STRONG,KEEP
+Tri-Up + Circle + V-Line,3,STRONG,KEEP
+Tri-Up + Circle + Dot,3,STRONG,KEEP
+Tri-Up + Circle + Infinity,3,STRONG,KEEP
+Tri-Up + Circle + Wave,3,STRONG,KEEP
+Tri-Up + Circle + Spiral,3,STRONG,KEEP
+Tri-Up + Square + Circle,3,WEAK,CUT
+Tri-Up + Square + Rhombus,3,STRONG,KEEP
+Tri-Up + Square + Hexagon,3,WEAK,CUT
+Tri-Up + Square + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Square + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Square + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Square + H-Line,3,STRONG,KEEP
+Tri-Up + Square + F-Slash,3,STRONG,KEEP
+Tri-Up + Square + B-Slash,3,STRONG,KEEP
+Tri-Up + Square + V-Line,3,STRONG,KEEP
+Tri-Up + Square + Dot,3,STRONG,KEEP
+Tri-Up + Square + Infinity,3,STRONG,KEEP
+Tri-Up + Square + Wave,3,STRONG,KEEP
+Tri-Up + Square + Spiral,3,STRONG,KEEP
+Tri-Up + Rhombus + Circle,3,STRONG,KEEP
+Tri-Up + Rhombus + Square,3,STRONG,KEEP
+Tri-Up + Rhombus + Hexagon,3,STRONG,KEEP
+Tri-Up + Rhombus + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Rhombus + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Rhombus + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Rhombus + H-Line,3,STRONG,KEEP
+Tri-Up + Rhombus + F-Slash,3,STRONG,KEEP
+Tri-Up + Rhombus + B-Slash,3,STRONG,KEEP
+Tri-Up + Rhombus + V-Line,3,STRONG,KEEP
+Tri-Up + Rhombus + Dot,3,STRONG,KEEP
+Tri-Up + Rhombus + Infinity,3,STRONG,KEEP
+Tri-Up + Rhombus + Wave,3,STRONG,KEEP
+Tri-Up + Rhombus + Spiral,3,STRONG,KEEP
+Tri-Up + Hexagon + Circle,3,WEAK,CUT
+Tri-Up + Hexagon + Square,3,WEAK,CUT
+Tri-Up + Hexagon + Rhombus,3,STRONG,KEEP
+Tri-Up + Hexagon + Tri-Right,3,STRONG,KEEP
+Tri-Up + Hexagon + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Hexagon + Tri-Left,3,STRONG,KEEP
+Tri-Up + Hexagon + H-Line,3,STRONG,KEEP
+Tri-Up + Hexagon + F-Slash,3,STRONG,KEEP
+Tri-Up + Hexagon + B-Slash,3,STRONG,KEEP
+Tri-Up + Hexagon + V-Line,3,STRONG,KEEP
+Tri-Up + Hexagon + Dot,3,STRONG,KEEP
+Tri-Up + Hexagon + Infinity,3,STRONG,KEEP
+Tri-Up + Hexagon + Wave,3,STRONG,KEEP
+Tri-Up + Hexagon + Spiral,3,STRONG,KEEP
+Tri-Up + Tri-Right + Circle,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Square,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Rhombus,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Hexagon,3,STRONG,KEEP
+Tri-Up + Tri-Right + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Tri-Up + Tri-Right + H-Line,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + F-Slash,3,STRONG,KEEP
+Tri-Up + Tri-Right + B-Slash,3,STRONG,KEEP
+Tri-Up + Tri-Right + V-Line,3,STRONG,KEEP
+Tri-Up + Tri-Right + Dot,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Infinity,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Wave,3,NEUTRAL,CUT
+Tri-Up + Tri-Right + Spiral,3,NEUTRAL,CUT
+Tri-Up + Tri-Inv + Circle,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Square,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Rhombus,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Hexagon,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Tri-Right,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Tri-Left,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + H-Line,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + F-Slash,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + B-Slash,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + V-Line,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Dot,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Infinity,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Wave,3,RESERVE,RESERVE
+Tri-Up + Tri-Inv + Spiral,3,RESERVE,RESERVE
+Tri-Up + Tri-Left + Circle,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Square,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Rhombus,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Hexagon,3,STRONG,KEEP
+Tri-Up + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Tri-Up + Tri-Left + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Tri-Left + H-Line,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + F-Slash,3,STRONG,KEEP
+Tri-Up + Tri-Left + B-Slash,3,STRONG,KEEP
+Tri-Up + Tri-Left + V-Line,3,STRONG,KEEP
+Tri-Up + Tri-Left + Dot,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Infinity,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Wave,3,NEUTRAL,CUT
+Tri-Up + Tri-Left + Spiral,3,NEUTRAL,CUT
+Tri-Up + H-Line + Circle,3,STRONG,KEEP
+Tri-Up + H-Line + Square,3,STRONG,KEEP
+Tri-Up + H-Line + Rhombus,3,STRONG,KEEP
+Tri-Up + H-Line + Hexagon,3,STRONG,KEEP
+Tri-Up + H-Line + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + H-Line + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + H-Line + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + H-Line + F-Slash,3,STRONG,KEEP
+Tri-Up + H-Line + B-Slash,3,STRONG,KEEP
+Tri-Up + H-Line + V-Line,3,WEAK,CUT
+Tri-Up + H-Line + Dot,3,STRONG,KEEP
+Tri-Up + H-Line + Infinity,3,STRONG,KEEP
+Tri-Up + H-Line + Wave,3,STRONG,KEEP
+Tri-Up + H-Line + Spiral,3,STRONG,KEEP
+Tri-Up + F-Slash + Circle,3,STRONG,KEEP
+Tri-Up + F-Slash + Square,3,STRONG,KEEP
+Tri-Up + F-Slash + Rhombus,3,STRONG,KEEP
+Tri-Up + F-Slash + Hexagon,3,STRONG,KEEP
+Tri-Up + F-Slash + Tri-Right,3,STRONG,KEEP
+Tri-Up + F-Slash + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + F-Slash + Tri-Left,3,STRONG,KEEP
+Tri-Up + F-Slash + H-Line,3,STRONG,KEEP
+Tri-Up + F-Slash + B-Slash,3,RESERVE,RESERVE
+Tri-Up + F-Slash + V-Line,3,STRONG,KEEP
+Tri-Up + F-Slash + Dot,3,STRONG,KEEP
+Tri-Up + F-Slash + Infinity,3,STRONG,KEEP
+Tri-Up + F-Slash + Wave,3,STRONG,KEEP
+Tri-Up + F-Slash + Spiral,3,STRONG,KEEP
+Tri-Up + B-Slash + Circle,3,STRONG,KEEP
+Tri-Up + B-Slash + Square,3,STRONG,KEEP
+Tri-Up + B-Slash + Rhombus,3,STRONG,KEEP
+Tri-Up + B-Slash + Hexagon,3,STRONG,KEEP
+Tri-Up + B-Slash + Tri-Right,3,STRONG,KEEP
+Tri-Up + B-Slash + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + B-Slash + Tri-Left,3,STRONG,KEEP
+Tri-Up + B-Slash + H-Line,3,STRONG,KEEP
+Tri-Up + B-Slash + F-Slash,3,RESERVE,RESERVE
+Tri-Up + B-Slash + V-Line,3,STRONG,KEEP
+Tri-Up + B-Slash + Dot,3,STRONG,KEEP
+Tri-Up + B-Slash + Infinity,3,STRONG,KEEP
+Tri-Up + B-Slash + Wave,3,STRONG,KEEP
+Tri-Up + B-Slash + Spiral,3,STRONG,KEEP
+Tri-Up + V-Line + Circle,3,STRONG,KEEP
+Tri-Up + V-Line + Square,3,STRONG,KEEP
+Tri-Up + V-Line + Rhombus,3,STRONG,KEEP
+Tri-Up + V-Line + Hexagon,3,STRONG,KEEP
+Tri-Up + V-Line + Tri-Right,3,STRONG,KEEP
+Tri-Up + V-Line + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + V-Line + Tri-Left,3,STRONG,KEEP
+Tri-Up + V-Line + H-Line,3,WEAK,CUT
+Tri-Up + V-Line + F-Slash,3,STRONG,KEEP
+Tri-Up + V-Line + B-Slash,3,STRONG,KEEP
+Tri-Up + V-Line + Dot,3,STRONG,KEEP
+Tri-Up + V-Line + Infinity,3,STRONG,KEEP
+Tri-Up + V-Line + Wave,3,STRONG,KEEP
+Tri-Up + V-Line + Spiral,3,STRONG,KEEP
+Tri-Up + Dot + Circle,3,STRONG,KEEP
+Tri-Up + Dot + Square,3,STRONG,KEEP
+Tri-Up + Dot + Rhombus,3,STRONG,KEEP
+Tri-Up + Dot + Hexagon,3,STRONG,KEEP
+Tri-Up + Dot + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Dot + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Dot + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Dot + H-Line,3,STRONG,KEEP
+Tri-Up + Dot + F-Slash,3,STRONG,KEEP
+Tri-Up + Dot + B-Slash,3,STRONG,KEEP
+Tri-Up + Dot + V-Line,3,STRONG,KEEP
+Tri-Up + Dot + Infinity,3,STRONG,KEEP
+Tri-Up + Dot + Wave,3,STRONG,KEEP
+Tri-Up + Dot + Spiral,3,STRONG,KEEP
+Tri-Up + Infinity + Circle,3,STRONG,KEEP
+Tri-Up + Infinity + Square,3,STRONG,KEEP
+Tri-Up + Infinity + Rhombus,3,STRONG,KEEP
+Tri-Up + Infinity + Hexagon,3,STRONG,KEEP
+Tri-Up + Infinity + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Infinity + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Infinity + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Infinity + H-Line,3,STRONG,KEEP
+Tri-Up + Infinity + F-Slash,3,STRONG,KEEP
+Tri-Up + Infinity + B-Slash,3,STRONG,KEEP
+Tri-Up + Infinity + V-Line,3,STRONG,KEEP
+Tri-Up + Infinity + Dot,3,STRONG,KEEP
+Tri-Up + Infinity + Wave,3,STRONG,KEEP
+Tri-Up + Infinity + Spiral,3,STRONG,KEEP
+Tri-Up + Wave + Circle,3,STRONG,KEEP
+Tri-Up + Wave + Square,3,STRONG,KEEP
+Tri-Up + Wave + Rhombus,3,STRONG,KEEP
+Tri-Up + Wave + Hexagon,3,STRONG,KEEP
+Tri-Up + Wave + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Wave + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Wave + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Wave + H-Line,3,STRONG,KEEP
+Tri-Up + Wave + F-Slash,3,STRONG,KEEP
+Tri-Up + Wave + B-Slash,3,STRONG,KEEP
+Tri-Up + Wave + V-Line,3,STRONG,KEEP
+Tri-Up + Wave + Dot,3,STRONG,KEEP
+Tri-Up + Wave + Infinity,3,STRONG,KEEP
+Tri-Up + Wave + Spiral,3,STRONG,KEEP
+Tri-Up + Spiral + Circle,3,STRONG,KEEP
+Tri-Up + Spiral + Square,3,STRONG,KEEP
+Tri-Up + Spiral + Rhombus,3,STRONG,KEEP
+Tri-Up + Spiral + Hexagon,3,STRONG,KEEP
+Tri-Up + Spiral + Tri-Right,3,NEUTRAL,CUT
+Tri-Up + Spiral + Tri-Inv,3,RESERVE,RESERVE
+Tri-Up + Spiral + Tri-Left,3,NEUTRAL,CUT
+Tri-Up + Spiral + H-Line,3,STRONG,KEEP
+Tri-Up + Spiral + F-Slash,3,STRONG,KEEP
+Tri-Up + Spiral + B-Slash,3,STRONG,KEEP
+Tri-Up + Spiral + V-Line,3,STRONG,KEEP
+Tri-Up + Spiral + Dot,3,STRONG,KEEP
+Tri-Up + Spiral + Infinity,3,STRONG,KEEP
+Tri-Up + Spiral + Wave,3,STRONG,KEEP
+Tri-Right + Circle + Square,3,WEAK,CUT
+Tri-Right + Circle + Rhombus,3,STRONG,KEEP
+Tri-Right + Circle + Hexagon,3,WEAK,CUT
+Tri-Right + Circle + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Circle + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Circle + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Circle + H-Line,3,STRONG,KEEP
+Tri-Right + Circle + F-Slash,3,STRONG,KEEP
+Tri-Right + Circle + B-Slash,3,STRONG,KEEP
+Tri-Right + Circle + V-Line,3,STRONG,KEEP
+Tri-Right + Circle + Dot,3,STRONG,KEEP
+Tri-Right + Circle + Infinity,3,STRONG,KEEP
+Tri-Right + Circle + Wave,3,STRONG,KEEP
+Tri-Right + Circle + Spiral,3,STRONG,KEEP
+Tri-Right + Square + Circle,3,WEAK,CUT
+Tri-Right + Square + Rhombus,3,STRONG,KEEP
+Tri-Right + Square + Hexagon,3,WEAK,CUT
+Tri-Right + Square + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Square + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Square + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Square + H-Line,3,STRONG,KEEP
+Tri-Right + Square + F-Slash,3,STRONG,KEEP
+Tri-Right + Square + B-Slash,3,STRONG,KEEP
+Tri-Right + Square + V-Line,3,STRONG,KEEP
+Tri-Right + Square + Dot,3,STRONG,KEEP
+Tri-Right + Square + Infinity,3,STRONG,KEEP
+Tri-Right + Square + Wave,3,STRONG,KEEP
+Tri-Right + Square + Spiral,3,STRONG,KEEP
+Tri-Right + Rhombus + Circle,3,STRONG,KEEP
+Tri-Right + Rhombus + Square,3,STRONG,KEEP
+Tri-Right + Rhombus + Hexagon,3,STRONG,KEEP
+Tri-Right + Rhombus + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Rhombus + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Rhombus + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Rhombus + H-Line,3,STRONG,KEEP
+Tri-Right + Rhombus + F-Slash,3,STRONG,KEEP
+Tri-Right + Rhombus + B-Slash,3,STRONG,KEEP
+Tri-Right + Rhombus + V-Line,3,STRONG,KEEP
+Tri-Right + Rhombus + Dot,3,STRONG,KEEP
+Tri-Right + Rhombus + Infinity,3,STRONG,KEEP
+Tri-Right + Rhombus + Wave,3,STRONG,KEEP
+Tri-Right + Rhombus + Spiral,3,STRONG,KEEP
+Tri-Right + Hexagon + Circle,3,WEAK,CUT
+Tri-Right + Hexagon + Square,3,WEAK,CUT
+Tri-Right + Hexagon + Rhombus,3,STRONG,KEEP
+Tri-Right + Hexagon + Tri-Up,3,STRONG,KEEP
+Tri-Right + Hexagon + Tri-Inv,3,STRONG,KEEP
+Tri-Right + Hexagon + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Hexagon + H-Line,3,STRONG,KEEP
+Tri-Right + Hexagon + F-Slash,3,STRONG,KEEP
+Tri-Right + Hexagon + B-Slash,3,STRONG,KEEP
+Tri-Right + Hexagon + V-Line,3,STRONG,KEEP
+Tri-Right + Hexagon + Dot,3,STRONG,KEEP
+Tri-Right + Hexagon + Infinity,3,STRONG,KEEP
+Tri-Right + Hexagon + Wave,3,STRONG,KEEP
+Tri-Right + Hexagon + Spiral,3,STRONG,KEEP
+Tri-Right + Tri-Up + Circle,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Square,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Rhombus,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Hexagon,3,STRONG,KEEP
+Tri-Right + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Tri-Right + Tri-Up + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Tri-Up + H-Line,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + F-Slash,3,STRONG,KEEP
+Tri-Right + Tri-Up + B-Slash,3,STRONG,KEEP
+Tri-Right + Tri-Up + V-Line,3,STRONG,KEEP
+Tri-Right + Tri-Up + Dot,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Infinity,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Wave,3,NEUTRAL,CUT
+Tri-Right + Tri-Up + Spiral,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Circle,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Square,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Rhombus,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Hexagon,3,STRONG,KEEP
+Tri-Right + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Tri-Right + Tri-Inv + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Tri-Inv + H-Line,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + F-Slash,3,STRONG,KEEP
+Tri-Right + Tri-Inv + B-Slash,3,STRONG,KEEP
+Tri-Right + Tri-Inv + V-Line,3,STRONG,KEEP
+Tri-Right + Tri-Inv + Dot,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Infinity,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Wave,3,NEUTRAL,CUT
+Tri-Right + Tri-Inv + Spiral,3,NEUTRAL,CUT
+Tri-Right + Tri-Left + Circle,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Square,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Rhombus,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Hexagon,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Tri-Up,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Tri-Inv,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + H-Line,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + F-Slash,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + B-Slash,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + V-Line,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Dot,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Infinity,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Wave,3,RESERVE,RESERVE
+Tri-Right + Tri-Left + Spiral,3,RESERVE,RESERVE
+Tri-Right + H-Line + Circle,3,STRONG,KEEP
+Tri-Right + H-Line + Square,3,STRONG,KEEP
+Tri-Right + H-Line + Rhombus,3,STRONG,KEEP
+Tri-Right + H-Line + Hexagon,3,STRONG,KEEP
+Tri-Right + H-Line + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + H-Line + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + H-Line + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + H-Line + F-Slash,3,STRONG,KEEP
+Tri-Right + H-Line + B-Slash,3,STRONG,KEEP
+Tri-Right + H-Line + V-Line,3,WEAK,CUT
+Tri-Right + H-Line + Dot,3,STRONG,KEEP
+Tri-Right + H-Line + Infinity,3,STRONG,KEEP
+Tri-Right + H-Line + Wave,3,STRONG,KEEP
+Tri-Right + H-Line + Spiral,3,STRONG,KEEP
+Tri-Right + F-Slash + Circle,3,STRONG,KEEP
+Tri-Right + F-Slash + Square,3,STRONG,KEEP
+Tri-Right + F-Slash + Rhombus,3,STRONG,KEEP
+Tri-Right + F-Slash + Hexagon,3,STRONG,KEEP
+Tri-Right + F-Slash + Tri-Up,3,STRONG,KEEP
+Tri-Right + F-Slash + Tri-Inv,3,STRONG,KEEP
+Tri-Right + F-Slash + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + F-Slash + H-Line,3,STRONG,KEEP
+Tri-Right + F-Slash + B-Slash,3,RESERVE,RESERVE
+Tri-Right + F-Slash + V-Line,3,STRONG,KEEP
+Tri-Right + F-Slash + Dot,3,STRONG,KEEP
+Tri-Right + F-Slash + Infinity,3,STRONG,KEEP
+Tri-Right + F-Slash + Wave,3,STRONG,KEEP
+Tri-Right + F-Slash + Spiral,3,STRONG,KEEP
+Tri-Right + B-Slash + Circle,3,STRONG,KEEP
+Tri-Right + B-Slash + Square,3,STRONG,KEEP
+Tri-Right + B-Slash + Rhombus,3,STRONG,KEEP
+Tri-Right + B-Slash + Hexagon,3,STRONG,KEEP
+Tri-Right + B-Slash + Tri-Up,3,STRONG,KEEP
+Tri-Right + B-Slash + Tri-Inv,3,STRONG,KEEP
+Tri-Right + B-Slash + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + B-Slash + H-Line,3,STRONG,KEEP
+Tri-Right + B-Slash + F-Slash,3,RESERVE,RESERVE
+Tri-Right + B-Slash + V-Line,3,STRONG,KEEP
+Tri-Right + B-Slash + Dot,3,STRONG,KEEP
+Tri-Right + B-Slash + Infinity,3,STRONG,KEEP
+Tri-Right + B-Slash + Wave,3,STRONG,KEEP
+Tri-Right + B-Slash + Spiral,3,STRONG,KEEP
+Tri-Right + V-Line + Circle,3,STRONG,KEEP
+Tri-Right + V-Line + Square,3,STRONG,KEEP
+Tri-Right + V-Line + Rhombus,3,STRONG,KEEP
+Tri-Right + V-Line + Hexagon,3,STRONG,KEEP
+Tri-Right + V-Line + Tri-Up,3,STRONG,KEEP
+Tri-Right + V-Line + Tri-Inv,3,STRONG,KEEP
+Tri-Right + V-Line + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + V-Line + H-Line,3,WEAK,CUT
+Tri-Right + V-Line + F-Slash,3,STRONG,KEEP
+Tri-Right + V-Line + B-Slash,3,STRONG,KEEP
+Tri-Right + V-Line + Dot,3,STRONG,KEEP
+Tri-Right + V-Line + Infinity,3,STRONG,KEEP
+Tri-Right + V-Line + Wave,3,STRONG,KEEP
+Tri-Right + V-Line + Spiral,3,STRONG,KEEP
+Tri-Right + Dot + Circle,3,STRONG,KEEP
+Tri-Right + Dot + Square,3,STRONG,KEEP
+Tri-Right + Dot + Rhombus,3,STRONG,KEEP
+Tri-Right + Dot + Hexagon,3,STRONG,KEEP
+Tri-Right + Dot + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Dot + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Dot + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Dot + H-Line,3,STRONG,KEEP
+Tri-Right + Dot + F-Slash,3,STRONG,KEEP
+Tri-Right + Dot + B-Slash,3,STRONG,KEEP
+Tri-Right + Dot + V-Line,3,STRONG,KEEP
+Tri-Right + Dot + Infinity,3,STRONG,KEEP
+Tri-Right + Dot + Wave,3,STRONG,KEEP
+Tri-Right + Dot + Spiral,3,STRONG,KEEP
+Tri-Right + Infinity + Circle,3,STRONG,KEEP
+Tri-Right + Infinity + Square,3,STRONG,KEEP
+Tri-Right + Infinity + Rhombus,3,STRONG,KEEP
+Tri-Right + Infinity + Hexagon,3,STRONG,KEEP
+Tri-Right + Infinity + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Infinity + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Infinity + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Infinity + H-Line,3,STRONG,KEEP
+Tri-Right + Infinity + F-Slash,3,STRONG,KEEP
+Tri-Right + Infinity + B-Slash,3,STRONG,KEEP
+Tri-Right + Infinity + V-Line,3,STRONG,KEEP
+Tri-Right + Infinity + Dot,3,STRONG,KEEP
+Tri-Right + Infinity + Wave,3,STRONG,KEEP
+Tri-Right + Infinity + Spiral,3,STRONG,KEEP
+Tri-Right + Wave + Circle,3,STRONG,KEEP
+Tri-Right + Wave + Square,3,STRONG,KEEP
+Tri-Right + Wave + Rhombus,3,STRONG,KEEP
+Tri-Right + Wave + Hexagon,3,STRONG,KEEP
+Tri-Right + Wave + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Wave + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Wave + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Wave + H-Line,3,STRONG,KEEP
+Tri-Right + Wave + F-Slash,3,STRONG,KEEP
+Tri-Right + Wave + B-Slash,3,STRONG,KEEP
+Tri-Right + Wave + V-Line,3,STRONG,KEEP
+Tri-Right + Wave + Dot,3,STRONG,KEEP
+Tri-Right + Wave + Infinity,3,STRONG,KEEP
+Tri-Right + Wave + Spiral,3,STRONG,KEEP
+Tri-Right + Spiral + Circle,3,STRONG,KEEP
+Tri-Right + Spiral + Square,3,STRONG,KEEP
+Tri-Right + Spiral + Rhombus,3,STRONG,KEEP
+Tri-Right + Spiral + Hexagon,3,STRONG,KEEP
+Tri-Right + Spiral + Tri-Up,3,NEUTRAL,CUT
+Tri-Right + Spiral + Tri-Inv,3,NEUTRAL,CUT
+Tri-Right + Spiral + Tri-Left,3,RESERVE,RESERVE
+Tri-Right + Spiral + H-Line,3,STRONG,KEEP
+Tri-Right + Spiral + F-Slash,3,STRONG,KEEP
+Tri-Right + Spiral + B-Slash,3,STRONG,KEEP
+Tri-Right + Spiral + V-Line,3,STRONG,KEEP
+Tri-Right + Spiral + Dot,3,STRONG,KEEP
+Tri-Right + Spiral + Infinity,3,STRONG,KEEP
+Tri-Right + Spiral + Wave,3,STRONG,KEEP
+Tri-Inv + Circle + Square,3,WEAK,CUT
+Tri-Inv + Circle + Rhombus,3,STRONG,KEEP
+Tri-Inv + Circle + Hexagon,3,WEAK,CUT
+Tri-Inv + Circle + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Circle + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Circle + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Circle + H-Line,3,STRONG,KEEP
+Tri-Inv + Circle + F-Slash,3,STRONG,KEEP
+Tri-Inv + Circle + B-Slash,3,STRONG,KEEP
+Tri-Inv + Circle + V-Line,3,STRONG,KEEP
+Tri-Inv + Circle + Dot,3,STRONG,KEEP
+Tri-Inv + Circle + Infinity,3,STRONG,KEEP
+Tri-Inv + Circle + Wave,3,STRONG,KEEP
+Tri-Inv + Circle + Spiral,3,STRONG,KEEP
+Tri-Inv + Square + Circle,3,WEAK,CUT
+Tri-Inv + Square + Rhombus,3,STRONG,KEEP
+Tri-Inv + Square + Hexagon,3,WEAK,CUT
+Tri-Inv + Square + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Square + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Square + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Square + H-Line,3,STRONG,KEEP
+Tri-Inv + Square + F-Slash,3,STRONG,KEEP
+Tri-Inv + Square + B-Slash,3,STRONG,KEEP
+Tri-Inv + Square + V-Line,3,STRONG,KEEP
+Tri-Inv + Square + Dot,3,STRONG,KEEP
+Tri-Inv + Square + Infinity,3,STRONG,KEEP
+Tri-Inv + Square + Wave,3,STRONG,KEEP
+Tri-Inv + Square + Spiral,3,STRONG,KEEP
+Tri-Inv + Rhombus + Circle,3,STRONG,KEEP
+Tri-Inv + Rhombus + Square,3,STRONG,KEEP
+Tri-Inv + Rhombus + Hexagon,3,STRONG,KEEP
+Tri-Inv + Rhombus + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Rhombus + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Rhombus + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Rhombus + H-Line,3,STRONG,KEEP
+Tri-Inv + Rhombus + F-Slash,3,STRONG,KEEP
+Tri-Inv + Rhombus + B-Slash,3,STRONG,KEEP
+Tri-Inv + Rhombus + V-Line,3,STRONG,KEEP
+Tri-Inv + Rhombus + Dot,3,STRONG,KEEP
+Tri-Inv + Rhombus + Infinity,3,STRONG,KEEP
+Tri-Inv + Rhombus + Wave,3,STRONG,KEEP
+Tri-Inv + Rhombus + Spiral,3,STRONG,KEEP
+Tri-Inv + Hexagon + Circle,3,WEAK,CUT
+Tri-Inv + Hexagon + Square,3,WEAK,CUT
+Tri-Inv + Hexagon + Rhombus,3,STRONG,KEEP
+Tri-Inv + Hexagon + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Hexagon + Tri-Right,3,STRONG,KEEP
+Tri-Inv + Hexagon + Tri-Left,3,STRONG,KEEP
+Tri-Inv + Hexagon + H-Line,3,STRONG,KEEP
+Tri-Inv + Hexagon + F-Slash,3,STRONG,KEEP
+Tri-Inv + Hexagon + B-Slash,3,STRONG,KEEP
+Tri-Inv + Hexagon + V-Line,3,STRONG,KEEP
+Tri-Inv + Hexagon + Dot,3,STRONG,KEEP
+Tri-Inv + Hexagon + Infinity,3,STRONG,KEEP
+Tri-Inv + Hexagon + Wave,3,STRONG,KEEP
+Tri-Inv + Hexagon + Spiral,3,STRONG,KEEP
+Tri-Inv + Tri-Up + Circle,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Square,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Rhombus,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Hexagon,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Tri-Right,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Tri-Left,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + H-Line,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + F-Slash,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + B-Slash,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + V-Line,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Dot,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Infinity,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Wave,3,RESERVE,RESERVE
+Tri-Inv + Tri-Up + Spiral,3,RESERVE,RESERVE
+Tri-Inv + Tri-Right + Circle,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Square,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Rhombus,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Hexagon,3,STRONG,KEEP
+Tri-Inv + Tri-Right + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Tri-Inv + Tri-Right + H-Line,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + F-Slash,3,STRONG,KEEP
+Tri-Inv + Tri-Right + B-Slash,3,STRONG,KEEP
+Tri-Inv + Tri-Right + V-Line,3,STRONG,KEEP
+Tri-Inv + Tri-Right + Dot,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Infinity,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Wave,3,NEUTRAL,CUT
+Tri-Inv + Tri-Right + Spiral,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Circle,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Square,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Rhombus,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Hexagon,3,STRONG,KEEP
+Tri-Inv + Tri-Left + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Tri-Inv + Tri-Left + H-Line,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + F-Slash,3,STRONG,KEEP
+Tri-Inv + Tri-Left + B-Slash,3,STRONG,KEEP
+Tri-Inv + Tri-Left + V-Line,3,STRONG,KEEP
+Tri-Inv + Tri-Left + Dot,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Infinity,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Wave,3,NEUTRAL,CUT
+Tri-Inv + Tri-Left + Spiral,3,NEUTRAL,CUT
+Tri-Inv + H-Line + Circle,3,STRONG,KEEP
+Tri-Inv + H-Line + Square,3,STRONG,KEEP
+Tri-Inv + H-Line + Rhombus,3,STRONG,KEEP
+Tri-Inv + H-Line + Hexagon,3,STRONG,KEEP
+Tri-Inv + H-Line + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + H-Line + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + H-Line + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + H-Line + F-Slash,3,STRONG,KEEP
+Tri-Inv + H-Line + B-Slash,3,STRONG,KEEP
+Tri-Inv + H-Line + V-Line,3,WEAK,CUT
+Tri-Inv + H-Line + Dot,3,STRONG,KEEP
+Tri-Inv + H-Line + Infinity,3,STRONG,KEEP
+Tri-Inv + H-Line + Wave,3,STRONG,KEEP
+Tri-Inv + H-Line + Spiral,3,STRONG,KEEP
+Tri-Inv + F-Slash + Circle,3,STRONG,KEEP
+Tri-Inv + F-Slash + Square,3,STRONG,KEEP
+Tri-Inv + F-Slash + Rhombus,3,STRONG,KEEP
+Tri-Inv + F-Slash + Hexagon,3,STRONG,KEEP
+Tri-Inv + F-Slash + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + F-Slash + Tri-Right,3,STRONG,KEEP
+Tri-Inv + F-Slash + Tri-Left,3,STRONG,KEEP
+Tri-Inv + F-Slash + H-Line,3,STRONG,KEEP
+Tri-Inv + F-Slash + B-Slash,3,RESERVE,RESERVE
+Tri-Inv + F-Slash + V-Line,3,STRONG,KEEP
+Tri-Inv + F-Slash + Dot,3,STRONG,KEEP
+Tri-Inv + F-Slash + Infinity,3,STRONG,KEEP
+Tri-Inv + F-Slash + Wave,3,STRONG,KEEP
+Tri-Inv + F-Slash + Spiral,3,STRONG,KEEP
+Tri-Inv + B-Slash + Circle,3,STRONG,KEEP
+Tri-Inv + B-Slash + Square,3,STRONG,KEEP
+Tri-Inv + B-Slash + Rhombus,3,STRONG,KEEP
+Tri-Inv + B-Slash + Hexagon,3,STRONG,KEEP
+Tri-Inv + B-Slash + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + B-Slash + Tri-Right,3,STRONG,KEEP
+Tri-Inv + B-Slash + Tri-Left,3,STRONG,KEEP
+Tri-Inv + B-Slash + H-Line,3,STRONG,KEEP
+Tri-Inv + B-Slash + F-Slash,3,RESERVE,RESERVE
+Tri-Inv + B-Slash + V-Line,3,STRONG,KEEP
+Tri-Inv + B-Slash + Dot,3,STRONG,KEEP
+Tri-Inv + B-Slash + Infinity,3,STRONG,KEEP
+Tri-Inv + B-Slash + Wave,3,STRONG,KEEP
+Tri-Inv + B-Slash + Spiral,3,STRONG,KEEP
+Tri-Inv + V-Line + Circle,3,STRONG,KEEP
+Tri-Inv + V-Line + Square,3,STRONG,KEEP
+Tri-Inv + V-Line + Rhombus,3,STRONG,KEEP
+Tri-Inv + V-Line + Hexagon,3,STRONG,KEEP
+Tri-Inv + V-Line + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + V-Line + Tri-Right,3,STRONG,KEEP
+Tri-Inv + V-Line + Tri-Left,3,STRONG,KEEP
+Tri-Inv + V-Line + H-Line,3,WEAK,CUT
+Tri-Inv + V-Line + F-Slash,3,STRONG,KEEP
+Tri-Inv + V-Line + B-Slash,3,STRONG,KEEP
+Tri-Inv + V-Line + Dot,3,STRONG,KEEP
+Tri-Inv + V-Line + Infinity,3,STRONG,KEEP
+Tri-Inv + V-Line + Wave,3,STRONG,KEEP
+Tri-Inv + V-Line + Spiral,3,STRONG,KEEP
+Tri-Inv + Dot + Circle,3,STRONG,KEEP
+Tri-Inv + Dot + Square,3,STRONG,KEEP
+Tri-Inv + Dot + Rhombus,3,STRONG,KEEP
+Tri-Inv + Dot + Hexagon,3,STRONG,KEEP
+Tri-Inv + Dot + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Dot + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Dot + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Dot + H-Line,3,STRONG,KEEP
+Tri-Inv + Dot + F-Slash,3,STRONG,KEEP
+Tri-Inv + Dot + B-Slash,3,STRONG,KEEP
+Tri-Inv + Dot + V-Line,3,STRONG,KEEP
+Tri-Inv + Dot + Infinity,3,STRONG,KEEP
+Tri-Inv + Dot + Wave,3,STRONG,KEEP
+Tri-Inv + Dot + Spiral,3,STRONG,KEEP
+Tri-Inv + Infinity + Circle,3,STRONG,KEEP
+Tri-Inv + Infinity + Square,3,STRONG,KEEP
+Tri-Inv + Infinity + Rhombus,3,STRONG,KEEP
+Tri-Inv + Infinity + Hexagon,3,STRONG,KEEP
+Tri-Inv + Infinity + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Infinity + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Infinity + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Infinity + H-Line,3,STRONG,KEEP
+Tri-Inv + Infinity + F-Slash,3,STRONG,KEEP
+Tri-Inv + Infinity + B-Slash,3,STRONG,KEEP
+Tri-Inv + Infinity + V-Line,3,STRONG,KEEP
+Tri-Inv + Infinity + Dot,3,STRONG,KEEP
+Tri-Inv + Infinity + Wave,3,STRONG,KEEP
+Tri-Inv + Infinity + Spiral,3,STRONG,KEEP
+Tri-Inv + Wave + Circle,3,STRONG,KEEP
+Tri-Inv + Wave + Square,3,STRONG,KEEP
+Tri-Inv + Wave + Rhombus,3,STRONG,KEEP
+Tri-Inv + Wave + Hexagon,3,STRONG,KEEP
+Tri-Inv + Wave + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Wave + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Wave + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Wave + H-Line,3,STRONG,KEEP
+Tri-Inv + Wave + F-Slash,3,STRONG,KEEP
+Tri-Inv + Wave + B-Slash,3,STRONG,KEEP
+Tri-Inv + Wave + V-Line,3,STRONG,KEEP
+Tri-Inv + Wave + Dot,3,STRONG,KEEP
+Tri-Inv + Wave + Infinity,3,STRONG,KEEP
+Tri-Inv + Wave + Spiral,3,STRONG,KEEP
+Tri-Inv + Spiral + Circle,3,STRONG,KEEP
+Tri-Inv + Spiral + Square,3,STRONG,KEEP
+Tri-Inv + Spiral + Rhombus,3,STRONG,KEEP
+Tri-Inv + Spiral + Hexagon,3,STRONG,KEEP
+Tri-Inv + Spiral + Tri-Up,3,RESERVE,RESERVE
+Tri-Inv + Spiral + Tri-Right,3,NEUTRAL,CUT
+Tri-Inv + Spiral + Tri-Left,3,NEUTRAL,CUT
+Tri-Inv + Spiral + H-Line,3,STRONG,KEEP
+Tri-Inv + Spiral + F-Slash,3,STRONG,KEEP
+Tri-Inv + Spiral + B-Slash,3,STRONG,KEEP
+Tri-Inv + Spiral + V-Line,3,STRONG,KEEP
+Tri-Inv + Spiral + Dot,3,STRONG,KEEP
+Tri-Inv + Spiral + Infinity,3,STRONG,KEEP
+Tri-Inv + Spiral + Wave,3,STRONG,KEEP
+Tri-Left + Circle + Square,3,WEAK,CUT
+Tri-Left + Circle + Rhombus,3,STRONG,KEEP
+Tri-Left + Circle + Hexagon,3,WEAK,CUT
+Tri-Left + Circle + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Circle + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Circle + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Circle + H-Line,3,STRONG,KEEP
+Tri-Left + Circle + F-Slash,3,STRONG,KEEP
+Tri-Left + Circle + B-Slash,3,STRONG,KEEP
+Tri-Left + Circle + V-Line,3,STRONG,KEEP
+Tri-Left + Circle + Dot,3,STRONG,KEEP
+Tri-Left + Circle + Infinity,3,STRONG,KEEP
+Tri-Left + Circle + Wave,3,STRONG,KEEP
+Tri-Left + Circle + Spiral,3,STRONG,KEEP
+Tri-Left + Square + Circle,3,WEAK,CUT
+Tri-Left + Square + Rhombus,3,STRONG,KEEP
+Tri-Left + Square + Hexagon,3,WEAK,CUT
+Tri-Left + Square + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Square + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Square + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Square + H-Line,3,STRONG,KEEP
+Tri-Left + Square + F-Slash,3,STRONG,KEEP
+Tri-Left + Square + B-Slash,3,STRONG,KEEP
+Tri-Left + Square + V-Line,3,STRONG,KEEP
+Tri-Left + Square + Dot,3,STRONG,KEEP
+Tri-Left + Square + Infinity,3,STRONG,KEEP
+Tri-Left + Square + Wave,3,STRONG,KEEP
+Tri-Left + Square + Spiral,3,STRONG,KEEP
+Tri-Left + Rhombus + Circle,3,STRONG,KEEP
+Tri-Left + Rhombus + Square,3,STRONG,KEEP
+Tri-Left + Rhombus + Hexagon,3,STRONG,KEEP
+Tri-Left + Rhombus + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Rhombus + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Rhombus + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Rhombus + H-Line,3,STRONG,KEEP
+Tri-Left + Rhombus + F-Slash,3,STRONG,KEEP
+Tri-Left + Rhombus + B-Slash,3,STRONG,KEEP
+Tri-Left + Rhombus + V-Line,3,STRONG,KEEP
+Tri-Left + Rhombus + Dot,3,STRONG,KEEP
+Tri-Left + Rhombus + Infinity,3,STRONG,KEEP
+Tri-Left + Rhombus + Wave,3,STRONG,KEEP
+Tri-Left + Rhombus + Spiral,3,STRONG,KEEP
+Tri-Left + Hexagon + Circle,3,WEAK,CUT
+Tri-Left + Hexagon + Square,3,WEAK,CUT
+Tri-Left + Hexagon + Rhombus,3,STRONG,KEEP
+Tri-Left + Hexagon + Tri-Up,3,STRONG,KEEP
+Tri-Left + Hexagon + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Hexagon + Tri-Inv,3,STRONG,KEEP
+Tri-Left + Hexagon + H-Line,3,STRONG,KEEP
+Tri-Left + Hexagon + F-Slash,3,STRONG,KEEP
+Tri-Left + Hexagon + B-Slash,3,STRONG,KEEP
+Tri-Left + Hexagon + V-Line,3,STRONG,KEEP
+Tri-Left + Hexagon + Dot,3,STRONG,KEEP
+Tri-Left + Hexagon + Infinity,3,STRONG,KEEP
+Tri-Left + Hexagon + Wave,3,STRONG,KEEP
+Tri-Left + Hexagon + Spiral,3,STRONG,KEEP
+Tri-Left + Tri-Up + Circle,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Square,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Rhombus,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Hexagon,3,STRONG,KEEP
+Tri-Left + Tri-Up + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Tri-Left + Tri-Up + H-Line,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + F-Slash,3,STRONG,KEEP
+Tri-Left + Tri-Up + B-Slash,3,STRONG,KEEP
+Tri-Left + Tri-Up + V-Line,3,STRONG,KEEP
+Tri-Left + Tri-Up + Dot,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Infinity,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Wave,3,NEUTRAL,CUT
+Tri-Left + Tri-Up + Spiral,3,NEUTRAL,CUT
+Tri-Left + Tri-Right + Circle,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Square,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Rhombus,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Hexagon,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Tri-Up,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Tri-Inv,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + H-Line,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + F-Slash,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + B-Slash,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + V-Line,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Dot,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Infinity,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Wave,3,RESERVE,RESERVE
+Tri-Left + Tri-Right + Spiral,3,RESERVE,RESERVE
+Tri-Left + Tri-Inv + Circle,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Square,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Rhombus,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Hexagon,3,STRONG,KEEP
+Tri-Left + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Tri-Left + Tri-Inv + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Tri-Inv + H-Line,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + F-Slash,3,STRONG,KEEP
+Tri-Left + Tri-Inv + B-Slash,3,STRONG,KEEP
+Tri-Left + Tri-Inv + V-Line,3,STRONG,KEEP
+Tri-Left + Tri-Inv + Dot,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Infinity,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Wave,3,NEUTRAL,CUT
+Tri-Left + Tri-Inv + Spiral,3,NEUTRAL,CUT
+Tri-Left + H-Line + Circle,3,STRONG,KEEP
+Tri-Left + H-Line + Square,3,STRONG,KEEP
+Tri-Left + H-Line + Rhombus,3,STRONG,KEEP
+Tri-Left + H-Line + Hexagon,3,STRONG,KEEP
+Tri-Left + H-Line + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + H-Line + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + H-Line + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + H-Line + F-Slash,3,STRONG,KEEP
+Tri-Left + H-Line + B-Slash,3,STRONG,KEEP
+Tri-Left + H-Line + V-Line,3,WEAK,CUT
+Tri-Left + H-Line + Dot,3,STRONG,KEEP
+Tri-Left + H-Line + Infinity,3,STRONG,KEEP
+Tri-Left + H-Line + Wave,3,STRONG,KEEP
+Tri-Left + H-Line + Spiral,3,STRONG,KEEP
+Tri-Left + F-Slash + Circle,3,STRONG,KEEP
+Tri-Left + F-Slash + Square,3,STRONG,KEEP
+Tri-Left + F-Slash + Rhombus,3,STRONG,KEEP
+Tri-Left + F-Slash + Hexagon,3,STRONG,KEEP
+Tri-Left + F-Slash + Tri-Up,3,STRONG,KEEP
+Tri-Left + F-Slash + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + F-Slash + Tri-Inv,3,STRONG,KEEP
+Tri-Left + F-Slash + H-Line,3,STRONG,KEEP
+Tri-Left + F-Slash + B-Slash,3,RESERVE,RESERVE
+Tri-Left + F-Slash + V-Line,3,STRONG,KEEP
+Tri-Left + F-Slash + Dot,3,STRONG,KEEP
+Tri-Left + F-Slash + Infinity,3,STRONG,KEEP
+Tri-Left + F-Slash + Wave,3,STRONG,KEEP
+Tri-Left + F-Slash + Spiral,3,STRONG,KEEP
+Tri-Left + B-Slash + Circle,3,STRONG,KEEP
+Tri-Left + B-Slash + Square,3,STRONG,KEEP
+Tri-Left + B-Slash + Rhombus,3,STRONG,KEEP
+Tri-Left + B-Slash + Hexagon,3,STRONG,KEEP
+Tri-Left + B-Slash + Tri-Up,3,STRONG,KEEP
+Tri-Left + B-Slash + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + B-Slash + Tri-Inv,3,STRONG,KEEP
+Tri-Left + B-Slash + H-Line,3,STRONG,KEEP
+Tri-Left + B-Slash + F-Slash,3,RESERVE,RESERVE
+Tri-Left + B-Slash + V-Line,3,STRONG,KEEP
+Tri-Left + B-Slash + Dot,3,STRONG,KEEP
+Tri-Left + B-Slash + Infinity,3,STRONG,KEEP
+Tri-Left + B-Slash + Wave,3,STRONG,KEEP
+Tri-Left + B-Slash + Spiral,3,STRONG,KEEP
+Tri-Left + V-Line + Circle,3,STRONG,KEEP
+Tri-Left + V-Line + Square,3,STRONG,KEEP
+Tri-Left + V-Line + Rhombus,3,STRONG,KEEP
+Tri-Left + V-Line + Hexagon,3,STRONG,KEEP
+Tri-Left + V-Line + Tri-Up,3,STRONG,KEEP
+Tri-Left + V-Line + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + V-Line + Tri-Inv,3,STRONG,KEEP
+Tri-Left + V-Line + H-Line,3,WEAK,CUT
+Tri-Left + V-Line + F-Slash,3,STRONG,KEEP
+Tri-Left + V-Line + B-Slash,3,STRONG,KEEP
+Tri-Left + V-Line + Dot,3,STRONG,KEEP
+Tri-Left + V-Line + Infinity,3,STRONG,KEEP
+Tri-Left + V-Line + Wave,3,STRONG,KEEP
+Tri-Left + V-Line + Spiral,3,STRONG,KEEP
+Tri-Left + Dot + Circle,3,STRONG,KEEP
+Tri-Left + Dot + Square,3,STRONG,KEEP
+Tri-Left + Dot + Rhombus,3,STRONG,KEEP
+Tri-Left + Dot + Hexagon,3,STRONG,KEEP
+Tri-Left + Dot + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Dot + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Dot + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Dot + H-Line,3,STRONG,KEEP
+Tri-Left + Dot + F-Slash,3,STRONG,KEEP
+Tri-Left + Dot + B-Slash,3,STRONG,KEEP
+Tri-Left + Dot + V-Line,3,STRONG,KEEP
+Tri-Left + Dot + Infinity,3,STRONG,KEEP
+Tri-Left + Dot + Wave,3,STRONG,KEEP
+Tri-Left + Dot + Spiral,3,STRONG,KEEP
+Tri-Left + Infinity + Circle,3,STRONG,KEEP
+Tri-Left + Infinity + Square,3,STRONG,KEEP
+Tri-Left + Infinity + Rhombus,3,STRONG,KEEP
+Tri-Left + Infinity + Hexagon,3,STRONG,KEEP
+Tri-Left + Infinity + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Infinity + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Infinity + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Infinity + H-Line,3,STRONG,KEEP
+Tri-Left + Infinity + F-Slash,3,STRONG,KEEP
+Tri-Left + Infinity + B-Slash,3,STRONG,KEEP
+Tri-Left + Infinity + V-Line,3,STRONG,KEEP
+Tri-Left + Infinity + Dot,3,STRONG,KEEP
+Tri-Left + Infinity + Wave,3,STRONG,KEEP
+Tri-Left + Infinity + Spiral,3,STRONG,KEEP
+Tri-Left + Wave + Circle,3,STRONG,KEEP
+Tri-Left + Wave + Square,3,STRONG,KEEP
+Tri-Left + Wave + Rhombus,3,STRONG,KEEP
+Tri-Left + Wave + Hexagon,3,STRONG,KEEP
+Tri-Left + Wave + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Wave + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Wave + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Wave + H-Line,3,STRONG,KEEP
+Tri-Left + Wave + F-Slash,3,STRONG,KEEP
+Tri-Left + Wave + B-Slash,3,STRONG,KEEP
+Tri-Left + Wave + V-Line,3,STRONG,KEEP
+Tri-Left + Wave + Dot,3,STRONG,KEEP
+Tri-Left + Wave + Infinity,3,STRONG,KEEP
+Tri-Left + Wave + Spiral,3,STRONG,KEEP
+Tri-Left + Spiral + Circle,3,STRONG,KEEP
+Tri-Left + Spiral + Square,3,STRONG,KEEP
+Tri-Left + Spiral + Rhombus,3,STRONG,KEEP
+Tri-Left + Spiral + Hexagon,3,STRONG,KEEP
+Tri-Left + Spiral + Tri-Up,3,NEUTRAL,CUT
+Tri-Left + Spiral + Tri-Right,3,RESERVE,RESERVE
+Tri-Left + Spiral + Tri-Inv,3,NEUTRAL,CUT
+Tri-Left + Spiral + H-Line,3,STRONG,KEEP
+Tri-Left + Spiral + F-Slash,3,STRONG,KEEP
+Tri-Left + Spiral + B-Slash,3,STRONG,KEEP
+Tri-Left + Spiral + V-Line,3,STRONG,KEEP
+Tri-Left + Spiral + Dot,3,STRONG,KEEP
+Tri-Left + Spiral + Infinity,3,STRONG,KEEP
+Tri-Left + Spiral + Wave,3,STRONG,KEEP
+H-Line + Circle + Square,3,WEAK,CUT
+H-Line + Circle + Rhombus,3,STRONG,KEEP
+H-Line + Circle + Hexagon,3,WEAK,CUT
+H-Line + Circle + Tri-Up,3,STRONG,KEEP
+H-Line + Circle + Tri-Right,3,STRONG,KEEP
+H-Line + Circle + Tri-Inv,3,STRONG,KEEP
+H-Line + Circle + Tri-Left,3,STRONG,KEEP
+H-Line + Circle + F-Slash,3,STRONG,KEEP
+H-Line + Circle + B-Slash,3,STRONG,KEEP
+H-Line + Circle + V-Line,3,WEAK,CUT
+H-Line + Circle + Dot,3,STRONG,KEEP
+H-Line + Circle + Infinity,3,STRONG,KEEP
+H-Line + Circle + Wave,3,STRONG,KEEP
+H-Line + Circle + Spiral,3,STRONG,KEEP
+H-Line + Square + Circle,3,WEAK,CUT
+H-Line + Square + Rhombus,3,STRONG,KEEP
+H-Line + Square + Hexagon,3,WEAK,CUT
+H-Line + Square + Tri-Up,3,STRONG,KEEP
+H-Line + Square + Tri-Right,3,STRONG,KEEP
+H-Line + Square + Tri-Inv,3,STRONG,KEEP
+H-Line + Square + Tri-Left,3,STRONG,KEEP
+H-Line + Square + F-Slash,3,STRONG,KEEP
+H-Line + Square + B-Slash,3,STRONG,KEEP
+H-Line + Square + V-Line,3,WEAK,CUT
+H-Line + Square + Dot,3,STRONG,KEEP
+H-Line + Square + Infinity,3,STRONG,KEEP
+H-Line + Square + Wave,3,STRONG,KEEP
+H-Line + Square + Spiral,3,STRONG,KEEP
+H-Line + Rhombus + Circle,3,STRONG,KEEP
+H-Line + Rhombus + Square,3,STRONG,KEEP
+H-Line + Rhombus + Hexagon,3,STRONG,KEEP
+H-Line + Rhombus + Tri-Up,3,STRONG,KEEP
+H-Line + Rhombus + Tri-Right,3,STRONG,KEEP
+H-Line + Rhombus + Tri-Inv,3,STRONG,KEEP
+H-Line + Rhombus + Tri-Left,3,STRONG,KEEP
+H-Line + Rhombus + F-Slash,3,STRONG,KEEP
+H-Line + Rhombus + B-Slash,3,STRONG,KEEP
+H-Line + Rhombus + V-Line,3,WEAK,CUT
+H-Line + Rhombus + Dot,3,STRONG,KEEP
+H-Line + Rhombus + Infinity,3,STRONG,KEEP
+H-Line + Rhombus + Wave,3,STRONG,KEEP
+H-Line + Rhombus + Spiral,3,STRONG,KEEP
+H-Line + Hexagon + Circle,3,WEAK,CUT
+H-Line + Hexagon + Square,3,WEAK,CUT
+H-Line + Hexagon + Rhombus,3,STRONG,KEEP
+H-Line + Hexagon + Tri-Up,3,STRONG,KEEP
+H-Line + Hexagon + Tri-Right,3,STRONG,KEEP
+H-Line + Hexagon + Tri-Inv,3,STRONG,KEEP
+H-Line + Hexagon + Tri-Left,3,STRONG,KEEP
+H-Line + Hexagon + F-Slash,3,STRONG,KEEP
+H-Line + Hexagon + B-Slash,3,STRONG,KEEP
+H-Line + Hexagon + V-Line,3,WEAK,CUT
+H-Line + Hexagon + Dot,3,STRONG,KEEP
+H-Line + Hexagon + Infinity,3,STRONG,KEEP
+H-Line + Hexagon + Wave,3,STRONG,KEEP
+H-Line + Hexagon + Spiral,3,STRONG,KEEP
+H-Line + Tri-Up + Circle,3,STRONG,KEEP
+H-Line + Tri-Up + Square,3,STRONG,KEEP
+H-Line + Tri-Up + Rhombus,3,STRONG,KEEP
+H-Line + Tri-Up + Hexagon,3,STRONG,KEEP
+H-Line + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+H-Line + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+H-Line + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+H-Line + Tri-Up + F-Slash,3,STRONG,KEEP
+H-Line + Tri-Up + B-Slash,3,STRONG,KEEP
+H-Line + Tri-Up + V-Line,3,WEAK,CUT
+H-Line + Tri-Up + Dot,3,STRONG,KEEP
+H-Line + Tri-Up + Infinity,3,STRONG,KEEP
+H-Line + Tri-Up + Wave,3,STRONG,KEEP
+H-Line + Tri-Up + Spiral,3,STRONG,KEEP
+H-Line + Tri-Right + Circle,3,STRONG,KEEP
+H-Line + Tri-Right + Square,3,STRONG,KEEP
+H-Line + Tri-Right + Rhombus,3,STRONG,KEEP
+H-Line + Tri-Right + Hexagon,3,STRONG,KEEP
+H-Line + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+H-Line + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+H-Line + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+H-Line + Tri-Right + F-Slash,3,STRONG,KEEP
+H-Line + Tri-Right + B-Slash,3,STRONG,KEEP
+H-Line + Tri-Right + V-Line,3,WEAK,CUT
+H-Line + Tri-Right + Dot,3,STRONG,KEEP
+H-Line + Tri-Right + Infinity,3,STRONG,KEEP
+H-Line + Tri-Right + Wave,3,STRONG,KEEP
+H-Line + Tri-Right + Spiral,3,STRONG,KEEP
+H-Line + Tri-Inv + Circle,3,STRONG,KEEP
+H-Line + Tri-Inv + Square,3,STRONG,KEEP
+H-Line + Tri-Inv + Rhombus,3,STRONG,KEEP
+H-Line + Tri-Inv + Hexagon,3,STRONG,KEEP
+H-Line + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+H-Line + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+H-Line + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+H-Line + Tri-Inv + F-Slash,3,STRONG,KEEP
+H-Line + Tri-Inv + B-Slash,3,STRONG,KEEP
+H-Line + Tri-Inv + V-Line,3,WEAK,CUT
+H-Line + Tri-Inv + Dot,3,STRONG,KEEP
+H-Line + Tri-Inv + Infinity,3,STRONG,KEEP
+H-Line + Tri-Inv + Wave,3,STRONG,KEEP
+H-Line + Tri-Inv + Spiral,3,STRONG,KEEP
+H-Line + Tri-Left + Circle,3,STRONG,KEEP
+H-Line + Tri-Left + Square,3,STRONG,KEEP
+H-Line + Tri-Left + Rhombus,3,STRONG,KEEP
+H-Line + Tri-Left + Hexagon,3,STRONG,KEEP
+H-Line + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+H-Line + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+H-Line + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+H-Line + Tri-Left + F-Slash,3,STRONG,KEEP
+H-Line + Tri-Left + B-Slash,3,STRONG,KEEP
+H-Line + Tri-Left + V-Line,3,WEAK,CUT
+H-Line + Tri-Left + Dot,3,STRONG,KEEP
+H-Line + Tri-Left + Infinity,3,STRONG,KEEP
+H-Line + Tri-Left + Wave,3,STRONG,KEEP
+H-Line + Tri-Left + Spiral,3,STRONG,KEEP
+H-Line + F-Slash + Circle,3,STRONG,KEEP
+H-Line + F-Slash + Square,3,STRONG,KEEP
+H-Line + F-Slash + Rhombus,3,STRONG,KEEP
+H-Line + F-Slash + Hexagon,3,STRONG,KEEP
+H-Line + F-Slash + Tri-Up,3,STRONG,KEEP
+H-Line + F-Slash + Tri-Right,3,STRONG,KEEP
+H-Line + F-Slash + Tri-Inv,3,STRONG,KEEP
+H-Line + F-Slash + Tri-Left,3,STRONG,KEEP
+H-Line + F-Slash + B-Slash,3,RESERVE,RESERVE
+H-Line + F-Slash + V-Line,3,WEAK,CUT
+H-Line + F-Slash + Dot,3,STRONG,KEEP
+H-Line + F-Slash + Infinity,3,STRONG,KEEP
+H-Line + F-Slash + Wave,3,STRONG,KEEP
+H-Line + F-Slash + Spiral,3,STRONG,KEEP
+H-Line + B-Slash + Circle,3,STRONG,KEEP
+H-Line + B-Slash + Square,3,STRONG,KEEP
+H-Line + B-Slash + Rhombus,3,STRONG,KEEP
+H-Line + B-Slash + Hexagon,3,STRONG,KEEP
+H-Line + B-Slash + Tri-Up,3,STRONG,KEEP
+H-Line + B-Slash + Tri-Right,3,STRONG,KEEP
+H-Line + B-Slash + Tri-Inv,3,STRONG,KEEP
+H-Line + B-Slash + Tri-Left,3,STRONG,KEEP
+H-Line + B-Slash + F-Slash,3,RESERVE,RESERVE
+H-Line + B-Slash + V-Line,3,WEAK,CUT
+H-Line + B-Slash + Dot,3,STRONG,KEEP
+H-Line + B-Slash + Infinity,3,STRONG,KEEP
+H-Line + B-Slash + Wave,3,STRONG,KEEP
+H-Line + B-Slash + Spiral,3,STRONG,KEEP
+H-Line + V-Line + Circle,3,WEAK,CUT
+H-Line + V-Line + Square,3,WEAK,CUT
+H-Line + V-Line + Rhombus,3,WEAK,CUT
+H-Line + V-Line + Hexagon,3,WEAK,CUT
+H-Line + V-Line + Tri-Up,3,WEAK,CUT
+H-Line + V-Line + Tri-Right,3,WEAK,CUT
+H-Line + V-Line + Tri-Inv,3,WEAK,CUT
+H-Line + V-Line + Tri-Left,3,WEAK,CUT
+H-Line + V-Line + F-Slash,3,WEAK,CUT
+H-Line + V-Line + B-Slash,3,WEAK,CUT
+H-Line + V-Line + Dot,3,WEAK,CUT
+H-Line + V-Line + Infinity,3,WEAK,CUT
+H-Line + V-Line + Wave,3,WEAK,CUT
+H-Line + V-Line + Spiral,3,WEAK,CUT
+H-Line + Dot + Circle,3,STRONG,KEEP
+H-Line + Dot + Square,3,STRONG,KEEP
+H-Line + Dot + Rhombus,3,STRONG,KEEP
+H-Line + Dot + Hexagon,3,STRONG,KEEP
+H-Line + Dot + Tri-Up,3,STRONG,KEEP
+H-Line + Dot + Tri-Right,3,STRONG,KEEP
+H-Line + Dot + Tri-Inv,3,STRONG,KEEP
+H-Line + Dot + Tri-Left,3,STRONG,KEEP
+H-Line + Dot + F-Slash,3,STRONG,KEEP
+H-Line + Dot + B-Slash,3,STRONG,KEEP
+H-Line + Dot + V-Line,3,WEAK,CUT
+H-Line + Dot + Infinity,3,STRONG,KEEP
+H-Line + Dot + Wave,3,STRONG,KEEP
+H-Line + Dot + Spiral,3,STRONG,KEEP
+H-Line + Infinity + Circle,3,STRONG,KEEP
+H-Line + Infinity + Square,3,STRONG,KEEP
+H-Line + Infinity + Rhombus,3,STRONG,KEEP
+H-Line + Infinity + Hexagon,3,STRONG,KEEP
+H-Line + Infinity + Tri-Up,3,STRONG,KEEP
+H-Line + Infinity + Tri-Right,3,STRONG,KEEP
+H-Line + Infinity + Tri-Inv,3,STRONG,KEEP
+H-Line + Infinity + Tri-Left,3,STRONG,KEEP
+H-Line + Infinity + F-Slash,3,STRONG,KEEP
+H-Line + Infinity + B-Slash,3,STRONG,KEEP
+H-Line + Infinity + V-Line,3,WEAK,CUT
+H-Line + Infinity + Dot,3,STRONG,KEEP
+H-Line + Infinity + Wave,3,STRONG,KEEP
+H-Line + Infinity + Spiral,3,STRONG,KEEP
+H-Line + Wave + Circle,3,STRONG,KEEP
+H-Line + Wave + Square,3,STRONG,KEEP
+H-Line + Wave + Rhombus,3,STRONG,KEEP
+H-Line + Wave + Hexagon,3,STRONG,KEEP
+H-Line + Wave + Tri-Up,3,STRONG,KEEP
+H-Line + Wave + Tri-Right,3,STRONG,KEEP
+H-Line + Wave + Tri-Inv,3,STRONG,KEEP
+H-Line + Wave + Tri-Left,3,STRONG,KEEP
+H-Line + Wave + F-Slash,3,STRONG,KEEP
+H-Line + Wave + B-Slash,3,STRONG,KEEP
+H-Line + Wave + V-Line,3,WEAK,CUT
+H-Line + Wave + Dot,3,STRONG,KEEP
+H-Line + Wave + Infinity,3,STRONG,KEEP
+H-Line + Wave + Spiral,3,STRONG,KEEP
+H-Line + Spiral + Circle,3,STRONG,KEEP
+H-Line + Spiral + Square,3,STRONG,KEEP
+H-Line + Spiral + Rhombus,3,STRONG,KEEP
+H-Line + Spiral + Hexagon,3,STRONG,KEEP
+H-Line + Spiral + Tri-Up,3,STRONG,KEEP
+H-Line + Spiral + Tri-Right,3,STRONG,KEEP
+H-Line + Spiral + Tri-Inv,3,STRONG,KEEP
+H-Line + Spiral + Tri-Left,3,STRONG,KEEP
+H-Line + Spiral + F-Slash,3,STRONG,KEEP
+H-Line + Spiral + B-Slash,3,STRONG,KEEP
+H-Line + Spiral + V-Line,3,WEAK,CUT
+H-Line + Spiral + Dot,3,STRONG,KEEP
+H-Line + Spiral + Infinity,3,STRONG,KEEP
+H-Line + Spiral + Wave,3,STRONG,KEEP
+F-Slash + Circle + Square,3,WEAK,CUT
+F-Slash + Circle + Rhombus,3,STRONG,KEEP
+F-Slash + Circle + Hexagon,3,WEAK,CUT
+F-Slash + Circle + Tri-Up,3,STRONG,KEEP
+F-Slash + Circle + Tri-Right,3,STRONG,KEEP
+F-Slash + Circle + Tri-Inv,3,STRONG,KEEP
+F-Slash + Circle + Tri-Left,3,STRONG,KEEP
+F-Slash + Circle + H-Line,3,STRONG,KEEP
+F-Slash + Circle + B-Slash,3,RESERVE,RESERVE
+F-Slash + Circle + V-Line,3,STRONG,KEEP
+F-Slash + Circle + Dot,3,STRONG,KEEP
+F-Slash + Circle + Infinity,3,STRONG,KEEP
+F-Slash + Circle + Wave,3,STRONG,KEEP
+F-Slash + Circle + Spiral,3,STRONG,KEEP
+F-Slash + Square + Circle,3,WEAK,CUT
+F-Slash + Square + Rhombus,3,STRONG,KEEP
+F-Slash + Square + Hexagon,3,WEAK,CUT
+F-Slash + Square + Tri-Up,3,STRONG,KEEP
+F-Slash + Square + Tri-Right,3,STRONG,KEEP
+F-Slash + Square + Tri-Inv,3,STRONG,KEEP
+F-Slash + Square + Tri-Left,3,STRONG,KEEP
+F-Slash + Square + H-Line,3,STRONG,KEEP
+F-Slash + Square + B-Slash,3,RESERVE,RESERVE
+F-Slash + Square + V-Line,3,STRONG,KEEP
+F-Slash + Square + Dot,3,STRONG,KEEP
+F-Slash + Square + Infinity,3,STRONG,KEEP
+F-Slash + Square + Wave,3,STRONG,KEEP
+F-Slash + Square + Spiral,3,STRONG,KEEP
+F-Slash + Rhombus + Circle,3,STRONG,KEEP
+F-Slash + Rhombus + Square,3,STRONG,KEEP
+F-Slash + Rhombus + Hexagon,3,STRONG,KEEP
+F-Slash + Rhombus + Tri-Up,3,STRONG,KEEP
+F-Slash + Rhombus + Tri-Right,3,STRONG,KEEP
+F-Slash + Rhombus + Tri-Inv,3,STRONG,KEEP
+F-Slash + Rhombus + Tri-Left,3,STRONG,KEEP
+F-Slash + Rhombus + H-Line,3,STRONG,KEEP
+F-Slash + Rhombus + B-Slash,3,RESERVE,RESERVE
+F-Slash + Rhombus + V-Line,3,STRONG,KEEP
+F-Slash + Rhombus + Dot,3,STRONG,KEEP
+F-Slash + Rhombus + Infinity,3,STRONG,KEEP
+F-Slash + Rhombus + Wave,3,STRONG,KEEP
+F-Slash + Rhombus + Spiral,3,STRONG,KEEP
+F-Slash + Hexagon + Circle,3,WEAK,CUT
+F-Slash + Hexagon + Square,3,WEAK,CUT
+F-Slash + Hexagon + Rhombus,3,STRONG,KEEP
+F-Slash + Hexagon + Tri-Up,3,STRONG,KEEP
+F-Slash + Hexagon + Tri-Right,3,STRONG,KEEP
+F-Slash + Hexagon + Tri-Inv,3,STRONG,KEEP
+F-Slash + Hexagon + Tri-Left,3,STRONG,KEEP
+F-Slash + Hexagon + H-Line,3,STRONG,KEEP
+F-Slash + Hexagon + B-Slash,3,RESERVE,RESERVE
+F-Slash + Hexagon + V-Line,3,STRONG,KEEP
+F-Slash + Hexagon + Dot,3,STRONG,KEEP
+F-Slash + Hexagon + Infinity,3,STRONG,KEEP
+F-Slash + Hexagon + Wave,3,STRONG,KEEP
+F-Slash + Hexagon + Spiral,3,STRONG,KEEP
+F-Slash + Tri-Up + Circle,3,STRONG,KEEP
+F-Slash + Tri-Up + Square,3,STRONG,KEEP
+F-Slash + Tri-Up + Rhombus,3,STRONG,KEEP
+F-Slash + Tri-Up + Hexagon,3,STRONG,KEEP
+F-Slash + Tri-Up + Tri-Right,3,STRONG,KEEP
+F-Slash + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+F-Slash + Tri-Up + Tri-Left,3,STRONG,KEEP
+F-Slash + Tri-Up + H-Line,3,STRONG,KEEP
+F-Slash + Tri-Up + B-Slash,3,RESERVE,RESERVE
+F-Slash + Tri-Up + V-Line,3,STRONG,KEEP
+F-Slash + Tri-Up + Dot,3,STRONG,KEEP
+F-Slash + Tri-Up + Infinity,3,STRONG,KEEP
+F-Slash + Tri-Up + Wave,3,STRONG,KEEP
+F-Slash + Tri-Up + Spiral,3,STRONG,KEEP
+F-Slash + Tri-Right + Circle,3,STRONG,KEEP
+F-Slash + Tri-Right + Square,3,STRONG,KEEP
+F-Slash + Tri-Right + Rhombus,3,STRONG,KEEP
+F-Slash + Tri-Right + Hexagon,3,STRONG,KEEP
+F-Slash + Tri-Right + Tri-Up,3,STRONG,KEEP
+F-Slash + Tri-Right + Tri-Inv,3,STRONG,KEEP
+F-Slash + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+F-Slash + Tri-Right + H-Line,3,STRONG,KEEP
+F-Slash + Tri-Right + B-Slash,3,RESERVE,RESERVE
+F-Slash + Tri-Right + V-Line,3,STRONG,KEEP
+F-Slash + Tri-Right + Dot,3,STRONG,KEEP
+F-Slash + Tri-Right + Infinity,3,STRONG,KEEP
+F-Slash + Tri-Right + Wave,3,STRONG,KEEP
+F-Slash + Tri-Right + Spiral,3,STRONG,KEEP
+F-Slash + Tri-Inv + Circle,3,STRONG,KEEP
+F-Slash + Tri-Inv + Square,3,STRONG,KEEP
+F-Slash + Tri-Inv + Rhombus,3,STRONG,KEEP
+F-Slash + Tri-Inv + Hexagon,3,STRONG,KEEP
+F-Slash + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+F-Slash + Tri-Inv + Tri-Right,3,STRONG,KEEP
+F-Slash + Tri-Inv + Tri-Left,3,STRONG,KEEP
+F-Slash + Tri-Inv + H-Line,3,STRONG,KEEP
+F-Slash + Tri-Inv + B-Slash,3,RESERVE,RESERVE
+F-Slash + Tri-Inv + V-Line,3,STRONG,KEEP
+F-Slash + Tri-Inv + Dot,3,STRONG,KEEP
+F-Slash + Tri-Inv + Infinity,3,STRONG,KEEP
+F-Slash + Tri-Inv + Wave,3,STRONG,KEEP
+F-Slash + Tri-Inv + Spiral,3,STRONG,KEEP
+F-Slash + Tri-Left + Circle,3,STRONG,KEEP
+F-Slash + Tri-Left + Square,3,STRONG,KEEP
+F-Slash + Tri-Left + Rhombus,3,STRONG,KEEP
+F-Slash + Tri-Left + Hexagon,3,STRONG,KEEP
+F-Slash + Tri-Left + Tri-Up,3,STRONG,KEEP
+F-Slash + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+F-Slash + Tri-Left + Tri-Inv,3,STRONG,KEEP
+F-Slash + Tri-Left + H-Line,3,STRONG,KEEP
+F-Slash + Tri-Left + B-Slash,3,RESERVE,RESERVE
+F-Slash + Tri-Left + V-Line,3,STRONG,KEEP
+F-Slash + Tri-Left + Dot,3,STRONG,KEEP
+F-Slash + Tri-Left + Infinity,3,STRONG,KEEP
+F-Slash + Tri-Left + Wave,3,STRONG,KEEP
+F-Slash + Tri-Left + Spiral,3,STRONG,KEEP
+F-Slash + H-Line + Circle,3,STRONG,KEEP
+F-Slash + H-Line + Square,3,STRONG,KEEP
+F-Slash + H-Line + Rhombus,3,STRONG,KEEP
+F-Slash + H-Line + Hexagon,3,STRONG,KEEP
+F-Slash + H-Line + Tri-Up,3,STRONG,KEEP
+F-Slash + H-Line + Tri-Right,3,STRONG,KEEP
+F-Slash + H-Line + Tri-Inv,3,STRONG,KEEP
+F-Slash + H-Line + Tri-Left,3,STRONG,KEEP
+F-Slash + H-Line + B-Slash,3,RESERVE,RESERVE
+F-Slash + H-Line + V-Line,3,WEAK,CUT
+F-Slash + H-Line + Dot,3,STRONG,KEEP
+F-Slash + H-Line + Infinity,3,STRONG,KEEP
+F-Slash + H-Line + Wave,3,STRONG,KEEP
+F-Slash + H-Line + Spiral,3,STRONG,KEEP
+F-Slash + B-Slash + Circle,3,RESERVE,RESERVE
+F-Slash + B-Slash + Square,3,RESERVE,RESERVE
+F-Slash + B-Slash + Rhombus,3,RESERVE,RESERVE
+F-Slash + B-Slash + Hexagon,3,RESERVE,RESERVE
+F-Slash + B-Slash + Tri-Up,3,RESERVE,RESERVE
+F-Slash + B-Slash + Tri-Right,3,RESERVE,RESERVE
+F-Slash + B-Slash + Tri-Inv,3,RESERVE,RESERVE
+F-Slash + B-Slash + Tri-Left,3,RESERVE,RESERVE
+F-Slash + B-Slash + H-Line,3,RESERVE,RESERVE
+F-Slash + B-Slash + V-Line,3,RESERVE,RESERVE
+F-Slash + B-Slash + Dot,3,RESERVE,RESERVE
+F-Slash + B-Slash + Infinity,3,RESERVE,RESERVE
+F-Slash + B-Slash + Wave,3,RESERVE,RESERVE
+F-Slash + B-Slash + Spiral,3,RESERVE,RESERVE
+F-Slash + V-Line + Circle,3,STRONG,KEEP
+F-Slash + V-Line + Square,3,STRONG,KEEP
+F-Slash + V-Line + Rhombus,3,STRONG,KEEP
+F-Slash + V-Line + Hexagon,3,STRONG,KEEP
+F-Slash + V-Line + Tri-Up,3,STRONG,KEEP
+F-Slash + V-Line + Tri-Right,3,STRONG,KEEP
+F-Slash + V-Line + Tri-Inv,3,STRONG,KEEP
+F-Slash + V-Line + Tri-Left,3,STRONG,KEEP
+F-Slash + V-Line + H-Line,3,WEAK,CUT
+F-Slash + V-Line + B-Slash,3,RESERVE,RESERVE
+F-Slash + V-Line + Dot,3,STRONG,KEEP
+F-Slash + V-Line + Infinity,3,STRONG,KEEP
+F-Slash + V-Line + Wave,3,STRONG,KEEP
+F-Slash + V-Line + Spiral,3,STRONG,KEEP
+F-Slash + Dot + Circle,3,STRONG,KEEP
+F-Slash + Dot + Square,3,STRONG,KEEP
+F-Slash + Dot + Rhombus,3,STRONG,KEEP
+F-Slash + Dot + Hexagon,3,STRONG,KEEP
+F-Slash + Dot + Tri-Up,3,STRONG,KEEP
+F-Slash + Dot + Tri-Right,3,STRONG,KEEP
+F-Slash + Dot + Tri-Inv,3,STRONG,KEEP
+F-Slash + Dot + Tri-Left,3,STRONG,KEEP
+F-Slash + Dot + H-Line,3,STRONG,KEEP
+F-Slash + Dot + B-Slash,3,RESERVE,RESERVE
+F-Slash + Dot + V-Line,3,STRONG,KEEP
+F-Slash + Dot + Infinity,3,STRONG,KEEP
+F-Slash + Dot + Wave,3,STRONG,KEEP
+F-Slash + Dot + Spiral,3,STRONG,KEEP
+F-Slash + Infinity + Circle,3,STRONG,KEEP
+F-Slash + Infinity + Square,3,STRONG,KEEP
+F-Slash + Infinity + Rhombus,3,STRONG,KEEP
+F-Slash + Infinity + Hexagon,3,STRONG,KEEP
+F-Slash + Infinity + Tri-Up,3,STRONG,KEEP
+F-Slash + Infinity + Tri-Right,3,STRONG,KEEP
+F-Slash + Infinity + Tri-Inv,3,STRONG,KEEP
+F-Slash + Infinity + Tri-Left,3,STRONG,KEEP
+F-Slash + Infinity + H-Line,3,STRONG,KEEP
+F-Slash + Infinity + B-Slash,3,RESERVE,RESERVE
+F-Slash + Infinity + V-Line,3,STRONG,KEEP
+F-Slash + Infinity + Dot,3,STRONG,KEEP
+F-Slash + Infinity + Wave,3,STRONG,KEEP
+F-Slash + Infinity + Spiral,3,STRONG,KEEP
+F-Slash + Wave + Circle,3,STRONG,KEEP
+F-Slash + Wave + Square,3,STRONG,KEEP
+F-Slash + Wave + Rhombus,3,STRONG,KEEP
+F-Slash + Wave + Hexagon,3,STRONG,KEEP
+F-Slash + Wave + Tri-Up,3,STRONG,KEEP
+F-Slash + Wave + Tri-Right,3,STRONG,KEEP
+F-Slash + Wave + Tri-Inv,3,STRONG,KEEP
+F-Slash + Wave + Tri-Left,3,STRONG,KEEP
+F-Slash + Wave + H-Line,3,STRONG,KEEP
+F-Slash + Wave + B-Slash,3,RESERVE,RESERVE
+F-Slash + Wave + V-Line,3,STRONG,KEEP
+F-Slash + Wave + Dot,3,STRONG,KEEP
+F-Slash + Wave + Infinity,3,STRONG,KEEP
+F-Slash + Wave + Spiral,3,STRONG,KEEP
+F-Slash + Spiral + Circle,3,STRONG,KEEP
+F-Slash + Spiral + Square,3,STRONG,KEEP
+F-Slash + Spiral + Rhombus,3,STRONG,KEEP
+F-Slash + Spiral + Hexagon,3,STRONG,KEEP
+F-Slash + Spiral + Tri-Up,3,STRONG,KEEP
+F-Slash + Spiral + Tri-Right,3,STRONG,KEEP
+F-Slash + Spiral + Tri-Inv,3,STRONG,KEEP
+F-Slash + Spiral + Tri-Left,3,STRONG,KEEP
+F-Slash + Spiral + H-Line,3,STRONG,KEEP
+F-Slash + Spiral + B-Slash,3,RESERVE,RESERVE
+F-Slash + Spiral + V-Line,3,STRONG,KEEP
+F-Slash + Spiral + Dot,3,STRONG,KEEP
+F-Slash + Spiral + Infinity,3,STRONG,KEEP
+F-Slash + Spiral + Wave,3,STRONG,KEEP
+B-Slash + Circle + Square,3,WEAK,CUT
+B-Slash + Circle + Rhombus,3,STRONG,KEEP
+B-Slash + Circle + Hexagon,3,WEAK,CUT
+B-Slash + Circle + Tri-Up,3,STRONG,KEEP
+B-Slash + Circle + Tri-Right,3,STRONG,KEEP
+B-Slash + Circle + Tri-Inv,3,STRONG,KEEP
+B-Slash + Circle + Tri-Left,3,STRONG,KEEP
+B-Slash + Circle + H-Line,3,STRONG,KEEP
+B-Slash + Circle + F-Slash,3,RESERVE,RESERVE
+B-Slash + Circle + V-Line,3,STRONG,KEEP
+B-Slash + Circle + Dot,3,STRONG,KEEP
+B-Slash + Circle + Infinity,3,STRONG,KEEP
+B-Slash + Circle + Wave,3,STRONG,KEEP
+B-Slash + Circle + Spiral,3,STRONG,KEEP
+B-Slash + Square + Circle,3,WEAK,CUT
+B-Slash + Square + Rhombus,3,STRONG,KEEP
+B-Slash + Square + Hexagon,3,WEAK,CUT
+B-Slash + Square + Tri-Up,3,STRONG,KEEP
+B-Slash + Square + Tri-Right,3,STRONG,KEEP
+B-Slash + Square + Tri-Inv,3,STRONG,KEEP
+B-Slash + Square + Tri-Left,3,STRONG,KEEP
+B-Slash + Square + H-Line,3,STRONG,KEEP
+B-Slash + Square + F-Slash,3,RESERVE,RESERVE
+B-Slash + Square + V-Line,3,STRONG,KEEP
+B-Slash + Square + Dot,3,STRONG,KEEP
+B-Slash + Square + Infinity,3,STRONG,KEEP
+B-Slash + Square + Wave,3,STRONG,KEEP
+B-Slash + Square + Spiral,3,STRONG,KEEP
+B-Slash + Rhombus + Circle,3,STRONG,KEEP
+B-Slash + Rhombus + Square,3,STRONG,KEEP
+B-Slash + Rhombus + Hexagon,3,STRONG,KEEP
+B-Slash + Rhombus + Tri-Up,3,STRONG,KEEP
+B-Slash + Rhombus + Tri-Right,3,STRONG,KEEP
+B-Slash + Rhombus + Tri-Inv,3,STRONG,KEEP
+B-Slash + Rhombus + Tri-Left,3,STRONG,KEEP
+B-Slash + Rhombus + H-Line,3,STRONG,KEEP
+B-Slash + Rhombus + F-Slash,3,RESERVE,RESERVE
+B-Slash + Rhombus + V-Line,3,STRONG,KEEP
+B-Slash + Rhombus + Dot,3,STRONG,KEEP
+B-Slash + Rhombus + Infinity,3,STRONG,KEEP
+B-Slash + Rhombus + Wave,3,STRONG,KEEP
+B-Slash + Rhombus + Spiral,3,STRONG,KEEP
+B-Slash + Hexagon + Circle,3,WEAK,CUT
+B-Slash + Hexagon + Square,3,WEAK,CUT
+B-Slash + Hexagon + Rhombus,3,STRONG,KEEP
+B-Slash + Hexagon + Tri-Up,3,STRONG,KEEP
+B-Slash + Hexagon + Tri-Right,3,STRONG,KEEP
+B-Slash + Hexagon + Tri-Inv,3,STRONG,KEEP
+B-Slash + Hexagon + Tri-Left,3,STRONG,KEEP
+B-Slash + Hexagon + H-Line,3,STRONG,KEEP
+B-Slash + Hexagon + F-Slash,3,RESERVE,RESERVE
+B-Slash + Hexagon + V-Line,3,STRONG,KEEP
+B-Slash + Hexagon + Dot,3,STRONG,KEEP
+B-Slash + Hexagon + Infinity,3,STRONG,KEEP
+B-Slash + Hexagon + Wave,3,STRONG,KEEP
+B-Slash + Hexagon + Spiral,3,STRONG,KEEP
+B-Slash + Tri-Up + Circle,3,STRONG,KEEP
+B-Slash + Tri-Up + Square,3,STRONG,KEEP
+B-Slash + Tri-Up + Rhombus,3,STRONG,KEEP
+B-Slash + Tri-Up + Hexagon,3,STRONG,KEEP
+B-Slash + Tri-Up + Tri-Right,3,STRONG,KEEP
+B-Slash + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+B-Slash + Tri-Up + Tri-Left,3,STRONG,KEEP
+B-Slash + Tri-Up + H-Line,3,STRONG,KEEP
+B-Slash + Tri-Up + F-Slash,3,RESERVE,RESERVE
+B-Slash + Tri-Up + V-Line,3,STRONG,KEEP
+B-Slash + Tri-Up + Dot,3,STRONG,KEEP
+B-Slash + Tri-Up + Infinity,3,STRONG,KEEP
+B-Slash + Tri-Up + Wave,3,STRONG,KEEP
+B-Slash + Tri-Up + Spiral,3,STRONG,KEEP
+B-Slash + Tri-Right + Circle,3,STRONG,KEEP
+B-Slash + Tri-Right + Square,3,STRONG,KEEP
+B-Slash + Tri-Right + Rhombus,3,STRONG,KEEP
+B-Slash + Tri-Right + Hexagon,3,STRONG,KEEP
+B-Slash + Tri-Right + Tri-Up,3,STRONG,KEEP
+B-Slash + Tri-Right + Tri-Inv,3,STRONG,KEEP
+B-Slash + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+B-Slash + Tri-Right + H-Line,3,STRONG,KEEP
+B-Slash + Tri-Right + F-Slash,3,RESERVE,RESERVE
+B-Slash + Tri-Right + V-Line,3,STRONG,KEEP
+B-Slash + Tri-Right + Dot,3,STRONG,KEEP
+B-Slash + Tri-Right + Infinity,3,STRONG,KEEP
+B-Slash + Tri-Right + Wave,3,STRONG,KEEP
+B-Slash + Tri-Right + Spiral,3,STRONG,KEEP
+B-Slash + Tri-Inv + Circle,3,STRONG,KEEP
+B-Slash + Tri-Inv + Square,3,STRONG,KEEP
+B-Slash + Tri-Inv + Rhombus,3,STRONG,KEEP
+B-Slash + Tri-Inv + Hexagon,3,STRONG,KEEP
+B-Slash + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+B-Slash + Tri-Inv + Tri-Right,3,STRONG,KEEP
+B-Slash + Tri-Inv + Tri-Left,3,STRONG,KEEP
+B-Slash + Tri-Inv + H-Line,3,STRONG,KEEP
+B-Slash + Tri-Inv + F-Slash,3,RESERVE,RESERVE
+B-Slash + Tri-Inv + V-Line,3,STRONG,KEEP
+B-Slash + Tri-Inv + Dot,3,STRONG,KEEP
+B-Slash + Tri-Inv + Infinity,3,STRONG,KEEP
+B-Slash + Tri-Inv + Wave,3,STRONG,KEEP
+B-Slash + Tri-Inv + Spiral,3,STRONG,KEEP
+B-Slash + Tri-Left + Circle,3,STRONG,KEEP
+B-Slash + Tri-Left + Square,3,STRONG,KEEP
+B-Slash + Tri-Left + Rhombus,3,STRONG,KEEP
+B-Slash + Tri-Left + Hexagon,3,STRONG,KEEP
+B-Slash + Tri-Left + Tri-Up,3,STRONG,KEEP
+B-Slash + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+B-Slash + Tri-Left + Tri-Inv,3,STRONG,KEEP
+B-Slash + Tri-Left + H-Line,3,STRONG,KEEP
+B-Slash + Tri-Left + F-Slash,3,RESERVE,RESERVE
+B-Slash + Tri-Left + V-Line,3,STRONG,KEEP
+B-Slash + Tri-Left + Dot,3,STRONG,KEEP
+B-Slash + Tri-Left + Infinity,3,STRONG,KEEP
+B-Slash + Tri-Left + Wave,3,STRONG,KEEP
+B-Slash + Tri-Left + Spiral,3,STRONG,KEEP
+B-Slash + H-Line + Circle,3,STRONG,KEEP
+B-Slash + H-Line + Square,3,STRONG,KEEP
+B-Slash + H-Line + Rhombus,3,STRONG,KEEP
+B-Slash + H-Line + Hexagon,3,STRONG,KEEP
+B-Slash + H-Line + Tri-Up,3,STRONG,KEEP
+B-Slash + H-Line + Tri-Right,3,STRONG,KEEP
+B-Slash + H-Line + Tri-Inv,3,STRONG,KEEP
+B-Slash + H-Line + Tri-Left,3,STRONG,KEEP
+B-Slash + H-Line + F-Slash,3,RESERVE,RESERVE
+B-Slash + H-Line + V-Line,3,WEAK,CUT
+B-Slash + H-Line + Dot,3,STRONG,KEEP
+B-Slash + H-Line + Infinity,3,STRONG,KEEP
+B-Slash + H-Line + Wave,3,STRONG,KEEP
+B-Slash + H-Line + Spiral,3,STRONG,KEEP
+B-Slash + F-Slash + Circle,3,RESERVE,RESERVE
+B-Slash + F-Slash + Square,3,RESERVE,RESERVE
+B-Slash + F-Slash + Rhombus,3,RESERVE,RESERVE
+B-Slash + F-Slash + Hexagon,3,RESERVE,RESERVE
+B-Slash + F-Slash + Tri-Up,3,RESERVE,RESERVE
+B-Slash + F-Slash + Tri-Right,3,RESERVE,RESERVE
+B-Slash + F-Slash + Tri-Inv,3,RESERVE,RESERVE
+B-Slash + F-Slash + Tri-Left,3,RESERVE,RESERVE
+B-Slash + F-Slash + H-Line,3,RESERVE,RESERVE
+B-Slash + F-Slash + V-Line,3,RESERVE,RESERVE
+B-Slash + F-Slash + Dot,3,RESERVE,RESERVE
+B-Slash + F-Slash + Infinity,3,RESERVE,RESERVE
+B-Slash + F-Slash + Wave,3,RESERVE,RESERVE
+B-Slash + F-Slash + Spiral,3,RESERVE,RESERVE
+B-Slash + V-Line + Circle,3,STRONG,KEEP
+B-Slash + V-Line + Square,3,STRONG,KEEP
+B-Slash + V-Line + Rhombus,3,STRONG,KEEP
+B-Slash + V-Line + Hexagon,3,STRONG,KEEP
+B-Slash + V-Line + Tri-Up,3,STRONG,KEEP
+B-Slash + V-Line + Tri-Right,3,STRONG,KEEP
+B-Slash + V-Line + Tri-Inv,3,STRONG,KEEP
+B-Slash + V-Line + Tri-Left,3,STRONG,KEEP
+B-Slash + V-Line + H-Line,3,WEAK,CUT
+B-Slash + V-Line + F-Slash,3,RESERVE,RESERVE
+B-Slash + V-Line + Dot,3,STRONG,KEEP
+B-Slash + V-Line + Infinity,3,STRONG,KEEP
+B-Slash + V-Line + Wave,3,STRONG,KEEP
+B-Slash + V-Line + Spiral,3,STRONG,KEEP
+B-Slash + Dot + Circle,3,STRONG,KEEP
+B-Slash + Dot + Square,3,STRONG,KEEP
+B-Slash + Dot + Rhombus,3,STRONG,KEEP
+B-Slash + Dot + Hexagon,3,STRONG,KEEP
+B-Slash + Dot + Tri-Up,3,STRONG,KEEP
+B-Slash + Dot + Tri-Right,3,STRONG,KEEP
+B-Slash + Dot + Tri-Inv,3,STRONG,KEEP
+B-Slash + Dot + Tri-Left,3,STRONG,KEEP
+B-Slash + Dot + H-Line,3,STRONG,KEEP
+B-Slash + Dot + F-Slash,3,RESERVE,RESERVE
+B-Slash + Dot + V-Line,3,STRONG,KEEP
+B-Slash + Dot + Infinity,3,STRONG,KEEP
+B-Slash + Dot + Wave,3,STRONG,KEEP
+B-Slash + Dot + Spiral,3,STRONG,KEEP
+B-Slash + Infinity + Circle,3,STRONG,KEEP
+B-Slash + Infinity + Square,3,STRONG,KEEP
+B-Slash + Infinity + Rhombus,3,STRONG,KEEP
+B-Slash + Infinity + Hexagon,3,STRONG,KEEP
+B-Slash + Infinity + Tri-Up,3,STRONG,KEEP
+B-Slash + Infinity + Tri-Right,3,STRONG,KEEP
+B-Slash + Infinity + Tri-Inv,3,STRONG,KEEP
+B-Slash + Infinity + Tri-Left,3,STRONG,KEEP
+B-Slash + Infinity + H-Line,3,STRONG,KEEP
+B-Slash + Infinity + F-Slash,3,RESERVE,RESERVE
+B-Slash + Infinity + V-Line,3,STRONG,KEEP
+B-Slash + Infinity + Dot,3,STRONG,KEEP
+B-Slash + Infinity + Wave,3,STRONG,KEEP
+B-Slash + Infinity + Spiral,3,STRONG,KEEP
+B-Slash + Wave + Circle,3,STRONG,KEEP
+B-Slash + Wave + Square,3,STRONG,KEEP
+B-Slash + Wave + Rhombus,3,STRONG,KEEP
+B-Slash + Wave + Hexagon,3,STRONG,KEEP
+B-Slash + Wave + Tri-Up,3,STRONG,KEEP
+B-Slash + Wave + Tri-Right,3,STRONG,KEEP
+B-Slash + Wave + Tri-Inv,3,STRONG,KEEP
+B-Slash + Wave + Tri-Left,3,STRONG,KEEP
+B-Slash + Wave + H-Line,3,STRONG,KEEP
+B-Slash + Wave + F-Slash,3,RESERVE,RESERVE
+B-Slash + Wave + V-Line,3,STRONG,KEEP
+B-Slash + Wave + Dot,3,STRONG,KEEP
+B-Slash + Wave + Infinity,3,STRONG,KEEP
+B-Slash + Wave + Spiral,3,STRONG,KEEP
+B-Slash + Spiral + Circle,3,STRONG,KEEP
+B-Slash + Spiral + Square,3,STRONG,KEEP
+B-Slash + Spiral + Rhombus,3,STRONG,KEEP
+B-Slash + Spiral + Hexagon,3,STRONG,KEEP
+B-Slash + Spiral + Tri-Up,3,STRONG,KEEP
+B-Slash + Spiral + Tri-Right,3,STRONG,KEEP
+B-Slash + Spiral + Tri-Inv,3,STRONG,KEEP
+B-Slash + Spiral + Tri-Left,3,STRONG,KEEP
+B-Slash + Spiral + H-Line,3,STRONG,KEEP
+B-Slash + Spiral + F-Slash,3,RESERVE,RESERVE
+B-Slash + Spiral + V-Line,3,STRONG,KEEP
+B-Slash + Spiral + Dot,3,STRONG,KEEP
+B-Slash + Spiral + Infinity,3,STRONG,KEEP
+B-Slash + Spiral + Wave,3,STRONG,KEEP
+V-Line + Circle + Square,3,WEAK,CUT
+V-Line + Circle + Rhombus,3,STRONG,KEEP
+V-Line + Circle + Hexagon,3,WEAK,CUT
+V-Line + Circle + Tri-Up,3,STRONG,KEEP
+V-Line + Circle + Tri-Right,3,STRONG,KEEP
+V-Line + Circle + Tri-Inv,3,STRONG,KEEP
+V-Line + Circle + Tri-Left,3,STRONG,KEEP
+V-Line + Circle + H-Line,3,WEAK,CUT
+V-Line + Circle + F-Slash,3,STRONG,KEEP
+V-Line + Circle + B-Slash,3,STRONG,KEEP
+V-Line + Circle + Dot,3,STRONG,KEEP
+V-Line + Circle + Infinity,3,STRONG,KEEP
+V-Line + Circle + Wave,3,STRONG,KEEP
+V-Line + Circle + Spiral,3,STRONG,KEEP
+V-Line + Square + Circle,3,WEAK,CUT
+V-Line + Square + Rhombus,3,STRONG,KEEP
+V-Line + Square + Hexagon,3,WEAK,CUT
+V-Line + Square + Tri-Up,3,STRONG,KEEP
+V-Line + Square + Tri-Right,3,STRONG,KEEP
+V-Line + Square + Tri-Inv,3,STRONG,KEEP
+V-Line + Square + Tri-Left,3,STRONG,KEEP
+V-Line + Square + H-Line,3,WEAK,CUT
+V-Line + Square + F-Slash,3,STRONG,KEEP
+V-Line + Square + B-Slash,3,STRONG,KEEP
+V-Line + Square + Dot,3,STRONG,KEEP
+V-Line + Square + Infinity,3,STRONG,KEEP
+V-Line + Square + Wave,3,STRONG,KEEP
+V-Line + Square + Spiral,3,STRONG,KEEP
+V-Line + Rhombus + Circle,3,STRONG,KEEP
+V-Line + Rhombus + Square,3,STRONG,KEEP
+V-Line + Rhombus + Hexagon,3,STRONG,KEEP
+V-Line + Rhombus + Tri-Up,3,STRONG,KEEP
+V-Line + Rhombus + Tri-Right,3,STRONG,KEEP
+V-Line + Rhombus + Tri-Inv,3,STRONG,KEEP
+V-Line + Rhombus + Tri-Left,3,STRONG,KEEP
+V-Line + Rhombus + H-Line,3,WEAK,CUT
+V-Line + Rhombus + F-Slash,3,STRONG,KEEP
+V-Line + Rhombus + B-Slash,3,STRONG,KEEP
+V-Line + Rhombus + Dot,3,STRONG,KEEP
+V-Line + Rhombus + Infinity,3,STRONG,KEEP
+V-Line + Rhombus + Wave,3,STRONG,KEEP
+V-Line + Rhombus + Spiral,3,STRONG,KEEP
+V-Line + Hexagon + Circle,3,WEAK,CUT
+V-Line + Hexagon + Square,3,WEAK,CUT
+V-Line + Hexagon + Rhombus,3,STRONG,KEEP
+V-Line + Hexagon + Tri-Up,3,STRONG,KEEP
+V-Line + Hexagon + Tri-Right,3,STRONG,KEEP
+V-Line + Hexagon + Tri-Inv,3,STRONG,KEEP
+V-Line + Hexagon + Tri-Left,3,STRONG,KEEP
+V-Line + Hexagon + H-Line,3,WEAK,CUT
+V-Line + Hexagon + F-Slash,3,STRONG,KEEP
+V-Line + Hexagon + B-Slash,3,STRONG,KEEP
+V-Line + Hexagon + Dot,3,STRONG,KEEP
+V-Line + Hexagon + Infinity,3,STRONG,KEEP
+V-Line + Hexagon + Wave,3,STRONG,KEEP
+V-Line + Hexagon + Spiral,3,STRONG,KEEP
+V-Line + Tri-Up + Circle,3,STRONG,KEEP
+V-Line + Tri-Up + Square,3,STRONG,KEEP
+V-Line + Tri-Up + Rhombus,3,STRONG,KEEP
+V-Line + Tri-Up + Hexagon,3,STRONG,KEEP
+V-Line + Tri-Up + Tri-Right,3,STRONG,KEEP
+V-Line + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+V-Line + Tri-Up + Tri-Left,3,STRONG,KEEP
+V-Line + Tri-Up + H-Line,3,WEAK,CUT
+V-Line + Tri-Up + F-Slash,3,STRONG,KEEP
+V-Line + Tri-Up + B-Slash,3,STRONG,KEEP
+V-Line + Tri-Up + Dot,3,STRONG,KEEP
+V-Line + Tri-Up + Infinity,3,STRONG,KEEP
+V-Line + Tri-Up + Wave,3,STRONG,KEEP
+V-Line + Tri-Up + Spiral,3,STRONG,KEEP
+V-Line + Tri-Right + Circle,3,STRONG,KEEP
+V-Line + Tri-Right + Square,3,STRONG,KEEP
+V-Line + Tri-Right + Rhombus,3,STRONG,KEEP
+V-Line + Tri-Right + Hexagon,3,STRONG,KEEP
+V-Line + Tri-Right + Tri-Up,3,STRONG,KEEP
+V-Line + Tri-Right + Tri-Inv,3,STRONG,KEEP
+V-Line + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+V-Line + Tri-Right + H-Line,3,WEAK,CUT
+V-Line + Tri-Right + F-Slash,3,STRONG,KEEP
+V-Line + Tri-Right + B-Slash,3,STRONG,KEEP
+V-Line + Tri-Right + Dot,3,STRONG,KEEP
+V-Line + Tri-Right + Infinity,3,STRONG,KEEP
+V-Line + Tri-Right + Wave,3,STRONG,KEEP
+V-Line + Tri-Right + Spiral,3,STRONG,KEEP
+V-Line + Tri-Inv + Circle,3,STRONG,KEEP
+V-Line + Tri-Inv + Square,3,STRONG,KEEP
+V-Line + Tri-Inv + Rhombus,3,STRONG,KEEP
+V-Line + Tri-Inv + Hexagon,3,STRONG,KEEP
+V-Line + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+V-Line + Tri-Inv + Tri-Right,3,STRONG,KEEP
+V-Line + Tri-Inv + Tri-Left,3,STRONG,KEEP
+V-Line + Tri-Inv + H-Line,3,WEAK,CUT
+V-Line + Tri-Inv + F-Slash,3,STRONG,KEEP
+V-Line + Tri-Inv + B-Slash,3,STRONG,KEEP
+V-Line + Tri-Inv + Dot,3,STRONG,KEEP
+V-Line + Tri-Inv + Infinity,3,STRONG,KEEP
+V-Line + Tri-Inv + Wave,3,STRONG,KEEP
+V-Line + Tri-Inv + Spiral,3,STRONG,KEEP
+V-Line + Tri-Left + Circle,3,STRONG,KEEP
+V-Line + Tri-Left + Square,3,STRONG,KEEP
+V-Line + Tri-Left + Rhombus,3,STRONG,KEEP
+V-Line + Tri-Left + Hexagon,3,STRONG,KEEP
+V-Line + Tri-Left + Tri-Up,3,STRONG,KEEP
+V-Line + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+V-Line + Tri-Left + Tri-Inv,3,STRONG,KEEP
+V-Line + Tri-Left + H-Line,3,WEAK,CUT
+V-Line + Tri-Left + F-Slash,3,STRONG,KEEP
+V-Line + Tri-Left + B-Slash,3,STRONG,KEEP
+V-Line + Tri-Left + Dot,3,STRONG,KEEP
+V-Line + Tri-Left + Infinity,3,STRONG,KEEP
+V-Line + Tri-Left + Wave,3,STRONG,KEEP
+V-Line + Tri-Left + Spiral,3,STRONG,KEEP
+V-Line + H-Line + Circle,3,WEAK,CUT
+V-Line + H-Line + Square,3,WEAK,CUT
+V-Line + H-Line + Rhombus,3,WEAK,CUT
+V-Line + H-Line + Hexagon,3,WEAK,CUT
+V-Line + H-Line + Tri-Up,3,WEAK,CUT
+V-Line + H-Line + Tri-Right,3,WEAK,CUT
+V-Line + H-Line + Tri-Inv,3,WEAK,CUT
+V-Line + H-Line + Tri-Left,3,WEAK,CUT
+V-Line + H-Line + F-Slash,3,WEAK,CUT
+V-Line + H-Line + B-Slash,3,WEAK,CUT
+V-Line + H-Line + Dot,3,WEAK,CUT
+V-Line + H-Line + Infinity,3,WEAK,CUT
+V-Line + H-Line + Wave,3,WEAK,CUT
+V-Line + H-Line + Spiral,3,WEAK,CUT
+V-Line + F-Slash + Circle,3,STRONG,KEEP
+V-Line + F-Slash + Square,3,STRONG,KEEP
+V-Line + F-Slash + Rhombus,3,STRONG,KEEP
+V-Line + F-Slash + Hexagon,3,STRONG,KEEP
+V-Line + F-Slash + Tri-Up,3,STRONG,KEEP
+V-Line + F-Slash + Tri-Right,3,STRONG,KEEP
+V-Line + F-Slash + Tri-Inv,3,STRONG,KEEP
+V-Line + F-Slash + Tri-Left,3,STRONG,KEEP
+V-Line + F-Slash + H-Line,3,WEAK,CUT
+V-Line + F-Slash + B-Slash,3,RESERVE,RESERVE
+V-Line + F-Slash + Dot,3,STRONG,KEEP
+V-Line + F-Slash + Infinity,3,STRONG,KEEP
+V-Line + F-Slash + Wave,3,STRONG,KEEP
+V-Line + F-Slash + Spiral,3,STRONG,KEEP
+V-Line + B-Slash + Circle,3,STRONG,KEEP
+V-Line + B-Slash + Square,3,STRONG,KEEP
+V-Line + B-Slash + Rhombus,3,STRONG,KEEP
+V-Line + B-Slash + Hexagon,3,STRONG,KEEP
+V-Line + B-Slash + Tri-Up,3,STRONG,KEEP
+V-Line + B-Slash + Tri-Right,3,STRONG,KEEP
+V-Line + B-Slash + Tri-Inv,3,STRONG,KEEP
+V-Line + B-Slash + Tri-Left,3,STRONG,KEEP
+V-Line + B-Slash + H-Line,3,WEAK,CUT
+V-Line + B-Slash + F-Slash,3,RESERVE,RESERVE
+V-Line + B-Slash + Dot,3,STRONG,KEEP
+V-Line + B-Slash + Infinity,3,STRONG,KEEP
+V-Line + B-Slash + Wave,3,STRONG,KEEP
+V-Line + B-Slash + Spiral,3,STRONG,KEEP
+V-Line + Dot + Circle,3,STRONG,KEEP
+V-Line + Dot + Square,3,STRONG,KEEP
+V-Line + Dot + Rhombus,3,STRONG,KEEP
+V-Line + Dot + Hexagon,3,STRONG,KEEP
+V-Line + Dot + Tri-Up,3,STRONG,KEEP
+V-Line + Dot + Tri-Right,3,STRONG,KEEP
+V-Line + Dot + Tri-Inv,3,STRONG,KEEP
+V-Line + Dot + Tri-Left,3,STRONG,KEEP
+V-Line + Dot + H-Line,3,WEAK,CUT
+V-Line + Dot + F-Slash,3,STRONG,KEEP
+V-Line + Dot + B-Slash,3,STRONG,KEEP
+V-Line + Dot + Infinity,3,STRONG,KEEP
+V-Line + Dot + Wave,3,STRONG,KEEP
+V-Line + Dot + Spiral,3,STRONG,KEEP
+V-Line + Infinity + Circle,3,STRONG,KEEP
+V-Line + Infinity + Square,3,STRONG,KEEP
+V-Line + Infinity + Rhombus,3,STRONG,KEEP
+V-Line + Infinity + Hexagon,3,STRONG,KEEP
+V-Line + Infinity + Tri-Up,3,STRONG,KEEP
+V-Line + Infinity + Tri-Right,3,STRONG,KEEP
+V-Line + Infinity + Tri-Inv,3,STRONG,KEEP
+V-Line + Infinity + Tri-Left,3,STRONG,KEEP
+V-Line + Infinity + H-Line,3,WEAK,CUT
+V-Line + Infinity + F-Slash,3,STRONG,KEEP
+V-Line + Infinity + B-Slash,3,STRONG,KEEP
+V-Line + Infinity + Dot,3,STRONG,KEEP
+V-Line + Infinity + Wave,3,STRONG,KEEP
+V-Line + Infinity + Spiral,3,STRONG,KEEP
+V-Line + Wave + Circle,3,STRONG,KEEP
+V-Line + Wave + Square,3,STRONG,KEEP
+V-Line + Wave + Rhombus,3,STRONG,KEEP
+V-Line + Wave + Hexagon,3,STRONG,KEEP
+V-Line + Wave + Tri-Up,3,STRONG,KEEP
+V-Line + Wave + Tri-Right,3,STRONG,KEEP
+V-Line + Wave + Tri-Inv,3,STRONG,KEEP
+V-Line + Wave + Tri-Left,3,STRONG,KEEP
+V-Line + Wave + H-Line,3,WEAK,CUT
+V-Line + Wave + F-Slash,3,STRONG,KEEP
+V-Line + Wave + B-Slash,3,STRONG,KEEP
+V-Line + Wave + Dot,3,STRONG,KEEP
+V-Line + Wave + Infinity,3,STRONG,KEEP
+V-Line + Wave + Spiral,3,STRONG,KEEP
+V-Line + Spiral + Circle,3,STRONG,KEEP
+V-Line + Spiral + Square,3,STRONG,KEEP
+V-Line + Spiral + Rhombus,3,STRONG,KEEP
+V-Line + Spiral + Hexagon,3,STRONG,KEEP
+V-Line + Spiral + Tri-Up,3,STRONG,KEEP
+V-Line + Spiral + Tri-Right,3,STRONG,KEEP
+V-Line + Spiral + Tri-Inv,3,STRONG,KEEP
+V-Line + Spiral + Tri-Left,3,STRONG,KEEP
+V-Line + Spiral + H-Line,3,WEAK,CUT
+V-Line + Spiral + F-Slash,3,STRONG,KEEP
+V-Line + Spiral + B-Slash,3,STRONG,KEEP
+V-Line + Spiral + Dot,3,STRONG,KEEP
+V-Line + Spiral + Infinity,3,STRONG,KEEP
+V-Line + Spiral + Wave,3,STRONG,KEEP
+Dot + Circle + Square,3,WEAK,CUT
+Dot + Circle + Rhombus,3,STRONG,KEEP
+Dot + Circle + Hexagon,3,WEAK,CUT
+Dot + Circle + Tri-Up,3,STRONG,KEEP
+Dot + Circle + Tri-Right,3,STRONG,KEEP
+Dot + Circle + Tri-Inv,3,STRONG,KEEP
+Dot + Circle + Tri-Left,3,STRONG,KEEP
+Dot + Circle + H-Line,3,STRONG,KEEP
+Dot + Circle + F-Slash,3,STRONG,KEEP
+Dot + Circle + B-Slash,3,STRONG,KEEP
+Dot + Circle + V-Line,3,STRONG,KEEP
+Dot + Circle + Infinity,3,STRONG,KEEP
+Dot + Circle + Wave,3,STRONG,KEEP
+Dot + Circle + Spiral,3,STRONG,KEEP
+Dot + Square + Circle,3,WEAK,CUT
+Dot + Square + Rhombus,3,STRONG,KEEP
+Dot + Square + Hexagon,3,WEAK,CUT
+Dot + Square + Tri-Up,3,STRONG,KEEP
+Dot + Square + Tri-Right,3,STRONG,KEEP
+Dot + Square + Tri-Inv,3,STRONG,KEEP
+Dot + Square + Tri-Left,3,STRONG,KEEP
+Dot + Square + H-Line,3,STRONG,KEEP
+Dot + Square + F-Slash,3,STRONG,KEEP
+Dot + Square + B-Slash,3,STRONG,KEEP
+Dot + Square + V-Line,3,STRONG,KEEP
+Dot + Square + Infinity,3,STRONG,KEEP
+Dot + Square + Wave,3,STRONG,KEEP
+Dot + Square + Spiral,3,STRONG,KEEP
+Dot + Rhombus + Circle,3,STRONG,KEEP
+Dot + Rhombus + Square,3,STRONG,KEEP
+Dot + Rhombus + Hexagon,3,STRONG,KEEP
+Dot + Rhombus + Tri-Up,3,STRONG,KEEP
+Dot + Rhombus + Tri-Right,3,STRONG,KEEP
+Dot + Rhombus + Tri-Inv,3,STRONG,KEEP
+Dot + Rhombus + Tri-Left,3,STRONG,KEEP
+Dot + Rhombus + H-Line,3,STRONG,KEEP
+Dot + Rhombus + F-Slash,3,STRONG,KEEP
+Dot + Rhombus + B-Slash,3,STRONG,KEEP
+Dot + Rhombus + V-Line,3,STRONG,KEEP
+Dot + Rhombus + Infinity,3,STRONG,KEEP
+Dot + Rhombus + Wave,3,STRONG,KEEP
+Dot + Rhombus + Spiral,3,STRONG,KEEP
+Dot + Hexagon + Circle,3,WEAK,CUT
+Dot + Hexagon + Square,3,WEAK,CUT
+Dot + Hexagon + Rhombus,3,STRONG,KEEP
+Dot + Hexagon + Tri-Up,3,STRONG,KEEP
+Dot + Hexagon + Tri-Right,3,STRONG,KEEP
+Dot + Hexagon + Tri-Inv,3,STRONG,KEEP
+Dot + Hexagon + Tri-Left,3,STRONG,KEEP
+Dot + Hexagon + H-Line,3,STRONG,KEEP
+Dot + Hexagon + F-Slash,3,STRONG,KEEP
+Dot + Hexagon + B-Slash,3,STRONG,KEEP
+Dot + Hexagon + V-Line,3,STRONG,KEEP
+Dot + Hexagon + Infinity,3,STRONG,KEEP
+Dot + Hexagon + Wave,3,STRONG,KEEP
+Dot + Hexagon + Spiral,3,STRONG,KEEP
+Dot + Tri-Up + Circle,3,STRONG,KEEP
+Dot + Tri-Up + Square,3,STRONG,KEEP
+Dot + Tri-Up + Rhombus,3,STRONG,KEEP
+Dot + Tri-Up + Hexagon,3,STRONG,KEEP
+Dot + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Dot + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Dot + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Dot + Tri-Up + H-Line,3,STRONG,KEEP
+Dot + Tri-Up + F-Slash,3,STRONG,KEEP
+Dot + Tri-Up + B-Slash,3,STRONG,KEEP
+Dot + Tri-Up + V-Line,3,STRONG,KEEP
+Dot + Tri-Up + Infinity,3,STRONG,KEEP
+Dot + Tri-Up + Wave,3,STRONG,KEEP
+Dot + Tri-Up + Spiral,3,STRONG,KEEP
+Dot + Tri-Right + Circle,3,STRONG,KEEP
+Dot + Tri-Right + Square,3,STRONG,KEEP
+Dot + Tri-Right + Rhombus,3,STRONG,KEEP
+Dot + Tri-Right + Hexagon,3,STRONG,KEEP
+Dot + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Dot + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Dot + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Dot + Tri-Right + H-Line,3,STRONG,KEEP
+Dot + Tri-Right + F-Slash,3,STRONG,KEEP
+Dot + Tri-Right + B-Slash,3,STRONG,KEEP
+Dot + Tri-Right + V-Line,3,STRONG,KEEP
+Dot + Tri-Right + Infinity,3,STRONG,KEEP
+Dot + Tri-Right + Wave,3,STRONG,KEEP
+Dot + Tri-Right + Spiral,3,STRONG,KEEP
+Dot + Tri-Inv + Circle,3,STRONG,KEEP
+Dot + Tri-Inv + Square,3,STRONG,KEEP
+Dot + Tri-Inv + Rhombus,3,STRONG,KEEP
+Dot + Tri-Inv + Hexagon,3,STRONG,KEEP
+Dot + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Dot + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Dot + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Dot + Tri-Inv + H-Line,3,STRONG,KEEP
+Dot + Tri-Inv + F-Slash,3,STRONG,KEEP
+Dot + Tri-Inv + B-Slash,3,STRONG,KEEP
+Dot + Tri-Inv + V-Line,3,STRONG,KEEP
+Dot + Tri-Inv + Infinity,3,STRONG,KEEP
+Dot + Tri-Inv + Wave,3,STRONG,KEEP
+Dot + Tri-Inv + Spiral,3,STRONG,KEEP
+Dot + Tri-Left + Circle,3,STRONG,KEEP
+Dot + Tri-Left + Square,3,STRONG,KEEP
+Dot + Tri-Left + Rhombus,3,STRONG,KEEP
+Dot + Tri-Left + Hexagon,3,STRONG,KEEP
+Dot + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Dot + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Dot + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Dot + Tri-Left + H-Line,3,STRONG,KEEP
+Dot + Tri-Left + F-Slash,3,STRONG,KEEP
+Dot + Tri-Left + B-Slash,3,STRONG,KEEP
+Dot + Tri-Left + V-Line,3,STRONG,KEEP
+Dot + Tri-Left + Infinity,3,STRONG,KEEP
+Dot + Tri-Left + Wave,3,STRONG,KEEP
+Dot + Tri-Left + Spiral,3,STRONG,KEEP
+Dot + H-Line + Circle,3,STRONG,KEEP
+Dot + H-Line + Square,3,STRONG,KEEP
+Dot + H-Line + Rhombus,3,STRONG,KEEP
+Dot + H-Line + Hexagon,3,STRONG,KEEP
+Dot + H-Line + Tri-Up,3,STRONG,KEEP
+Dot + H-Line + Tri-Right,3,STRONG,KEEP
+Dot + H-Line + Tri-Inv,3,STRONG,KEEP
+Dot + H-Line + Tri-Left,3,STRONG,KEEP
+Dot + H-Line + F-Slash,3,STRONG,KEEP
+Dot + H-Line + B-Slash,3,STRONG,KEEP
+Dot + H-Line + V-Line,3,WEAK,CUT
+Dot + H-Line + Infinity,3,STRONG,KEEP
+Dot + H-Line + Wave,3,STRONG,KEEP
+Dot + H-Line + Spiral,3,STRONG,KEEP
+Dot + F-Slash + Circle,3,STRONG,KEEP
+Dot + F-Slash + Square,3,STRONG,KEEP
+Dot + F-Slash + Rhombus,3,STRONG,KEEP
+Dot + F-Slash + Hexagon,3,STRONG,KEEP
+Dot + F-Slash + Tri-Up,3,STRONG,KEEP
+Dot + F-Slash + Tri-Right,3,STRONG,KEEP
+Dot + F-Slash + Tri-Inv,3,STRONG,KEEP
+Dot + F-Slash + Tri-Left,3,STRONG,KEEP
+Dot + F-Slash + H-Line,3,STRONG,KEEP
+Dot + F-Slash + B-Slash,3,RESERVE,RESERVE
+Dot + F-Slash + V-Line,3,STRONG,KEEP
+Dot + F-Slash + Infinity,3,STRONG,KEEP
+Dot + F-Slash + Wave,3,STRONG,KEEP
+Dot + F-Slash + Spiral,3,STRONG,KEEP
+Dot + B-Slash + Circle,3,STRONG,KEEP
+Dot + B-Slash + Square,3,STRONG,KEEP
+Dot + B-Slash + Rhombus,3,STRONG,KEEP
+Dot + B-Slash + Hexagon,3,STRONG,KEEP
+Dot + B-Slash + Tri-Up,3,STRONG,KEEP
+Dot + B-Slash + Tri-Right,3,STRONG,KEEP
+Dot + B-Slash + Tri-Inv,3,STRONG,KEEP
+Dot + B-Slash + Tri-Left,3,STRONG,KEEP
+Dot + B-Slash + H-Line,3,STRONG,KEEP
+Dot + B-Slash + F-Slash,3,RESERVE,RESERVE
+Dot + B-Slash + V-Line,3,STRONG,KEEP
+Dot + B-Slash + Infinity,3,STRONG,KEEP
+Dot + B-Slash + Wave,3,STRONG,KEEP
+Dot + B-Slash + Spiral,3,STRONG,KEEP
+Dot + V-Line + Circle,3,STRONG,KEEP
+Dot + V-Line + Square,3,STRONG,KEEP
+Dot + V-Line + Rhombus,3,STRONG,KEEP
+Dot + V-Line + Hexagon,3,STRONG,KEEP
+Dot + V-Line + Tri-Up,3,STRONG,KEEP
+Dot + V-Line + Tri-Right,3,STRONG,KEEP
+Dot + V-Line + Tri-Inv,3,STRONG,KEEP
+Dot + V-Line + Tri-Left,3,STRONG,KEEP
+Dot + V-Line + H-Line,3,WEAK,CUT
+Dot + V-Line + F-Slash,3,STRONG,KEEP
+Dot + V-Line + B-Slash,3,STRONG,KEEP
+Dot + V-Line + Infinity,3,STRONG,KEEP
+Dot + V-Line + Wave,3,STRONG,KEEP
+Dot + V-Line + Spiral,3,STRONG,KEEP
+Dot + Infinity + Circle,3,STRONG,KEEP
+Dot + Infinity + Square,3,STRONG,KEEP
+Dot + Infinity + Rhombus,3,STRONG,KEEP
+Dot + Infinity + Hexagon,3,STRONG,KEEP
+Dot + Infinity + Tri-Up,3,STRONG,KEEP
+Dot + Infinity + Tri-Right,3,STRONG,KEEP
+Dot + Infinity + Tri-Inv,3,STRONG,KEEP
+Dot + Infinity + Tri-Left,3,STRONG,KEEP
+Dot + Infinity + H-Line,3,STRONG,KEEP
+Dot + Infinity + F-Slash,3,STRONG,KEEP
+Dot + Infinity + B-Slash,3,STRONG,KEEP
+Dot + Infinity + V-Line,3,STRONG,KEEP
+Dot + Infinity + Wave,3,STRONG,KEEP
+Dot + Infinity + Spiral,3,STRONG,KEEP
+Dot + Wave + Circle,3,STRONG,KEEP
+Dot + Wave + Square,3,STRONG,KEEP
+Dot + Wave + Rhombus,3,STRONG,KEEP
+Dot + Wave + Hexagon,3,STRONG,KEEP
+Dot + Wave + Tri-Up,3,STRONG,KEEP
+Dot + Wave + Tri-Right,3,STRONG,KEEP
+Dot + Wave + Tri-Inv,3,STRONG,KEEP
+Dot + Wave + Tri-Left,3,STRONG,KEEP
+Dot + Wave + H-Line,3,STRONG,KEEP
+Dot + Wave + F-Slash,3,STRONG,KEEP
+Dot + Wave + B-Slash,3,STRONG,KEEP
+Dot + Wave + V-Line,3,STRONG,KEEP
+Dot + Wave + Infinity,3,STRONG,KEEP
+Dot + Wave + Spiral,3,STRONG,KEEP
+Dot + Spiral + Circle,3,STRONG,KEEP
+Dot + Spiral + Square,3,STRONG,KEEP
+Dot + Spiral + Rhombus,3,STRONG,KEEP
+Dot + Spiral + Hexagon,3,STRONG,KEEP
+Dot + Spiral + Tri-Up,3,STRONG,KEEP
+Dot + Spiral + Tri-Right,3,STRONG,KEEP
+Dot + Spiral + Tri-Inv,3,STRONG,KEEP
+Dot + Spiral + Tri-Left,3,STRONG,KEEP
+Dot + Spiral + H-Line,3,STRONG,KEEP
+Dot + Spiral + F-Slash,3,STRONG,KEEP
+Dot + Spiral + B-Slash,3,STRONG,KEEP
+Dot + Spiral + V-Line,3,STRONG,KEEP
+Dot + Spiral + Infinity,3,STRONG,KEEP
+Dot + Spiral + Wave,3,STRONG,KEEP
+Infinity + Circle + Square,3,WEAK,CUT
+Infinity + Circle + Rhombus,3,STRONG,KEEP
+Infinity + Circle + Hexagon,3,WEAK,CUT
+Infinity + Circle + Tri-Up,3,STRONG,KEEP
+Infinity + Circle + Tri-Right,3,STRONG,KEEP
+Infinity + Circle + Tri-Inv,3,STRONG,KEEP
+Infinity + Circle + Tri-Left,3,STRONG,KEEP
+Infinity + Circle + H-Line,3,STRONG,KEEP
+Infinity + Circle + F-Slash,3,STRONG,KEEP
+Infinity + Circle + B-Slash,3,STRONG,KEEP
+Infinity + Circle + V-Line,3,STRONG,KEEP
+Infinity + Circle + Dot,3,STRONG,KEEP
+Infinity + Circle + Wave,3,STRONG,KEEP
+Infinity + Circle + Spiral,3,STRONG,KEEP
+Infinity + Square + Circle,3,WEAK,CUT
+Infinity + Square + Rhombus,3,STRONG,KEEP
+Infinity + Square + Hexagon,3,WEAK,CUT
+Infinity + Square + Tri-Up,3,STRONG,KEEP
+Infinity + Square + Tri-Right,3,STRONG,KEEP
+Infinity + Square + Tri-Inv,3,STRONG,KEEP
+Infinity + Square + Tri-Left,3,STRONG,KEEP
+Infinity + Square + H-Line,3,STRONG,KEEP
+Infinity + Square + F-Slash,3,STRONG,KEEP
+Infinity + Square + B-Slash,3,STRONG,KEEP
+Infinity + Square + V-Line,3,STRONG,KEEP
+Infinity + Square + Dot,3,STRONG,KEEP
+Infinity + Square + Wave,3,STRONG,KEEP
+Infinity + Square + Spiral,3,STRONG,KEEP
+Infinity + Rhombus + Circle,3,STRONG,KEEP
+Infinity + Rhombus + Square,3,STRONG,KEEP
+Infinity + Rhombus + Hexagon,3,STRONG,KEEP
+Infinity + Rhombus + Tri-Up,3,STRONG,KEEP
+Infinity + Rhombus + Tri-Right,3,STRONG,KEEP
+Infinity + Rhombus + Tri-Inv,3,STRONG,KEEP
+Infinity + Rhombus + Tri-Left,3,STRONG,KEEP
+Infinity + Rhombus + H-Line,3,STRONG,KEEP
+Infinity + Rhombus + F-Slash,3,STRONG,KEEP
+Infinity + Rhombus + B-Slash,3,STRONG,KEEP
+Infinity + Rhombus + V-Line,3,STRONG,KEEP
+Infinity + Rhombus + Dot,3,STRONG,KEEP
+Infinity + Rhombus + Wave,3,STRONG,KEEP
+Infinity + Rhombus + Spiral,3,STRONG,KEEP
+Infinity + Hexagon + Circle,3,WEAK,CUT
+Infinity + Hexagon + Square,3,WEAK,CUT
+Infinity + Hexagon + Rhombus,3,STRONG,KEEP
+Infinity + Hexagon + Tri-Up,3,STRONG,KEEP
+Infinity + Hexagon + Tri-Right,3,STRONG,KEEP
+Infinity + Hexagon + Tri-Inv,3,STRONG,KEEP
+Infinity + Hexagon + Tri-Left,3,STRONG,KEEP
+Infinity + Hexagon + H-Line,3,STRONG,KEEP
+Infinity + Hexagon + F-Slash,3,STRONG,KEEP
+Infinity + Hexagon + B-Slash,3,STRONG,KEEP
+Infinity + Hexagon + V-Line,3,STRONG,KEEP
+Infinity + Hexagon + Dot,3,STRONG,KEEP
+Infinity + Hexagon + Wave,3,STRONG,KEEP
+Infinity + Hexagon + Spiral,3,STRONG,KEEP
+Infinity + Tri-Up + Circle,3,STRONG,KEEP
+Infinity + Tri-Up + Square,3,STRONG,KEEP
+Infinity + Tri-Up + Rhombus,3,STRONG,KEEP
+Infinity + Tri-Up + Hexagon,3,STRONG,KEEP
+Infinity + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Infinity + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Infinity + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Infinity + Tri-Up + H-Line,3,STRONG,KEEP
+Infinity + Tri-Up + F-Slash,3,STRONG,KEEP
+Infinity + Tri-Up + B-Slash,3,STRONG,KEEP
+Infinity + Tri-Up + V-Line,3,STRONG,KEEP
+Infinity + Tri-Up + Dot,3,STRONG,KEEP
+Infinity + Tri-Up + Wave,3,STRONG,KEEP
+Infinity + Tri-Up + Spiral,3,STRONG,KEEP
+Infinity + Tri-Right + Circle,3,STRONG,KEEP
+Infinity + Tri-Right + Square,3,STRONG,KEEP
+Infinity + Tri-Right + Rhombus,3,STRONG,KEEP
+Infinity + Tri-Right + Hexagon,3,STRONG,KEEP
+Infinity + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Infinity + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Infinity + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Infinity + Tri-Right + H-Line,3,STRONG,KEEP
+Infinity + Tri-Right + F-Slash,3,STRONG,KEEP
+Infinity + Tri-Right + B-Slash,3,STRONG,KEEP
+Infinity + Tri-Right + V-Line,3,STRONG,KEEP
+Infinity + Tri-Right + Dot,3,STRONG,KEEP
+Infinity + Tri-Right + Wave,3,STRONG,KEEP
+Infinity + Tri-Right + Spiral,3,STRONG,KEEP
+Infinity + Tri-Inv + Circle,3,STRONG,KEEP
+Infinity + Tri-Inv + Square,3,STRONG,KEEP
+Infinity + Tri-Inv + Rhombus,3,STRONG,KEEP
+Infinity + Tri-Inv + Hexagon,3,STRONG,KEEP
+Infinity + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Infinity + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Infinity + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Infinity + Tri-Inv + H-Line,3,STRONG,KEEP
+Infinity + Tri-Inv + F-Slash,3,STRONG,KEEP
+Infinity + Tri-Inv + B-Slash,3,STRONG,KEEP
+Infinity + Tri-Inv + V-Line,3,STRONG,KEEP
+Infinity + Tri-Inv + Dot,3,STRONG,KEEP
+Infinity + Tri-Inv + Wave,3,STRONG,KEEP
+Infinity + Tri-Inv + Spiral,3,STRONG,KEEP
+Infinity + Tri-Left + Circle,3,STRONG,KEEP
+Infinity + Tri-Left + Square,3,STRONG,KEEP
+Infinity + Tri-Left + Rhombus,3,STRONG,KEEP
+Infinity + Tri-Left + Hexagon,3,STRONG,KEEP
+Infinity + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Infinity + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Infinity + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Infinity + Tri-Left + H-Line,3,STRONG,KEEP
+Infinity + Tri-Left + F-Slash,3,STRONG,KEEP
+Infinity + Tri-Left + B-Slash,3,STRONG,KEEP
+Infinity + Tri-Left + V-Line,3,STRONG,KEEP
+Infinity + Tri-Left + Dot,3,STRONG,KEEP
+Infinity + Tri-Left + Wave,3,STRONG,KEEP
+Infinity + Tri-Left + Spiral,3,STRONG,KEEP
+Infinity + H-Line + Circle,3,STRONG,KEEP
+Infinity + H-Line + Square,3,STRONG,KEEP
+Infinity + H-Line + Rhombus,3,STRONG,KEEP
+Infinity + H-Line + Hexagon,3,STRONG,KEEP
+Infinity + H-Line + Tri-Up,3,STRONG,KEEP
+Infinity + H-Line + Tri-Right,3,STRONG,KEEP
+Infinity + H-Line + Tri-Inv,3,STRONG,KEEP
+Infinity + H-Line + Tri-Left,3,STRONG,KEEP
+Infinity + H-Line + F-Slash,3,STRONG,KEEP
+Infinity + H-Line + B-Slash,3,STRONG,KEEP
+Infinity + H-Line + V-Line,3,WEAK,CUT
+Infinity + H-Line + Dot,3,STRONG,KEEP
+Infinity + H-Line + Wave,3,STRONG,KEEP
+Infinity + H-Line + Spiral,3,STRONG,KEEP
+Infinity + F-Slash + Circle,3,STRONG,KEEP
+Infinity + F-Slash + Square,3,STRONG,KEEP
+Infinity + F-Slash + Rhombus,3,STRONG,KEEP
+Infinity + F-Slash + Hexagon,3,STRONG,KEEP
+Infinity + F-Slash + Tri-Up,3,STRONG,KEEP
+Infinity + F-Slash + Tri-Right,3,STRONG,KEEP
+Infinity + F-Slash + Tri-Inv,3,STRONG,KEEP
+Infinity + F-Slash + Tri-Left,3,STRONG,KEEP
+Infinity + F-Slash + H-Line,3,STRONG,KEEP
+Infinity + F-Slash + B-Slash,3,RESERVE,RESERVE
+Infinity + F-Slash + V-Line,3,STRONG,KEEP
+Infinity + F-Slash + Dot,3,STRONG,KEEP
+Infinity + F-Slash + Wave,3,STRONG,KEEP
+Infinity + F-Slash + Spiral,3,STRONG,KEEP
+Infinity + B-Slash + Circle,3,STRONG,KEEP
+Infinity + B-Slash + Square,3,STRONG,KEEP
+Infinity + B-Slash + Rhombus,3,STRONG,KEEP
+Infinity + B-Slash + Hexagon,3,STRONG,KEEP
+Infinity + B-Slash + Tri-Up,3,STRONG,KEEP
+Infinity + B-Slash + Tri-Right,3,STRONG,KEEP
+Infinity + B-Slash + Tri-Inv,3,STRONG,KEEP
+Infinity + B-Slash + Tri-Left,3,STRONG,KEEP
+Infinity + B-Slash + H-Line,3,STRONG,KEEP
+Infinity + B-Slash + F-Slash,3,RESERVE,RESERVE
+Infinity + B-Slash + V-Line,3,STRONG,KEEP
+Infinity + B-Slash + Dot,3,STRONG,KEEP
+Infinity + B-Slash + Wave,3,STRONG,KEEP
+Infinity + B-Slash + Spiral,3,STRONG,KEEP
+Infinity + V-Line + Circle,3,STRONG,KEEP
+Infinity + V-Line + Square,3,STRONG,KEEP
+Infinity + V-Line + Rhombus,3,STRONG,KEEP
+Infinity + V-Line + Hexagon,3,STRONG,KEEP
+Infinity + V-Line + Tri-Up,3,STRONG,KEEP
+Infinity + V-Line + Tri-Right,3,STRONG,KEEP
+Infinity + V-Line + Tri-Inv,3,STRONG,KEEP
+Infinity + V-Line + Tri-Left,3,STRONG,KEEP
+Infinity + V-Line + H-Line,3,WEAK,CUT
+Infinity + V-Line + F-Slash,3,STRONG,KEEP
+Infinity + V-Line + B-Slash,3,STRONG,KEEP
+Infinity + V-Line + Dot,3,STRONG,KEEP
+Infinity + V-Line + Wave,3,STRONG,KEEP
+Infinity + V-Line + Spiral,3,STRONG,KEEP
+Infinity + Dot + Circle,3,STRONG,KEEP
+Infinity + Dot + Square,3,STRONG,KEEP
+Infinity + Dot + Rhombus,3,STRONG,KEEP
+Infinity + Dot + Hexagon,3,STRONG,KEEP
+Infinity + Dot + Tri-Up,3,STRONG,KEEP
+Infinity + Dot + Tri-Right,3,STRONG,KEEP
+Infinity + Dot + Tri-Inv,3,STRONG,KEEP
+Infinity + Dot + Tri-Left,3,STRONG,KEEP
+Infinity + Dot + H-Line,3,STRONG,KEEP
+Infinity + Dot + F-Slash,3,STRONG,KEEP
+Infinity + Dot + B-Slash,3,STRONG,KEEP
+Infinity + Dot + V-Line,3,STRONG,KEEP
+Infinity + Dot + Wave,3,STRONG,KEEP
+Infinity + Dot + Spiral,3,STRONG,KEEP
+Infinity + Wave + Circle,3,STRONG,KEEP
+Infinity + Wave + Square,3,STRONG,KEEP
+Infinity + Wave + Rhombus,3,STRONG,KEEP
+Infinity + Wave + Hexagon,3,STRONG,KEEP
+Infinity + Wave + Tri-Up,3,STRONG,KEEP
+Infinity + Wave + Tri-Right,3,STRONG,KEEP
+Infinity + Wave + Tri-Inv,3,STRONG,KEEP
+Infinity + Wave + Tri-Left,3,STRONG,KEEP
+Infinity + Wave + H-Line,3,STRONG,KEEP
+Infinity + Wave + F-Slash,3,STRONG,KEEP
+Infinity + Wave + B-Slash,3,STRONG,KEEP
+Infinity + Wave + V-Line,3,STRONG,KEEP
+Infinity + Wave + Dot,3,STRONG,KEEP
+Infinity + Wave + Spiral,3,STRONG,KEEP
+Infinity + Spiral + Circle,3,STRONG,KEEP
+Infinity + Spiral + Square,3,STRONG,KEEP
+Infinity + Spiral + Rhombus,3,STRONG,KEEP
+Infinity + Spiral + Hexagon,3,STRONG,KEEP
+Infinity + Spiral + Tri-Up,3,STRONG,KEEP
+Infinity + Spiral + Tri-Right,3,STRONG,KEEP
+Infinity + Spiral + Tri-Inv,3,STRONG,KEEP
+Infinity + Spiral + Tri-Left,3,STRONG,KEEP
+Infinity + Spiral + H-Line,3,STRONG,KEEP
+Infinity + Spiral + F-Slash,3,STRONG,KEEP
+Infinity + Spiral + B-Slash,3,STRONG,KEEP
+Infinity + Spiral + V-Line,3,STRONG,KEEP
+Infinity + Spiral + Dot,3,STRONG,KEEP
+Infinity + Spiral + Wave,3,STRONG,KEEP
+Wave + Circle + Square,3,WEAK,CUT
+Wave + Circle + Rhombus,3,STRONG,KEEP
+Wave + Circle + Hexagon,3,WEAK,CUT
+Wave + Circle + Tri-Up,3,STRONG,KEEP
+Wave + Circle + Tri-Right,3,STRONG,KEEP
+Wave + Circle + Tri-Inv,3,STRONG,KEEP
+Wave + Circle + Tri-Left,3,STRONG,KEEP
+Wave + Circle + H-Line,3,STRONG,KEEP
+Wave + Circle + F-Slash,3,STRONG,KEEP
+Wave + Circle + B-Slash,3,STRONG,KEEP
+Wave + Circle + V-Line,3,STRONG,KEEP
+Wave + Circle + Dot,3,STRONG,KEEP
+Wave + Circle + Infinity,3,STRONG,KEEP
+Wave + Circle + Spiral,3,STRONG,KEEP
+Wave + Square + Circle,3,WEAK,CUT
+Wave + Square + Rhombus,3,STRONG,KEEP
+Wave + Square + Hexagon,3,WEAK,CUT
+Wave + Square + Tri-Up,3,STRONG,KEEP
+Wave + Square + Tri-Right,3,STRONG,KEEP
+Wave + Square + Tri-Inv,3,STRONG,KEEP
+Wave + Square + Tri-Left,3,STRONG,KEEP
+Wave + Square + H-Line,3,STRONG,KEEP
+Wave + Square + F-Slash,3,STRONG,KEEP
+Wave + Square + B-Slash,3,STRONG,KEEP
+Wave + Square + V-Line,3,STRONG,KEEP
+Wave + Square + Dot,3,STRONG,KEEP
+Wave + Square + Infinity,3,STRONG,KEEP
+Wave + Square + Spiral,3,STRONG,KEEP
+Wave + Rhombus + Circle,3,STRONG,KEEP
+Wave + Rhombus + Square,3,STRONG,KEEP
+Wave + Rhombus + Hexagon,3,STRONG,KEEP
+Wave + Rhombus + Tri-Up,3,STRONG,KEEP
+Wave + Rhombus + Tri-Right,3,STRONG,KEEP
+Wave + Rhombus + Tri-Inv,3,STRONG,KEEP
+Wave + Rhombus + Tri-Left,3,STRONG,KEEP
+Wave + Rhombus + H-Line,3,STRONG,KEEP
+Wave + Rhombus + F-Slash,3,STRONG,KEEP
+Wave + Rhombus + B-Slash,3,STRONG,KEEP
+Wave + Rhombus + V-Line,3,STRONG,KEEP
+Wave + Rhombus + Dot,3,STRONG,KEEP
+Wave + Rhombus + Infinity,3,STRONG,KEEP
+Wave + Rhombus + Spiral,3,STRONG,KEEP
+Wave + Hexagon + Circle,3,WEAK,CUT
+Wave + Hexagon + Square,3,WEAK,CUT
+Wave + Hexagon + Rhombus,3,STRONG,KEEP
+Wave + Hexagon + Tri-Up,3,STRONG,KEEP
+Wave + Hexagon + Tri-Right,3,STRONG,KEEP
+Wave + Hexagon + Tri-Inv,3,STRONG,KEEP
+Wave + Hexagon + Tri-Left,3,STRONG,KEEP
+Wave + Hexagon + H-Line,3,STRONG,KEEP
+Wave + Hexagon + F-Slash,3,STRONG,KEEP
+Wave + Hexagon + B-Slash,3,STRONG,KEEP
+Wave + Hexagon + V-Line,3,STRONG,KEEP
+Wave + Hexagon + Dot,3,STRONG,KEEP
+Wave + Hexagon + Infinity,3,STRONG,KEEP
+Wave + Hexagon + Spiral,3,STRONG,KEEP
+Wave + Tri-Up + Circle,3,STRONG,KEEP
+Wave + Tri-Up + Square,3,STRONG,KEEP
+Wave + Tri-Up + Rhombus,3,STRONG,KEEP
+Wave + Tri-Up + Hexagon,3,STRONG,KEEP
+Wave + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Wave + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Wave + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Wave + Tri-Up + H-Line,3,STRONG,KEEP
+Wave + Tri-Up + F-Slash,3,STRONG,KEEP
+Wave + Tri-Up + B-Slash,3,STRONG,KEEP
+Wave + Tri-Up + V-Line,3,STRONG,KEEP
+Wave + Tri-Up + Dot,3,STRONG,KEEP
+Wave + Tri-Up + Infinity,3,STRONG,KEEP
+Wave + Tri-Up + Spiral,3,STRONG,KEEP
+Wave + Tri-Right + Circle,3,STRONG,KEEP
+Wave + Tri-Right + Square,3,STRONG,KEEP
+Wave + Tri-Right + Rhombus,3,STRONG,KEEP
+Wave + Tri-Right + Hexagon,3,STRONG,KEEP
+Wave + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Wave + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Wave + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Wave + Tri-Right + H-Line,3,STRONG,KEEP
+Wave + Tri-Right + F-Slash,3,STRONG,KEEP
+Wave + Tri-Right + B-Slash,3,STRONG,KEEP
+Wave + Tri-Right + V-Line,3,STRONG,KEEP
+Wave + Tri-Right + Dot,3,STRONG,KEEP
+Wave + Tri-Right + Infinity,3,STRONG,KEEP
+Wave + Tri-Right + Spiral,3,STRONG,KEEP
+Wave + Tri-Inv + Circle,3,STRONG,KEEP
+Wave + Tri-Inv + Square,3,STRONG,KEEP
+Wave + Tri-Inv + Rhombus,3,STRONG,KEEP
+Wave + Tri-Inv + Hexagon,3,STRONG,KEEP
+Wave + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Wave + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Wave + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Wave + Tri-Inv + H-Line,3,STRONG,KEEP
+Wave + Tri-Inv + F-Slash,3,STRONG,KEEP
+Wave + Tri-Inv + B-Slash,3,STRONG,KEEP
+Wave + Tri-Inv + V-Line,3,STRONG,KEEP
+Wave + Tri-Inv + Dot,3,STRONG,KEEP
+Wave + Tri-Inv + Infinity,3,STRONG,KEEP
+Wave + Tri-Inv + Spiral,3,STRONG,KEEP
+Wave + Tri-Left + Circle,3,STRONG,KEEP
+Wave + Tri-Left + Square,3,STRONG,KEEP
+Wave + Tri-Left + Rhombus,3,STRONG,KEEP
+Wave + Tri-Left + Hexagon,3,STRONG,KEEP
+Wave + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Wave + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Wave + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Wave + Tri-Left + H-Line,3,STRONG,KEEP
+Wave + Tri-Left + F-Slash,3,STRONG,KEEP
+Wave + Tri-Left + B-Slash,3,STRONG,KEEP
+Wave + Tri-Left + V-Line,3,STRONG,KEEP
+Wave + Tri-Left + Dot,3,STRONG,KEEP
+Wave + Tri-Left + Infinity,3,STRONG,KEEP
+Wave + Tri-Left + Spiral,3,STRONG,KEEP
+Wave + H-Line + Circle,3,STRONG,KEEP
+Wave + H-Line + Square,3,STRONG,KEEP
+Wave + H-Line + Rhombus,3,STRONG,KEEP
+Wave + H-Line + Hexagon,3,STRONG,KEEP
+Wave + H-Line + Tri-Up,3,STRONG,KEEP
+Wave + H-Line + Tri-Right,3,STRONG,KEEP
+Wave + H-Line + Tri-Inv,3,STRONG,KEEP
+Wave + H-Line + Tri-Left,3,STRONG,KEEP
+Wave + H-Line + F-Slash,3,STRONG,KEEP
+Wave + H-Line + B-Slash,3,STRONG,KEEP
+Wave + H-Line + V-Line,3,WEAK,CUT
+Wave + H-Line + Dot,3,STRONG,KEEP
+Wave + H-Line + Infinity,3,STRONG,KEEP
+Wave + H-Line + Spiral,3,STRONG,KEEP
+Wave + F-Slash + Circle,3,STRONG,KEEP
+Wave + F-Slash + Square,3,STRONG,KEEP
+Wave + F-Slash + Rhombus,3,STRONG,KEEP
+Wave + F-Slash + Hexagon,3,STRONG,KEEP
+Wave + F-Slash + Tri-Up,3,STRONG,KEEP
+Wave + F-Slash + Tri-Right,3,STRONG,KEEP
+Wave + F-Slash + Tri-Inv,3,STRONG,KEEP
+Wave + F-Slash + Tri-Left,3,STRONG,KEEP
+Wave + F-Slash + H-Line,3,STRONG,KEEP
+Wave + F-Slash + B-Slash,3,RESERVE,RESERVE
+Wave + F-Slash + V-Line,3,STRONG,KEEP
+Wave + F-Slash + Dot,3,STRONG,KEEP
+Wave + F-Slash + Infinity,3,STRONG,KEEP
+Wave + F-Slash + Spiral,3,STRONG,KEEP
+Wave + B-Slash + Circle,3,STRONG,KEEP
+Wave + B-Slash + Square,3,STRONG,KEEP
+Wave + B-Slash + Rhombus,3,STRONG,KEEP
+Wave + B-Slash + Hexagon,3,STRONG,KEEP
+Wave + B-Slash + Tri-Up,3,STRONG,KEEP
+Wave + B-Slash + Tri-Right,3,STRONG,KEEP
+Wave + B-Slash + Tri-Inv,3,STRONG,KEEP
+Wave + B-Slash + Tri-Left,3,STRONG,KEEP
+Wave + B-Slash + H-Line,3,STRONG,KEEP
+Wave + B-Slash + F-Slash,3,RESERVE,RESERVE
+Wave + B-Slash + V-Line,3,STRONG,KEEP
+Wave + B-Slash + Dot,3,STRONG,KEEP
+Wave + B-Slash + Infinity,3,STRONG,KEEP
+Wave + B-Slash + Spiral,3,STRONG,KEEP
+Wave + V-Line + Circle,3,STRONG,KEEP
+Wave + V-Line + Square,3,STRONG,KEEP
+Wave + V-Line + Rhombus,3,STRONG,KEEP
+Wave + V-Line + Hexagon,3,STRONG,KEEP
+Wave + V-Line + Tri-Up,3,STRONG,KEEP
+Wave + V-Line + Tri-Right,3,STRONG,KEEP
+Wave + V-Line + Tri-Inv,3,STRONG,KEEP
+Wave + V-Line + Tri-Left,3,STRONG,KEEP
+Wave + V-Line + H-Line,3,WEAK,CUT
+Wave + V-Line + F-Slash,3,STRONG,KEEP
+Wave + V-Line + B-Slash,3,STRONG,KEEP
+Wave + V-Line + Dot,3,STRONG,KEEP
+Wave + V-Line + Infinity,3,STRONG,KEEP
+Wave + V-Line + Spiral,3,STRONG,KEEP
+Wave + Dot + Circle,3,STRONG,KEEP
+Wave + Dot + Square,3,STRONG,KEEP
+Wave + Dot + Rhombus,3,STRONG,KEEP
+Wave + Dot + Hexagon,3,STRONG,KEEP
+Wave + Dot + Tri-Up,3,STRONG,KEEP
+Wave + Dot + Tri-Right,3,STRONG,KEEP
+Wave + Dot + Tri-Inv,3,STRONG,KEEP
+Wave + Dot + Tri-Left,3,STRONG,KEEP
+Wave + Dot + H-Line,3,STRONG,KEEP
+Wave + Dot + F-Slash,3,STRONG,KEEP
+Wave + Dot + B-Slash,3,STRONG,KEEP
+Wave + Dot + V-Line,3,STRONG,KEEP
+Wave + Dot + Infinity,3,STRONG,KEEP
+Wave + Dot + Spiral,3,STRONG,KEEP
+Wave + Infinity + Circle,3,STRONG,KEEP
+Wave + Infinity + Square,3,STRONG,KEEP
+Wave + Infinity + Rhombus,3,STRONG,KEEP
+Wave + Infinity + Hexagon,3,STRONG,KEEP
+Wave + Infinity + Tri-Up,3,STRONG,KEEP
+Wave + Infinity + Tri-Right,3,STRONG,KEEP
+Wave + Infinity + Tri-Inv,3,STRONG,KEEP
+Wave + Infinity + Tri-Left,3,STRONG,KEEP
+Wave + Infinity + H-Line,3,STRONG,KEEP
+Wave + Infinity + F-Slash,3,STRONG,KEEP
+Wave + Infinity + B-Slash,3,STRONG,KEEP
+Wave + Infinity + V-Line,3,STRONG,KEEP
+Wave + Infinity + Dot,3,STRONG,KEEP
+Wave + Infinity + Spiral,3,STRONG,KEEP
+Wave + Spiral + Circle,3,STRONG,KEEP
+Wave + Spiral + Square,3,STRONG,KEEP
+Wave + Spiral + Rhombus,3,STRONG,KEEP
+Wave + Spiral + Hexagon,3,STRONG,KEEP
+Wave + Spiral + Tri-Up,3,STRONG,KEEP
+Wave + Spiral + Tri-Right,3,STRONG,KEEP
+Wave + Spiral + Tri-Inv,3,STRONG,KEEP
+Wave + Spiral + Tri-Left,3,STRONG,KEEP
+Wave + Spiral + H-Line,3,STRONG,KEEP
+Wave + Spiral + F-Slash,3,STRONG,KEEP
+Wave + Spiral + B-Slash,3,STRONG,KEEP
+Wave + Spiral + V-Line,3,STRONG,KEEP
+Wave + Spiral + Dot,3,STRONG,KEEP
+Wave + Spiral + Infinity,3,STRONG,KEEP
+Spiral + Circle + Square,3,WEAK,CUT
+Spiral + Circle + Rhombus,3,STRONG,KEEP
+Spiral + Circle + Hexagon,3,WEAK,CUT
+Spiral + Circle + Tri-Up,3,STRONG,KEEP
+Spiral + Circle + Tri-Right,3,STRONG,KEEP
+Spiral + Circle + Tri-Inv,3,STRONG,KEEP
+Spiral + Circle + Tri-Left,3,STRONG,KEEP
+Spiral + Circle + H-Line,3,STRONG,KEEP
+Spiral + Circle + F-Slash,3,STRONG,KEEP
+Spiral + Circle + B-Slash,3,STRONG,KEEP
+Spiral + Circle + V-Line,3,STRONG,KEEP
+Spiral + Circle + Dot,3,STRONG,KEEP
+Spiral + Circle + Infinity,3,STRONG,KEEP
+Spiral + Circle + Wave,3,STRONG,KEEP
+Spiral + Square + Circle,3,WEAK,CUT
+Spiral + Square + Rhombus,3,STRONG,KEEP
+Spiral + Square + Hexagon,3,WEAK,CUT
+Spiral + Square + Tri-Up,3,STRONG,KEEP
+Spiral + Square + Tri-Right,3,STRONG,KEEP
+Spiral + Square + Tri-Inv,3,STRONG,KEEP
+Spiral + Square + Tri-Left,3,STRONG,KEEP
+Spiral + Square + H-Line,3,STRONG,KEEP
+Spiral + Square + F-Slash,3,STRONG,KEEP
+Spiral + Square + B-Slash,3,STRONG,KEEP
+Spiral + Square + V-Line,3,STRONG,KEEP
+Spiral + Square + Dot,3,STRONG,KEEP
+Spiral + Square + Infinity,3,STRONG,KEEP
+Spiral + Square + Wave,3,STRONG,KEEP
+Spiral + Rhombus + Circle,3,STRONG,KEEP
+Spiral + Rhombus + Square,3,STRONG,KEEP
+Spiral + Rhombus + Hexagon,3,STRONG,KEEP
+Spiral + Rhombus + Tri-Up,3,STRONG,KEEP
+Spiral + Rhombus + Tri-Right,3,STRONG,KEEP
+Spiral + Rhombus + Tri-Inv,3,STRONG,KEEP
+Spiral + Rhombus + Tri-Left,3,STRONG,KEEP
+Spiral + Rhombus + H-Line,3,STRONG,KEEP
+Spiral + Rhombus + F-Slash,3,STRONG,KEEP
+Spiral + Rhombus + B-Slash,3,STRONG,KEEP
+Spiral + Rhombus + V-Line,3,STRONG,KEEP
+Spiral + Rhombus + Dot,3,STRONG,KEEP
+Spiral + Rhombus + Infinity,3,STRONG,KEEP
+Spiral + Rhombus + Wave,3,STRONG,KEEP
+Spiral + Hexagon + Circle,3,WEAK,CUT
+Spiral + Hexagon + Square,3,WEAK,CUT
+Spiral + Hexagon + Rhombus,3,STRONG,KEEP
+Spiral + Hexagon + Tri-Up,3,STRONG,KEEP
+Spiral + Hexagon + Tri-Right,3,STRONG,KEEP
+Spiral + Hexagon + Tri-Inv,3,STRONG,KEEP
+Spiral + Hexagon + Tri-Left,3,STRONG,KEEP
+Spiral + Hexagon + H-Line,3,STRONG,KEEP
+Spiral + Hexagon + F-Slash,3,STRONG,KEEP
+Spiral + Hexagon + B-Slash,3,STRONG,KEEP
+Spiral + Hexagon + V-Line,3,STRONG,KEEP
+Spiral + Hexagon + Dot,3,STRONG,KEEP
+Spiral + Hexagon + Infinity,3,STRONG,KEEP
+Spiral + Hexagon + Wave,3,STRONG,KEEP
+Spiral + Tri-Up + Circle,3,STRONG,KEEP
+Spiral + Tri-Up + Square,3,STRONG,KEEP
+Spiral + Tri-Up + Rhombus,3,STRONG,KEEP
+Spiral + Tri-Up + Hexagon,3,STRONG,KEEP
+Spiral + Tri-Up + Tri-Right,3,NEUTRAL,CUT
+Spiral + Tri-Up + Tri-Inv,3,RESERVE,RESERVE
+Spiral + Tri-Up + Tri-Left,3,NEUTRAL,CUT
+Spiral + Tri-Up + H-Line,3,STRONG,KEEP
+Spiral + Tri-Up + F-Slash,3,STRONG,KEEP
+Spiral + Tri-Up + B-Slash,3,STRONG,KEEP
+Spiral + Tri-Up + V-Line,3,STRONG,KEEP
+Spiral + Tri-Up + Dot,3,STRONG,KEEP
+Spiral + Tri-Up + Infinity,3,STRONG,KEEP
+Spiral + Tri-Up + Wave,3,STRONG,KEEP
+Spiral + Tri-Right + Circle,3,STRONG,KEEP
+Spiral + Tri-Right + Square,3,STRONG,KEEP
+Spiral + Tri-Right + Rhombus,3,STRONG,KEEP
+Spiral + Tri-Right + Hexagon,3,STRONG,KEEP
+Spiral + Tri-Right + Tri-Up,3,NEUTRAL,CUT
+Spiral + Tri-Right + Tri-Inv,3,NEUTRAL,CUT
+Spiral + Tri-Right + Tri-Left,3,RESERVE,RESERVE
+Spiral + Tri-Right + H-Line,3,STRONG,KEEP
+Spiral + Tri-Right + F-Slash,3,STRONG,KEEP
+Spiral + Tri-Right + B-Slash,3,STRONG,KEEP
+Spiral + Tri-Right + V-Line,3,STRONG,KEEP
+Spiral + Tri-Right + Dot,3,STRONG,KEEP
+Spiral + Tri-Right + Infinity,3,STRONG,KEEP
+Spiral + Tri-Right + Wave,3,STRONG,KEEP
+Spiral + Tri-Inv + Circle,3,STRONG,KEEP
+Spiral + Tri-Inv + Square,3,STRONG,KEEP
+Spiral + Tri-Inv + Rhombus,3,STRONG,KEEP
+Spiral + Tri-Inv + Hexagon,3,STRONG,KEEP
+Spiral + Tri-Inv + Tri-Up,3,RESERVE,RESERVE
+Spiral + Tri-Inv + Tri-Right,3,NEUTRAL,CUT
+Spiral + Tri-Inv + Tri-Left,3,NEUTRAL,CUT
+Spiral + Tri-Inv + H-Line,3,STRONG,KEEP
+Spiral + Tri-Inv + F-Slash,3,STRONG,KEEP
+Spiral + Tri-Inv + B-Slash,3,STRONG,KEEP
+Spiral + Tri-Inv + V-Line,3,STRONG,KEEP
+Spiral + Tri-Inv + Dot,3,STRONG,KEEP
+Spiral + Tri-Inv + Infinity,3,STRONG,KEEP
+Spiral + Tri-Inv + Wave,3,STRONG,KEEP
+Spiral + Tri-Left + Circle,3,STRONG,KEEP
+Spiral + Tri-Left + Square,3,STRONG,KEEP
+Spiral + Tri-Left + Rhombus,3,STRONG,KEEP
+Spiral + Tri-Left + Hexagon,3,STRONG,KEEP
+Spiral + Tri-Left + Tri-Up,3,NEUTRAL,CUT
+Spiral + Tri-Left + Tri-Right,3,RESERVE,RESERVE
+Spiral + Tri-Left + Tri-Inv,3,NEUTRAL,CUT
+Spiral + Tri-Left + H-Line,3,STRONG,KEEP
+Spiral + Tri-Left + F-Slash,3,STRONG,KEEP
+Spiral + Tri-Left + B-Slash,3,STRONG,KEEP
+Spiral + Tri-Left + V-Line,3,STRONG,KEEP
+Spiral + Tri-Left + Dot,3,STRONG,KEEP
+Spiral + Tri-Left + Infinity,3,STRONG,KEEP
+Spiral + Tri-Left + Wave,3,STRONG,KEEP
+Spiral + H-Line + Circle,3,STRONG,KEEP
+Spiral + H-Line + Square,3,STRONG,KEEP
+Spiral + H-Line + Rhombus,3,STRONG,KEEP
+Spiral + H-Line + Hexagon,3,STRONG,KEEP
+Spiral + H-Line + Tri-Up,3,STRONG,KEEP
+Spiral + H-Line + Tri-Right,3,STRONG,KEEP
+Spiral + H-Line + Tri-Inv,3,STRONG,KEEP
+Spiral + H-Line + Tri-Left,3,STRONG,KEEP
+Spiral + H-Line + F-Slash,3,STRONG,KEEP
+Spiral + H-Line + B-Slash,3,STRONG,KEEP
+Spiral + H-Line + V-Line,3,WEAK,CUT
+Spiral + H-Line + Dot,3,STRONG,KEEP
+Spiral + H-Line + Infinity,3,STRONG,KEEP
+Spiral + H-Line + Wave,3,STRONG,KEEP
+Spiral + F-Slash + Circle,3,STRONG,KEEP
+Spiral + F-Slash + Square,3,STRONG,KEEP
+Spiral + F-Slash + Rhombus,3,STRONG,KEEP
+Spiral + F-Slash + Hexagon,3,STRONG,KEEP
+Spiral + F-Slash + Tri-Up,3,STRONG,KEEP
+Spiral + F-Slash + Tri-Right,3,STRONG,KEEP
+Spiral + F-Slash + Tri-Inv,3,STRONG,KEEP
+Spiral + F-Slash + Tri-Left,3,STRONG,KEEP
+Spiral + F-Slash + H-Line,3,STRONG,KEEP
+Spiral + F-Slash + B-Slash,3,RESERVE,RESERVE
+Spiral + F-Slash + V-Line,3,STRONG,KEEP
+Spiral + F-Slash + Dot,3,STRONG,KEEP
+Spiral + F-Slash + Infinity,3,STRONG,KEEP
+Spiral + F-Slash + Wave,3,STRONG,KEEP
+Spiral + B-Slash + Circle,3,STRONG,KEEP
+Spiral + B-Slash + Square,3,STRONG,KEEP
+Spiral + B-Slash + Rhombus,3,STRONG,KEEP
+Spiral + B-Slash + Hexagon,3,STRONG,KEEP
+Spiral + B-Slash + Tri-Up,3,STRONG,KEEP
+Spiral + B-Slash + Tri-Right,3,STRONG,KEEP
+Spiral + B-Slash + Tri-Inv,3,STRONG,KEEP
+Spiral + B-Slash + Tri-Left,3,STRONG,KEEP
+Spiral + B-Slash + H-Line,3,STRONG,KEEP
+Spiral + B-Slash + F-Slash,3,RESERVE,RESERVE
+Spiral + B-Slash + V-Line,3,STRONG,KEEP
+Spiral + B-Slash + Dot,3,STRONG,KEEP
+Spiral + B-Slash + Infinity,3,STRONG,KEEP
+Spiral + B-Slash + Wave,3,STRONG,KEEP
+Spiral + V-Line + Circle,3,STRONG,KEEP
+Spiral + V-Line + Square,3,STRONG,KEEP
+Spiral + V-Line + Rhombus,3,STRONG,KEEP
+Spiral + V-Line + Hexagon,3,STRONG,KEEP
+Spiral + V-Line + Tri-Up,3,STRONG,KEEP
+Spiral + V-Line + Tri-Right,3,STRONG,KEEP
+Spiral + V-Line + Tri-Inv,3,STRONG,KEEP
+Spiral + V-Line + Tri-Left,3,STRONG,KEEP
+Spiral + V-Line + H-Line,3,WEAK,CUT
+Spiral + V-Line + F-Slash,3,STRONG,KEEP
+Spiral + V-Line + B-Slash,3,STRONG,KEEP
+Spiral + V-Line + Dot,3,STRONG,KEEP
+Spiral + V-Line + Infinity,3,STRONG,KEEP
+Spiral + V-Line + Wave,3,STRONG,KEEP
+Spiral + Dot + Circle,3,STRONG,KEEP
+Spiral + Dot + Square,3,STRONG,KEEP
+Spiral + Dot + Rhombus,3,STRONG,KEEP
+Spiral + Dot + Hexagon,3,STRONG,KEEP
+Spiral + Dot + Tri-Up,3,STRONG,KEEP
+Spiral + Dot + Tri-Right,3,STRONG,KEEP
+Spiral + Dot + Tri-Inv,3,STRONG,KEEP
+Spiral + Dot + Tri-Left,3,STRONG,KEEP
+Spiral + Dot + H-Line,3,STRONG,KEEP
+Spiral + Dot + F-Slash,3,STRONG,KEEP
+Spiral + Dot + B-Slash,3,STRONG,KEEP
+Spiral + Dot + V-Line,3,STRONG,KEEP
+Spiral + Dot + Infinity,3,STRONG,KEEP
+Spiral + Dot + Wave,3,STRONG,KEEP
+Spiral + Infinity + Circle,3,STRONG,KEEP
+Spiral + Infinity + Square,3,STRONG,KEEP
+Spiral + Infinity + Rhombus,3,STRONG,KEEP
+Spiral + Infinity + Hexagon,3,STRONG,KEEP
+Spiral + Infinity + Tri-Up,3,STRONG,KEEP
+Spiral + Infinity + Tri-Right,3,STRONG,KEEP
+Spiral + Infinity + Tri-Inv,3,STRONG,KEEP
+Spiral + Infinity + Tri-Left,3,STRONG,KEEP
+Spiral + Infinity + H-Line,3,STRONG,KEEP
+Spiral + Infinity + F-Slash,3,STRONG,KEEP
+Spiral + Infinity + B-Slash,3,STRONG,KEEP
+Spiral + Infinity + V-Line,3,STRONG,KEEP
+Spiral + Infinity + Dot,3,STRONG,KEEP
+Spiral + Infinity + Wave,3,STRONG,KEEP
+Spiral + Wave + Circle,3,STRONG,KEEP
+Spiral + Wave + Square,3,STRONG,KEEP
+Spiral + Wave + Rhombus,3,STRONG,KEEP
+Spiral + Wave + Hexagon,3,STRONG,KEEP
+Spiral + Wave + Tri-Up,3,STRONG,KEEP
+Spiral + Wave + Tri-Right,3,STRONG,KEEP
+Spiral + Wave + Tri-Inv,3,STRONG,KEEP
+Spiral + Wave + Tri-Left,3,STRONG,KEEP
+Spiral + Wave + H-Line,3,STRONG,KEEP
+Spiral + Wave + F-Slash,3,STRONG,KEEP
+Spiral + Wave + B-Slash,3,STRONG,KEEP
+Spiral + Wave + V-Line,3,STRONG,KEEP
+Spiral + Wave + Dot,3,STRONG,KEEP
+Spiral + Wave + Infinity,3,STRONG,KEEP
+Circle + Tilde,cr,STRONG,KEEP
+Tilde + Circle,cr,STRONG,KEEP
+Circle + Right Angle,cr,STRONG,KEEP
+Right Angle + Circle,cr,STRONG,KEEP
+Circle + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Circle,cr,STRONG,KEEP
+Circle + Fork,cr,STRONG,KEEP
+Fork + Circle,cr,STRONG,KEEP
+Circle + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Circle,cr,STRONG,KEEP
+Circle + Asterisk,cr,STRONG,KEEP
+Asterisk + Circle,cr,STRONG,KEEP
+Circle + Cross,cr,STRONG,KEEP
+Cross + Circle,cr,STRONG,KEEP
+Circle + Double Line,cr,STRONG,KEEP
+Double Line + Circle,cr,STRONG,KEEP
+Circle + Crescent,cr,STRONG,KEEP
+Crescent + Circle,cr,STRONG,KEEP
+Circle + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Circle,cr,STRONG,KEEP
+Circle + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Circle,cr,STRONG,KEEP
+Circle + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Circle,cr,STRONG,KEEP
+Circle + Left Bracket,cr,WEAK,CUT
+Left Bracket + Circle,cr,WEAK,CUT
+Circle + Right Bracket,cr,WEAK,CUT
+Right Bracket + Circle,cr,WEAK,CUT
+Square + Tilde,cr,STRONG,KEEP
+Tilde + Square,cr,STRONG,KEEP
+Square + Right Angle,cr,STRONG,KEEP
+Right Angle + Square,cr,STRONG,KEEP
+Square + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Square,cr,STRONG,KEEP
+Square + Fork,cr,STRONG,KEEP
+Fork + Square,cr,STRONG,KEEP
+Square + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Square,cr,STRONG,KEEP
+Square + Asterisk,cr,STRONG,KEEP
+Asterisk + Square,cr,STRONG,KEEP
+Square + Cross,cr,STRONG,KEEP
+Cross + Square,cr,STRONG,KEEP
+Square + Double Line,cr,STRONG,KEEP
+Double Line + Square,cr,STRONG,KEEP
+Square + Crescent,cr,STRONG,KEEP
+Crescent + Square,cr,STRONG,KEEP
+Square + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Square,cr,STRONG,KEEP
+Square + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Square,cr,STRONG,KEEP
+Square + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Square,cr,STRONG,KEEP
+Square + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Square,cr,STRONG,KEEP
+Square + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Square,cr,STRONG,KEEP
+Rhombus + Tilde,cr,STRONG,KEEP
+Tilde + Rhombus,cr,STRONG,KEEP
+Rhombus + Right Angle,cr,STRONG,KEEP
+Right Angle + Rhombus,cr,STRONG,KEEP
+Rhombus + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Rhombus,cr,STRONG,KEEP
+Rhombus + Fork,cr,STRONG,KEEP
+Fork + Rhombus,cr,STRONG,KEEP
+Rhombus + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Rhombus,cr,STRONG,KEEP
+Rhombus + Asterisk,cr,STRONG,KEEP
+Asterisk + Rhombus,cr,STRONG,KEEP
+Rhombus + Cross,cr,STRONG,KEEP
+Cross + Rhombus,cr,STRONG,KEEP
+Rhombus + Double Line,cr,STRONG,KEEP
+Double Line + Rhombus,cr,STRONG,KEEP
+Rhombus + Crescent,cr,STRONG,KEEP
+Crescent + Rhombus,cr,STRONG,KEEP
+Rhombus + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Rhombus,cr,STRONG,KEEP
+Rhombus + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Rhombus,cr,STRONG,KEEP
+Rhombus + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Rhombus,cr,STRONG,KEEP
+Rhombus + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Rhombus,cr,STRONG,KEEP
+Rhombus + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Rhombus,cr,STRONG,KEEP
+Hexagon + Tilde,cr,STRONG,KEEP
+Tilde + Hexagon,cr,STRONG,KEEP
+Hexagon + Right Angle,cr,STRONG,KEEP
+Right Angle + Hexagon,cr,STRONG,KEEP
+Hexagon + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Hexagon,cr,STRONG,KEEP
+Hexagon + Fork,cr,STRONG,KEEP
+Fork + Hexagon,cr,STRONG,KEEP
+Hexagon + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Hexagon,cr,STRONG,KEEP
+Hexagon + Asterisk,cr,STRONG,KEEP
+Asterisk + Hexagon,cr,STRONG,KEEP
+Hexagon + Cross,cr,STRONG,KEEP
+Cross + Hexagon,cr,STRONG,KEEP
+Hexagon + Double Line,cr,STRONG,KEEP
+Double Line + Hexagon,cr,STRONG,KEEP
+Hexagon + Crescent,cr,STRONG,KEEP
+Crescent + Hexagon,cr,STRONG,KEEP
+Hexagon + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Hexagon,cr,STRONG,KEEP
+Hexagon + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Hexagon,cr,STRONG,KEEP
+Hexagon + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Hexagon,cr,STRONG,KEEP
+Hexagon + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Hexagon,cr,STRONG,KEEP
+Hexagon + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Hexagon,cr,STRONG,KEEP
+Tri-Up + Tilde,cr,STRONG,KEEP
+Tilde + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Right Angle,cr,STRONG,KEEP
+Right Angle + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Fork,cr,STRONG,KEEP
+Fork + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Asterisk,cr,STRONG,KEEP
+Asterisk + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Cross,cr,STRONG,KEEP
+Cross + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Double Line,cr,STRONG,KEEP
+Double Line + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Crescent,cr,STRONG,KEEP
+Crescent + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Tri-Up,cr,STRONG,KEEP
+Tri-Up + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Tri-Up,cr,STRONG,KEEP
+Tri-Right + Tilde,cr,STRONG,KEEP
+Tilde + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Right Angle,cr,STRONG,KEEP
+Right Angle + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Fork,cr,STRONG,KEEP
+Fork + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Asterisk,cr,STRONG,KEEP
+Asterisk + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Cross,cr,STRONG,KEEP
+Cross + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Double Line,cr,STRONG,KEEP
+Double Line + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Crescent,cr,STRONG,KEEP
+Crescent + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Tri-Right,cr,STRONG,KEEP
+Tri-Right + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Tri-Right,cr,STRONG,KEEP
+Tri-Inv + Tilde,cr,STRONG,KEEP
+Tilde + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Right Angle,cr,STRONG,KEEP
+Right Angle + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Fork,cr,STRONG,KEEP
+Fork + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Asterisk,cr,STRONG,KEEP
+Asterisk + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Cross,cr,STRONG,KEEP
+Cross + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Double Line,cr,STRONG,KEEP
+Double Line + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Crescent,cr,STRONG,KEEP
+Crescent + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Tri-Inv,cr,STRONG,KEEP
+Tri-Inv + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Tri-Inv,cr,STRONG,KEEP
+Tri-Left + Tilde,cr,STRONG,KEEP
+Tilde + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Right Angle,cr,STRONG,KEEP
+Right Angle + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Fork,cr,STRONG,KEEP
+Fork + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Asterisk,cr,STRONG,KEEP
+Asterisk + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Cross,cr,STRONG,KEEP
+Cross + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Double Line,cr,STRONG,KEEP
+Double Line + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Crescent,cr,STRONG,KEEP
+Crescent + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Tri-Left,cr,STRONG,KEEP
+Tri-Left + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Tri-Left,cr,STRONG,KEEP
+H-Line + Tilde,cr,STRONG,KEEP
+Tilde + H-Line,cr,STRONG,KEEP
+H-Line + Right Angle,cr,STRONG,KEEP
+Right Angle + H-Line,cr,STRONG,KEEP
+H-Line + Vector Ray,cr,STRONG,KEEP
+Vector Ray + H-Line,cr,STRONG,KEEP
+H-Line + Fork,cr,STRONG,KEEP
+Fork + H-Line,cr,STRONG,KEEP
+H-Line + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + H-Line,cr,STRONG,KEEP
+H-Line + Asterisk,cr,STRONG,KEEP
+Asterisk + H-Line,cr,STRONG,KEEP
+H-Line + Cross,cr,STRONG,KEEP
+Cross + H-Line,cr,STRONG,KEEP
+H-Line + Double Line,cr,STRONG,KEEP
+Double Line + H-Line,cr,STRONG,KEEP
+H-Line + Crescent,cr,STRONG,KEEP
+Crescent + H-Line,cr,STRONG,KEEP
+H-Line + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + H-Line,cr,STRONG,KEEP
+H-Line + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + H-Line,cr,STRONG,KEEP
+H-Line + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + H-Line,cr,STRONG,KEEP
+H-Line + Left Bracket,cr,STRONG,KEEP
+Left Bracket + H-Line,cr,STRONG,KEEP
+H-Line + Right Bracket,cr,STRONG,KEEP
+Right Bracket + H-Line,cr,STRONG,KEEP
+F-Slash + Tilde,cr,STRONG,KEEP
+Tilde + F-Slash,cr,STRONG,KEEP
+F-Slash + Right Angle,cr,STRONG,KEEP
+Right Angle + F-Slash,cr,STRONG,KEEP
+F-Slash + Vector Ray,cr,STRONG,KEEP
+Vector Ray + F-Slash,cr,STRONG,KEEP
+F-Slash + Fork,cr,STRONG,KEEP
+Fork + F-Slash,cr,STRONG,KEEP
+F-Slash + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + F-Slash,cr,STRONG,KEEP
+F-Slash + Asterisk,cr,STRONG,KEEP
+Asterisk + F-Slash,cr,STRONG,KEEP
+F-Slash + Cross,cr,STRONG,KEEP
+Cross + F-Slash,cr,STRONG,KEEP
+F-Slash + Double Line,cr,STRONG,KEEP
+Double Line + F-Slash,cr,STRONG,KEEP
+F-Slash + Crescent,cr,STRONG,KEEP
+Crescent + F-Slash,cr,STRONG,KEEP
+F-Slash + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + F-Slash,cr,STRONG,KEEP
+F-Slash + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + F-Slash,cr,STRONG,KEEP
+F-Slash + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + F-Slash,cr,STRONG,KEEP
+F-Slash + Left Bracket,cr,STRONG,KEEP
+Left Bracket + F-Slash,cr,STRONG,KEEP
+F-Slash + Right Bracket,cr,STRONG,KEEP
+Right Bracket + F-Slash,cr,STRONG,KEEP
+B-Slash + Tilde,cr,STRONG,KEEP
+Tilde + B-Slash,cr,STRONG,KEEP
+B-Slash + Right Angle,cr,STRONG,KEEP
+Right Angle + B-Slash,cr,STRONG,KEEP
+B-Slash + Vector Ray,cr,STRONG,KEEP
+Vector Ray + B-Slash,cr,STRONG,KEEP
+B-Slash + Fork,cr,STRONG,KEEP
+Fork + B-Slash,cr,STRONG,KEEP
+B-Slash + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + B-Slash,cr,STRONG,KEEP
+B-Slash + Asterisk,cr,STRONG,KEEP
+Asterisk + B-Slash,cr,STRONG,KEEP
+B-Slash + Cross,cr,STRONG,KEEP
+Cross + B-Slash,cr,STRONG,KEEP
+B-Slash + Double Line,cr,STRONG,KEEP
+Double Line + B-Slash,cr,STRONG,KEEP
+B-Slash + Crescent,cr,STRONG,KEEP
+Crescent + B-Slash,cr,STRONG,KEEP
+B-Slash + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + B-Slash,cr,STRONG,KEEP
+B-Slash + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + B-Slash,cr,STRONG,KEEP
+B-Slash + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + B-Slash,cr,STRONG,KEEP
+B-Slash + Left Bracket,cr,STRONG,KEEP
+Left Bracket + B-Slash,cr,STRONG,KEEP
+B-Slash + Right Bracket,cr,STRONG,KEEP
+Right Bracket + B-Slash,cr,STRONG,KEEP
+V-Line + Tilde,cr,STRONG,KEEP
+Tilde + V-Line,cr,STRONG,KEEP
+V-Line + Right Angle,cr,STRONG,KEEP
+Right Angle + V-Line,cr,STRONG,KEEP
+V-Line + Vector Ray,cr,STRONG,KEEP
+Vector Ray + V-Line,cr,STRONG,KEEP
+V-Line + Fork,cr,STRONG,KEEP
+Fork + V-Line,cr,STRONG,KEEP
+V-Line + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + V-Line,cr,STRONG,KEEP
+V-Line + Asterisk,cr,STRONG,KEEP
+Asterisk + V-Line,cr,STRONG,KEEP
+V-Line + Cross,cr,STRONG,KEEP
+Cross + V-Line,cr,STRONG,KEEP
+V-Line + Double Line,cr,STRONG,KEEP
+Double Line + V-Line,cr,STRONG,KEEP
+V-Line + Crescent,cr,STRONG,KEEP
+Crescent + V-Line,cr,STRONG,KEEP
+V-Line + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + V-Line,cr,STRONG,KEEP
+V-Line + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + V-Line,cr,STRONG,KEEP
+V-Line + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + V-Line,cr,STRONG,KEEP
+V-Line + Left Bracket,cr,STRONG,KEEP
+Left Bracket + V-Line,cr,STRONG,KEEP
+V-Line + Right Bracket,cr,STRONG,KEEP
+Right Bracket + V-Line,cr,STRONG,KEEP
+Dot + Tilde,cr,STRONG,KEEP
+Tilde + Dot,cr,STRONG,KEEP
+Dot + Right Angle,cr,STRONG,KEEP
+Right Angle + Dot,cr,STRONG,KEEP
+Dot + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Dot,cr,STRONG,KEEP
+Dot + Fork,cr,STRONG,KEEP
+Fork + Dot,cr,STRONG,KEEP
+Dot + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Dot,cr,STRONG,KEEP
+Dot + Asterisk,cr,STRONG,KEEP
+Asterisk + Dot,cr,STRONG,KEEP
+Dot + Cross,cr,STRONG,KEEP
+Cross + Dot,cr,STRONG,KEEP
+Dot + Double Line,cr,STRONG,KEEP
+Double Line + Dot,cr,STRONG,KEEP
+Dot + Crescent,cr,STRONG,KEEP
+Crescent + Dot,cr,STRONG,KEEP
+Dot + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Dot,cr,STRONG,KEEP
+Dot + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Dot,cr,STRONG,KEEP
+Dot + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Dot,cr,STRONG,KEEP
+Dot + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Dot,cr,STRONG,KEEP
+Dot + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Dot,cr,STRONG,KEEP
+Infinity + Tilde,cr,STRONG,KEEP
+Tilde + Infinity,cr,STRONG,KEEP
+Infinity + Right Angle,cr,STRONG,KEEP
+Right Angle + Infinity,cr,STRONG,KEEP
+Infinity + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Infinity,cr,STRONG,KEEP
+Infinity + Fork,cr,STRONG,KEEP
+Fork + Infinity,cr,STRONG,KEEP
+Infinity + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Infinity,cr,STRONG,KEEP
+Infinity + Asterisk,cr,STRONG,KEEP
+Asterisk + Infinity,cr,STRONG,KEEP
+Infinity + Cross,cr,STRONG,KEEP
+Cross + Infinity,cr,STRONG,KEEP
+Infinity + Double Line,cr,STRONG,KEEP
+Double Line + Infinity,cr,STRONG,KEEP
+Infinity + Crescent,cr,STRONG,KEEP
+Crescent + Infinity,cr,STRONG,KEEP
+Infinity + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Infinity,cr,STRONG,KEEP
+Infinity + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Infinity,cr,STRONG,KEEP
+Infinity + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Infinity,cr,STRONG,KEEP
+Infinity + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Infinity,cr,STRONG,KEEP
+Infinity + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Infinity,cr,STRONG,KEEP
+Wave + Tilde,cr,STRONG,KEEP
+Tilde + Wave,cr,STRONG,KEEP
+Wave + Right Angle,cr,STRONG,KEEP
+Right Angle + Wave,cr,STRONG,KEEP
+Wave + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Wave,cr,STRONG,KEEP
+Wave + Fork,cr,STRONG,KEEP
+Fork + Wave,cr,STRONG,KEEP
+Wave + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Wave,cr,STRONG,KEEP
+Wave + Asterisk,cr,STRONG,KEEP
+Asterisk + Wave,cr,STRONG,KEEP
+Wave + Cross,cr,STRONG,KEEP
+Cross + Wave,cr,STRONG,KEEP
+Wave + Double Line,cr,STRONG,KEEP
+Double Line + Wave,cr,STRONG,KEEP
+Wave + Crescent,cr,STRONG,KEEP
+Crescent + Wave,cr,STRONG,KEEP
+Wave + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Wave,cr,STRONG,KEEP
+Wave + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Wave,cr,STRONG,KEEP
+Wave + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Wave,cr,STRONG,KEEP
+Wave + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Wave,cr,STRONG,KEEP
+Wave + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Wave,cr,STRONG,KEEP
+Spiral + Tilde,cr,STRONG,KEEP
+Tilde + Spiral,cr,STRONG,KEEP
+Spiral + Right Angle,cr,STRONG,KEEP
+Right Angle + Spiral,cr,STRONG,KEEP
+Spiral + Vector Ray,cr,STRONG,KEEP
+Vector Ray + Spiral,cr,STRONG,KEEP
+Spiral + Fork,cr,STRONG,KEEP
+Fork + Spiral,cr,STRONG,KEEP
+Spiral + Vert-Infinity,cr,STRONG,KEEP
+Vert-Infinity + Spiral,cr,STRONG,KEEP
+Spiral + Asterisk,cr,STRONG,KEEP
+Asterisk + Spiral,cr,STRONG,KEEP
+Spiral + Cross,cr,STRONG,KEEP
+Cross + Spiral,cr,STRONG,KEEP
+Spiral + Double Line,cr,STRONG,KEEP
+Double Line + Spiral,cr,STRONG,KEEP
+Spiral + Crescent,cr,STRONG,KEEP
+Crescent + Spiral,cr,STRONG,KEEP
+Spiral + Chevron-Up,cr,STRONG,KEEP
+Chevron-Up + Spiral,cr,STRONG,KEEP
+Spiral + Chevron-Down,cr,STRONG,KEEP
+Chevron-Down + Spiral,cr,STRONG,KEEP
+Spiral + Zig-Zag,cr,STRONG,KEEP
+Zig-Zag + Spiral,cr,STRONG,KEEP
+Spiral + Left Bracket,cr,STRONG,KEEP
+Left Bracket + Spiral,cr,STRONG,KEEP
+Spiral + Right Bracket,cr,STRONG,KEEP
+Right Bracket + Spiral,cr,STRONG,KEEP
