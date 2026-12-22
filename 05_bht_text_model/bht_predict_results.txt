@@ -1,0 +1,64 @@
+bht_predict_test.py - job 2 (Oct 21 evening): BHT-P, BH text with a predictor, on the same real SMS test as
+bht_sms_test.py (Oct 20), so the numbers compare directly.
+
+DATA: SMS Spam Collection (UCI, CC BY 4.0), the 4,827 "ham" messages. Messages 1-2,400 = training, 2,401-4,827 = test.
+Every number is from the TEST messages; every message is decoded back and checked.
+
+WHAT'S COMPARED (bytes per message; each message is whole bytes, like an SMS):
+  UTF-8 / GSM 7-bit             plain text / the real SMS standard
+  BHT v4 nodes, alone           the 2-byte node coder with the 32,768-word built-in dictionary (Oct 19)
+  BHT stream + profile          best BHT so far (bht_logs.py coder; learned from the training texts; Oct 20: 31.3)
+  BHT-P word list only          BHT-P that has only read BHT's built-in 32,768-word list (no texts), frozen
+  BHT-P profile, frozen         read the training texts once, then frozen: EVERY MESSAGE DECODES ON ITS OWN
+  BHT-P stream, cold            learns only from the conversation so far
+  BHT-P stream + profile        read the training texts, and keeps learning from the conversation
+  BHT-P stream + profile + teacher   + the small learned network (CPU-trained here on the same training texts)
+Tags: a real link adds 1 byte per message (a check over a message counter + the text). Without it, a lost message in
+stream mode makes both sides' models drift apart and the next messages come out WRONG. Tested below.
+
+PREDICTIONS (written before running the test split):
+  P1  BHT-P stream + profile beats BHT stream + profile (31.3 B/msg) by at least 25%.
+  P2  BHT-P profile, frozen (every message on its own) also beats BHT stream + profile.
+  P3  Stream + profile lands between 2.0 and 3.0 bits per letter: the 1-2 bits goal needs a bigger teacher.
+  P4  The CPU teacher (trained on the same 2,400 messages) changes the size by less than 1%.
+  P5  BHT-P with only the word list beats BHT v4 nodes alone (42.4 B/msg): both only know the built-in dictionary.
+  P6  Stream mode, one message lost, no tag: some later messages are shown WRONG. With the 1-byte tag: 0 shown wrong.
+
+TEST: 2,427 messages, 172,564 bytes of UTF-8 (average 71.1). Teacher: text_teacher_cpu_sms.bhtm (TL=8, TE=16, TH=128).
+
+Method                                     avg B/msg bits/letter  vs UTF-8  first 50
+UTF-8                                          71.10       8.000     1.00x      68.9
+GSM 7-bit (real SMS)                           64.71       7.281     0.91x      63.3
+BHT v4 nodes, alone                            42.44       4.775     0.60x      40.0
+BHT stream + profile                           31.29       3.520     0.44x      27.3
+BHT-P word list only, frozen                   73.91       8.316     1.04x      70.1
+BHT-P profile, frozen                          20.96       2.359     0.29x      18.1
+BHT-P stream, cold                             23.30       2.622     0.33x      34.0
+BHT-P stream + profile                         19.73       2.220     0.28x      17.7
+BHT-P stream + profile + teacher               19.69       2.216     0.28x      17.8
+  (bits/letter = bits per byte of UTF-8 text; a real link adds 1 byte per message for the tag, see below)
+  speed: stream + profile 4.8 s for 2,427 messages (encode + decode + check, C core); with the teacher 41.1 s
+
+Average bytes by message length:
+    0-30   chars ( 436 msgs):  GSM 7-bit 20.4  BHT stream + profile 11.4  BHT-P profile, frozen 7.1  BHT-P stream + profile 6.9
+   30-80   chars (1237 msgs):  GSM 7-bit 43.9  BHT stream + profile 23.2  BHT-P profile, frozen 14.8  BHT-P stream + profile 14.3
+   80-160  chars ( 637 msgs):  GSM 7-bit 108.8  BHT stream + profile 50.4  BHT-P profile, frozen 34.4  BHT-P stream + profile 32.3
+  160-     chars ( 117 msgs):  GSM 7-bit 210.1  BHT stream + profile 87.2  BHT-P profile, frozen 64.9  BHT-P stream + profile 56.9
+
+LOST MESSAGE (stream + profile, message 201 lost, the next 200 messages):
+  no tag    : shown WRONG 180 | refused (asks for a resend)  20 | right   0
+  1-byte tag: shown WRONG   0 | refused (asks for a resend) 200 | right   0
+  frozen profile, same loss, no tag: shown WRONG   0 | refused   0 | right 200
+  frozen profile, 200 messages each decoded ALONE by a fresh receiver, out of order: right 200, wrong 0
+  (Oct 22 fix: before, the frozen mode's match model kept recording every message, so frozen messages leaned on earlier ones; one lost message made 117 of the next 299 decode WRONG. Now the match memory is frozen too.)
+
+VERDICTS
+  P1 stream + profile >= 25% smaller than BHT stream + profile: PASS (19.73 vs 31.29 B/msg, 37% smaller)
+  P2 frozen (every message alone) also beats BHT stream + profile: PASS (20.96 vs 31.29)
+  P3 stream + profile between 2.0 and 3.0 bits/letter: PASS (2.220)
+  P4 CPU teacher changes the size by less than 1%: PASS (-0.19%)
+  P5 word list only beats BHT v4 nodes alone: FAIL (73.91 vs 42.44)
+  P6 lost message: no tag shows wrong text, the tag shows none: PASS (no tag 180 wrong, tag 0 wrong)
+  P7 (added Oct 22, after the bug was found) frozen: a lost message breaks nothing, any message decodes alone: PASS (after a loss 0 wrong / 0 refused; alone 0 wrong)
+
+(total 82 s)

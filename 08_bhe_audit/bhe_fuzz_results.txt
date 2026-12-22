@@ -1,0 +1,42 @@
+BHE DECODER FUZZ TEST (Nov 14, 2026; rerun Nov 15 with the new defaults)
+
+F1 - 300,000 random byte strings (2-24 bytes) straight into each decoder (no CRC)
+  decoder                                     crashes   refused   accepted as commands   slowest
+  CBOR flat + schema + range checks                 0    299955              45 (0.01%)    687 us
+  plain varints + schema + range checks             0    299754             246 (0.08%)    382 us
+  BHE as written (v7)                               0    299941              59 (0.02%)   5133 us
+  BHE + Uno number slots                            0    299941              59 (0.02%)   2117 us
+  BHE + 5-bit varint slots                          0    299962              38 (0.01%)   1672 us
+  BHE v5 stream (DEFAULT Nov 15)                    0    299962              38 (0.01%)   2562 us
+
+F2 - the 'free check': 30,000 real command packets ('ops' mix), 1 / 2 / 3 random bits flipped, NO CRC.
+  WRONG = the damaged packet still decoded as different valid commands (a wrong command would run).
+  decoder                                     1 flip: WRONG  2 flips: WRONG  3 flips: WRONG
+  CBOR flat + schema + range checks                   38.3%          16.4%           7.5%
+  plain varints + schema + range checks               43.9%          22.1%          11.2%
+  BHE as written (v7)                                 23.9%           7.8%           2.9%
+  BHE + Uno number slots                              31.0%          11.9%           4.8%
+  BHE + 5-bit varint slots                            32.6%          13.4%           5.7%
+  BHE v5 stream (DEFAULT Nov 15)                      33.9%          14.0%           5.8%
+
+F3 - the same damage with the counter + CRC-16 frame (bhe_ref.frame), default 'stream' mode:
+  1 bit(s) flipped: 30,000 of 30,000 refused by the CRC, WRONG run: 0
+  2 bit(s) flipped: 30,000 of 30,000 refused by the CRC, WRONG run: 0
+  3 bit(s) flipped: 30,000 of 30,000 refused by the CRC, WRONG run: 0
+  4 bit(s) flipped: 29,994 of 30,000 refused by the CRC, WRONG run: 0
+  8 bit(s) flipped: 30,000 of 30,000 refused by the CRC, WRONG run: 0
+  2,000,000 random frames: 35 passed the CRC by luck (expected about 31); of those, 0 also passed the grammar -> would run
+  (A CRC stops accidents, not attackers: anyone can compute one. Against forged packets use the BHK seal.)
+
+F4 - every packet cut short by 1, 2 or 3 nodes (CRC recomputed, as if the sender itself sent a short packet):
+  BHE as written (v7)            59,251 cut packets, accepted as a (shorter) valid packet: 0 (0.00%)
+  BHE + Uno number slots         53,166 cut packets, accepted as a (shorter) valid packet: 0 (0.00%)
+  BHE + 5-bit varint slots       48,883 cut packets, accepted as a (shorter) valid packet: 0 (0.00%)
+  BHE v5 stream (DEFAULT Nov 15) 46,544 cut packets, accepted as a (shorter) valid packet: 0 (0.00%)
+
+F5 - the Uno's own C decoder (bh_mini.h, 8 channels) built with -fsanitize=address,undefined:
+  5 MB of random bytes                                     exit 0, memory/UB errors: none, packets accepted 0, accepted with a value that was never sent: -
+  20,000 real frames, 15% of them with 1-8 bits flipped    exit 0, memory/UB errors: none, packets accepted 8,458, accepted with a value that was never sent: 0
+  20,000 real frames with random bytes spliced in between  exit 0, memory/UB errors: none, packets accepted 18,592, accepted with a value that was never sent: 0
+
+Took 25 s.

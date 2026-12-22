@@ -1,0 +1,57 @@
+BHE LEAN MODE TEST (Dec 15, 2026): no TILDE, no batch count; library argument counts end each command.
+Every packet decoded back and compared. Body bytes per packet (+4 for the same counter + CRC frame on all).
+
+PART 1 - SIZE (20,000 packets per mix)
+  mix 'ops'
+    CBOR, flat sequence                      6.18 B     +0.0% vs CBOR
+    plain byte varints                       5.20 B    -15.9% vs CBOR
+    BHE v5 stream (current default)          6.20 B     +0.4% vs CBOR
+    BHE LEAN (no TILDE, no count)            5.18 B    -16.2% vs CBOR
+    BHE LEAN + 1-slot count                  5.62 B     -9.0% vs CBOR
+  mix 'switches'
+    CBOR, flat sequence                      4.29 B     +0.0% vs CBOR
+    plain byte varints                       4.12 B     -4.1% vs CBOR
+    BHE v5 stream (current default)          4.62 B     +7.6% vs CBOR
+    BHE LEAN (no TILDE, no count)            3.58 B    -16.5% vs CBOR
+    BHE LEAN + 1-slot count                  3.99 B     -6.9% vs CBOR
+  mix 'bignum'
+    CBOR, flat sequence                     11.02 B     +0.0% vs CBOR
+    plain byte varints                       7.83 B    -28.9% vs CBOR
+    BHE v5 stream (current default)          9.81 B    -10.9% vs CBOR
+    BHE LEAN (no TILDE, no count)            8.55 B    -22.4% vs CBOR
+    BHE LEAN + 1-slot count                  9.20 B    -16.5% vs CBOR
+
+PART 2 - DAMAGE, NO CRC ('free check'): 30,000 'ops' packets, k bits flipped. WRONG = different valid commands.
+  stream      33.9% wrong (1 flip)    14.0% wrong (2 flip)     5.8% wrong (3 flip)
+  lean        49.8% wrong (1 flip)    29.5% wrong (2 flip)    18.3% wrong (3 flip)
+  leanc       36.6% wrong (1 flip)    15.8% wrong (2 flip)     7.8% wrong (3 flip)
+
+PART 3 - DAMAGE WITH THE COUNTER + CRC-16 FRAME (the way it would really be sent)
+  stream 1 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  stream 2 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  stream 3 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  stream 4 bit(s) flipped: 29,994 of 30,000 stopped by the CRC, WRONG run: 0
+  stream 8 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  lean   1 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  lean   2 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  lean   3 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  lean   4 bit(s) flipped: 29,993 of 30,000 stopped by the CRC, WRONG run: 3
+  lean   8 bit(s) flipped: 29,999 of 30,000 stopped by the CRC, WRONG run: 0
+  leanc  1 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  leanc  2 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  leanc  3 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  leanc  4 bit(s) flipped: 29,993 of 30,000 stopped by the CRC, WRONG run: 0
+  leanc  8 bit(s) flipped: 30,000 of 30,000 stopped by the CRC, WRONG run: 0
+  stream 2,000,000 random frames: 35 passed the CRC by luck; 0 also passed the grammar -> would run
+  lean   2,000,000 random frames: 35 passed the CRC by luck; 0 also passed the grammar -> would run
+  leanc  2,000,000 random frames: 35 passed the CRC by luck; 0 also passed the grammar -> would run
+
+PART 4 - CUT-OFF PACKETS (CRC recomputed, as if the sender sent a shorter packet): accepted as valid commands?
+  stream 0 of 46,544 cut packets accepted (0.0%)
+  lean   5,567 of 37,773 cut packets accepted (14.7%)
+  leanc  0 of 42,437 cut packets accepted (0.0%)
+
+PART 5 - JUNK: 300,000 random byte strings, crashes / accepted
+  stream crashes 0, accepted as commands 36 (0.01%)
+  lean   crashes 0, accepted as commands 734 (0.24%)
+  leanc  crashes 0, accepted as commands 46 (0.02%)

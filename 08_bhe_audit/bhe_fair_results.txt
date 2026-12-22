@@ -1,0 +1,99 @@
+FAIR SIZE TEST: BH vs CBOR / MessagePack / Protobuf / plain varints (Nov 14, 2026)
+Negative % = smaller than the reference format (the fairest CBOR). Body bytes per packet.
+
+PART A - COMMANDS (BHE). 20,000 command packets per mix, 1-8 commands each (55% have one).
+Same commands and same numbers for every format. Body bytes only (every format then gets the same
+counter + CRC frame: +4 bytes). Every BHE packet was decoded back and matched; every Protobuf packet
+was parsed back by Google's library; CBOR/MessagePack encoders match the official test vectors.
+
+--- mix 'ops': a mission-ops day: acks, heartbeats, valves, fans, schedules (2.01 commands per packet)
+  format                                                                   bytes/packet   vs CBOR, flat sequence
+  JSON with names (what most IoT/web systems send)                                69.89        +1048.9%
+  JSON, numbers only                                                              17.06         +180.5%
+  CBOR, nested [[cmd, args], ...]                                                  9.09          +49.5%
+  CBOR, flat sequence (schema knows the arity)                                     6.08           +0.0%
+  MessagePack, flat sequence                                                       5.76           -5.2%
+  Protobuf (Google lib), nested messages                                          13.65         +124.4%
+  Protobuf (Google lib), one packed list                                           7.16          +17.7%
+  plain byte varints (LEB128 + zigzag)                                             5.16          -15.2%
+  BHE option: one continuous slot stream (v5, no padding)                          6.17           +1.4%
+  5-bit slots, nothing else (no TILDE, no count; frame gives the length)           5.16          -15.2%
+  BHE as written in v7 (exponent slot + envelopes)                                 9.72          +59.7%
+  BHE + Uno number slots (ue)                                                      7.38          +21.3%
+  BHE + 5-bit varint slots (v5)                                                    7.05          +15.9%
+  deflate + shared dictionary, on the CBOR flat sequence                           7.13          +17.3%
+
+--- mix 'switches': switches and small IDs only (small numbers) (2.04 commands per packet)
+  format                                                                   bytes/packet   vs CBOR, flat sequence
+  JSON with names (what most IoT/web systems send)                                62.19        +1350.8%
+  JSON, numbers only                                                              14.43         +236.6%
+  CBOR, nested [[cmd, args], ...]                                                  7.33          +70.9%
+  CBOR, flat sequence (schema knows the arity)                                     4.29           +0.0%
+  MessagePack, flat sequence                                                       4.19           -2.3%
+  Protobuf (Google lib), nested messages                                          13.85         +223.0%
+  Protobuf (Google lib), one packed list                                           6.11          +42.6%
+  plain byte varints (LEB128 + zigzag)                                             4.11           -4.1%
+  BHE option: one continuous slot stream (v5, no padding)                          4.61           +7.6%
+  5-bit slots, nothing else (no TILDE, no count; frame gives the length)           3.58          -16.5%
+  BHE as written in v7 (exponent slot + envelopes)                                 6.02          +40.5%
+  BHE + Uno number slots (ue)                                                      5.28          +23.2%
+  BHE + 5-bit varint slots (v5)                                                    5.26          +22.8%
+  deflate + shared dictionary, on the CBOR flat sequence                           5.54          +29.2%
+
+--- mix 'bignum': big numbers: acks, clocks, schedules, fan speeds (2.04 commands per packet)
+  format                                                                   bytes/packet   vs CBOR, flat sequence
+  JSON with names (what most IoT/web systems send)                                87.86         +710.0%
+  JSON, numbers only                                                              24.51         +126.0%
+  CBOR, nested [[cmd, args], ...]                                                 13.88          +28.0%
+  CBOR, flat sequence (schema knows the arity)                                    10.85           +0.0%
+  MessagePack, flat sequence                                                       9.81           -9.6%
+  Protobuf (Google lib), nested messages                                          17.26          +59.1%
+  Protobuf (Google lib), one packed list                                           9.86           -9.1%
+  plain byte varints (LEB128 + zigzag)                                             7.86          -27.6%
+  BHE option: one continuous slot stream (v5, no padding)                          9.83           -9.4%
+  5-bit slots, nothing else (no TILDE, no count; frame gives the length)           8.56          -21.1%
+  BHE as written in v7 (exponent slot + envelopes)                                16.41          +51.2%
+  BHE + Uno number slots (ue)                                                     11.77           +8.5%
+  BHE + 5-bit varint slots (v5)                                                   10.46           -3.6%
+  deflate + shared dictionary, on the CBOR flat sequence                           9.81           -9.6%
+
+PART B - TELEMETRY (BHO, the dialect running on the Uno). 8 channels, 1 packet per second, 1 hour,
+keyframe every 10 packets. SYNTHETIC habitat data (sensor noise of a few units, an O2 leak at
+30-40 min). Every format gets the same 'same as last second' prediction and the same keyframes; the
+deltas formats may pick dense or sparse per packet for free. BHO = the real Uno sender's packets (Nov 15 version),
+decoded back by the Uno's own C decoder (bh_mini.h with 8 channels): every value checked.
+
+--- normal sensor noise: 3,600 packets; the Uno's C decoder gave back all 3,600 x 8 values exactly
+  format                                                                   bytes/packet   vs CBOR, deltas
+  JSON with names, full values (typical)                                          80.50         +666.8%
+  CBOR map {int: value}, full values                                              30.00         +185.8%
+  CBOR array, full values                                                         22.00         +109.6%
+  CBOR, deltas (best of dense / sparse)                                           10.50           +0.0%
+  MessagePack, deltas (best of dense / sparse)                                    10.29           -2.0%
+  Protobuf (Google lib), deltas (best of dense / sparse)                          10.88           +3.7%
+  plain byte varints, deltas (best of dense / sparse)                              8.88          -15.4%
+  BH's own skip code, but in whole bytes (LEB128)                                 12.94          +23.3%
+  deflate + shared dictionary, on CBOR deltas                                      9.09          -13.4%
+  BHO Oct 2026 Uno sender (sparse only)                                           10.92           +4.0%
+  BHO Nov 15 Uno sender (empty + dense/sparse)                                     8.25          -21.4%
+
+--- 3x sensor noise (worst case for deltas): 3,600 packets; the Uno's C decoder gave back all 3,600 x 8 values exactly
+  format                                                                   bytes/packet   vs CBOR, deltas
+  JSON with names, full values (typical)                                          80.50         +616.2%
+  CBOR map {int: value}, full values                                              30.00         +166.9%
+  CBOR array, full values                                                         22.00          +95.7%
+  CBOR, deltas (best of dense / sparse)                                           11.24           +0.0%
+  MessagePack, deltas (best of dense / sparse)                                    10.72           -4.6%
+  Protobuf (Google lib), deltas (best of dense / sparse)                          11.28           +0.4%
+  plain byte varints, deltas (best of dense / sparse)                              9.28          -17.4%
+  BH's own skip code, but in whole bytes (LEB128)                                 15.32          +36.3%
+  deflate + shared dictionary, on CBOR deltas                                     11.32           +0.8%
+  BHO Oct 2026 Uno sender (sparse only)                                           13.23          +17.7%
+  BHO Nov 15 Uno sender (empty + dense/sparse)                                     9.31          -17.1%
+
+NOTES
+- Commands use a made-up but realistic 30-command habitat library (bhe_ref.py). Telemetry is synthetic.
+  Real recorded data would be a stronger test (see README).
+- 'deflate + shared dictionary' works packet by packet (a lost packet doesn't break the next one).
+- BHE modes 'ue' and 'v5' use number slots; v7 itself only has the exponent slot and envelopes ('spec').
+  Which one BHE adopts is Shio's decision (README, C5).

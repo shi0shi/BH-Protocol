@@ -1,0 +1,54 @@
+BH vs CCSDS 121 (deep-space lossless standard, via libaec) on REAL NASA SMAP data (Nov 16, 2026)
+67,592 rows (second half of SMAP_train), 1 sensor + 24 on/off flags. Every chunk decoded back and checked.
+Bytes per row (= per second). 'total' adds one 5-byte frame (sync + header + CRC) per packet.
+
+--- sensor as 12-bit steps
+  way                                                 delay  body/row  total/row
+  BHO per row (Uno code, Nov 15)                        1 s      4.06       9.06
+  BH batch, 8 rows per packet                           8 s      4.52       5.14
+  CCSDS 121 (libaec), 8 rows per packet                 8 s      1.51       2.14
+  BH batch, 16 rows per packet                         16 s      3.47       3.78
+  CCSDS 121 (libaec), 16 rows per packet               16 s      1.36       1.67
+  BH batch, 64 rows per packet                         64 s      2.67       2.75
+  CCSDS 121 (libaec), 64 rows per packet               64 s      1.25       1.32
+  BH batch, 256 rows per packet                       256 s      2.47       2.49
+  CCSDS 121 (libaec), 256 rows per packet             256 s      1.20       1.22
+
+--- sensor as 16-bit steps
+  way                                                 delay  body/row  total/row
+  BHO per row (Uno code, Nov 15)                        1 s      4.60       9.60
+  BH batch, 8 rows per packet                           8 s      5.01       5.63
+  CCSDS 121 (libaec), 8 rows per packet                 8 s      1.85       2.48
+  BH batch, 16 rows per packet                         16 s      3.92       4.24
+  CCSDS 121 (libaec), 16 rows per packet               16 s      1.71       2.02
+  BH batch, 64 rows per packet                         64 s      3.13       3.20
+  CCSDS 121 (libaec), 64 rows per packet               64 s      1.59       1.67
+  BH batch, 256 rows per packet                       256 s      2.93       2.95
+  CCSDS 121 (libaec), 256 rows per packet             256 s      1.55       1.57
+
+NOTES
+- CCSDS 121 is a batch coder: it needs a block of samples, so a packet waits N seconds. BH per row sends every second.
+- Both restart from a full value in every packet, so every packet decodes on its own (a lost packet loses only itself).
+- CCSDS here = the core Rice coder only (no CCSDS packet headers, which add 6+ bytes); both sides get the same 5-byte frame.
+- One real data set (mostly flags that rarely change). Many-sensor data (MSL) is the next test.
+
+BH-R (Nov 16): BH batch + 'which channels changed' list + 1-bit flags + Rice blocks of 8 (+ zero-block runs and pairs), vs CCSDS 121
+  way                                                 delay  body/row  total/row
+--- sensor as 12-bit steps
+  BH-R, 8 rows per packet                               8 s      1.86       2.49
+  CCSDS 121 (libaec), 8 rows per packet                 8 s      1.51       2.14
+  BH-R, 16 rows per packet                             16 s      1.60       1.91
+  CCSDS 121 (libaec), 16 rows per packet               16 s      1.36       1.67
+  BH-R, 64 rows per packet                             64 s      1.39       1.47
+  CCSDS 121 (libaec), 64 rows per packet               64 s      1.25       1.32
+  BH-R, 256 rows per packet                           256 s      1.28       1.30
+  CCSDS 121 (libaec), 256 rows per packet             256 s      1.20       1.22
+--- sensor as 16-bit steps
+  BH-R, 8 rows per packet                               8 s      2.21       2.83
+  CCSDS 121 (libaec), 8 rows per packet                 8 s      1.85       2.48
+  BH-R, 16 rows per packet                             16 s      1.95       2.26
+  CCSDS 121 (libaec), 16 rows per packet               16 s      1.71       2.02
+  BH-R, 64 rows per packet                             64 s      1.73       1.81
+  CCSDS 121 (libaec), 64 rows per packet               64 s      1.59       1.67
+  BH-R, 256 rows per packet                           256 s      1.63       1.65
+  CCSDS 121 (libaec), 256 rows per packet             256 s      1.55       1.57

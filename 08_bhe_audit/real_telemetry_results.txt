@@ -1,0 +1,30 @@
+REAL NASA TELEMETRY: SMAP (Nov 14, 2026)
+135,183 rows x 25 channels (1 sensor + 24 on/off command flags). Scored on the second half (67,592 packets); deflate's dictionary trained on the first half.
+Body bytes per packet; negative % = smaller than CBOR deltas. Every BHO packet decoded back by the Uno's C decoder.
+
+--- sensor as 12-bit steps (Uno decoder gave back all 67,583 x 25 values exactly)
+  format                                                                   bytes/packet   vs CBOR, deltas
+  JSON, full values (array)                                                       53.42         +828.0%
+  CBOR, deltas (best of dense / sparse)                                            5.76           +0.0%
+  MessagePack, deltas (best of dense / sparse)                                     5.82           +1.1%
+  Protobuf (Google lib), deltas (best of dense / sparse)                           5.64           -2.1%
+  plain byte varints, deltas (best of dense / sparse)                              4.43          -23.1%
+  deflate + shared dictionary, on CBOR deltas                                      4.62          -19.8%
+  BHO Oct 2026 Uno sender (sparse only)                                            4.85          -15.7%
+  BHO Nov 15 Uno sender (empty + dense/sparse)                                     4.06          -29.4%
+
+--- sensor as 16-bit steps (Uno decoder gave back all 67,583 x 25 values exactly)
+  format                                                                   bytes/packet   vs CBOR, deltas
+  JSON, full values (array)                                                       54.36         +791.5%
+  CBOR, deltas (best of dense / sparse)                                            6.10           +0.0%
+  MessagePack, deltas (best of dense / sparse)                                     6.20           +1.6%
+  Protobuf (Google lib), deltas (best of dense / sparse)                           5.95           -2.3%
+  plain byte varints, deltas (best of dense / sparse)                              4.74          -22.2%
+  deflate + shared dictionary, on CBOR deltas                                      4.93          -19.1%
+  BHO Oct 2026 Uno sender (sparse only)                                            5.39          -11.6%
+  BHO Nov 15 Uno sender (empty + dense/sparse)                                     4.60          -24.5%
+
+NOTES
+- 24 of the 25 channels are on/off flags that rarely change: the sparse case, where skip codes shine.
+- Only one real sensor channel. A rig with many sensors (SKAB, MSL) would test the dense case.
+- Source: Hundman et al. 2018 (KDD) SMAP data, Time-Series-Library packaging (Hugging Face).
