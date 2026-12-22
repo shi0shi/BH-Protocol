@@ -1,0 +1,43 @@
+=== Part 1: how many events (step C = 0.2, about a 22% brightness change) ===
+
+  fixed camera (vtest)                 100,112 events/s   (0.91 per pixel per second)
+  moving camera + cuts (Megamind)      423,794 events/s   (4.70 per pixel per second)
+  (sensor noise alone: 11,059 events/s on the fixed camera)
+
+=== Part 2: packing the fixed-camera events (8 s) ===
+
+  time steps of 100 microseconds, 800,892 events
+  format                                     kbit/s  bits/event  vs EVT 3.0
+  plain list (8 B per event)                  6,407        64.0       1.99x
+  plain list + xz (general compressor)        1,636        16.3       0.51x
+  Prophesee EVT 2.0 (32-bit words)            3,519        35.1       1.09x
+  Prophesee EVT 3.0 (16-bit words)            3,228        32.2       1.00x
+  BH nodes (16-bit, 5-bit slots)              2,934        29.3       0.91x
+  BH + Morse code (adaptive)                  1,442        14.4       0.45x
+
+  time steps of 1000 microseconds, 800,892 events
+  format                                     kbit/s  bits/event  vs EVT 3.0
+  plain list (8 B per event)                  6,407        64.0       2.61x
+  plain list + xz (general compressor)        1,490        14.9       0.61x
+  Prophesee EVT 2.0 (32-bit words)            3,235        32.3       1.32x
+  Prophesee EVT 3.0 (16-bit words)            2,456        24.5       1.00x
+  BH nodes (16-bit, 5-bit slots)              2,128        21.3       0.87x
+  BH + Morse code (adaptive)                  1,001        10.0       0.41x
+
+  (BH nodes round trip checked: every event decoded back exactly)
+
+=== Part 3: send measurements instead (people found from events: where + speed) ===
+
+  objects per 100 ms: 3.0 on average; 8 tracks lasting 0.8 s or more
+  typical speed of moving objects: 27 px/s
+  BH measurement stream: 2,158 B in 8 s = 2.2 kbit/s (10 updates per second, header + CRC included)
+
+=== Part 4: BHI first picture + events = video?  (grayscale, 8 s, vs H.264 grayscale) ===
+
+  events                     step C  total bytes  quality  H.264 at same bytes  H.264 bytes, same quality
+  perfect sensor                0.1    1,485,695    35.3dB           over 53 dB        45,803 B (32x less)
+  perfect sensor                0.2      841,105    31.4dB           over 53 dB        22,325 B (38x less)
+  perfect sensor                0.3      587,838    28.5dB              52.0 dB        12,276 B (48x less)
+  with sensor noise             0.2    1,034,385    23.3dB           over 53 dB        8,627 B (120x less)
+
+  (events: BH + Morse code. First picture: BHI v5. Rebuild = add one step per event, no smart filtering)

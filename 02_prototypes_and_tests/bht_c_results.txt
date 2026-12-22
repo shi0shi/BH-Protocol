@@ -1,0 +1,28 @@
+BHT in C vs zstd 1.6.0, every log line its own message (stream mode), 2,000 lines per log
+
+log                               bytes 1001-2000  encode us/line  decode us/line   encode MB/s
+Linux    BHT (C)                            7159            4.37            3.41          24.5
+         BHT + profile (C)                  6706            same            same              
+         zstd stream, level 19             17432           57.74            0.31           1.9
+         zstd stream, level 3              19649            1.62            0.20          66.0
+
+Apache   BHT (C)                            3104            2.15            1.70          39.3
+         BHT + profile (C)                  2959            same            same              
+         zstd stream, level 19             13794           49.51            0.21           1.7
+         zstd stream, level 3              16248            1.89            0.24          44.8
+
+HDFS     BHT (C)                           22888            8.34            7.19          17.1
+         BHT + profile (C)                 22137            same            same              
+         zstd stream, level 19             40554          119.85            0.94           1.2
+         zstd stream, level 3              47840            3.36            0.48          42.5
+
+OpenSSH  BHT (C)                            3301            4.55            3.50          24.5
+         BHT + profile (C)                  3015            same            same              
+         zstd stream, level 19             15707           81.16            0.48           1.4
+         zstd stream, level 3              20105            2.66            0.37          42.0
+
+Sizes match the Python version exactly unless a SIZE MISMATCH line is printed above.
+Every BHT message was decoded back to its exact line (checked).
+zstd bytes = lines 1001-2000 after the stream already carried lines 1-1000 (warm, like BHT + profile).
+Linux Python encode us/line 855
+HDFS Python encode us/line 1423

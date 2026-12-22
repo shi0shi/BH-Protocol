@@ -1,0 +1,21 @@
+
+Cat (fur)  (4 of 64 kept, about 1 bit per pixel; original BLOCKY = 1.01)
+             version  PSNR dB   SSIM  BLOCKY  DETAIL
+              smooth    30.13  0.806    2.98     78%
+      smooth+deblock    30.70  0.826    1.63     32%
+        elijah grain    29.29  0.782    2.40    100%
+ deblock, then grain    28.30  0.757    1.27    100%
+
+Astronaut  (4 of 64 kept, about 1 bit per pixel; original BLOCKY = 1.03)
+             version  PSNR dB   SSIM  BLOCKY  DETAIL
+              smooth    27.68  0.854    2.70     64%
+      smooth+deblock    27.69  0.872    1.91     43%
+        elijah grain    26.03  0.823    2.13    100%
+ deblock, then grain    25.32  0.822    1.52    100%
+
+Coffee  (4 of 64 kept, about 1 bit per pixel; original BLOCKY = 0.99)
+             version  PSNR dB   SSIM  BLOCKY  DETAIL
+              smooth    27.32  0.781    2.38     57%
+      smooth+deblock    27.31  0.791    1.68     34%
+        elijah grain    25.20  0.719    1.74    100%
+ deblock, then grain    24.42  0.700    1.25    100%

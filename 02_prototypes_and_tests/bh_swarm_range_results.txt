@@ -1,0 +1,11 @@
+Swarm: 64 drones (6 gas stations, 40 commuters, 14 idlers, 4 mechanics), 1 hour.
+Trouble: 4 broken sensors, 3 hacked drones with real keys.
+
+asker does                answers shown   WRONG  wrong, 2nd half  unknown  meetings  avg range  avg wait  fixed  banned
+first answer                      4,060   31.3%            30.3%     0.0%      0.0%   ±0.293%    21.4 s      0       0
+overlap                           3,926   26.3%            25.8%     3.3%      7.8%   ±0.284%    22.9 s      0       0
++ mechanics                       3,736    4.6%             0.1%     0.6%      1.3%   ±0.332%    24.2 s      4       3
+2 witnesses                       2,271   16.5%            15.3%    43.5%     25.8%   ±0.218%    61.5 s      0       0
+2 witnesses + mechanics           2,526    1.3%             0.0%    32.0%      4.1%   ±0.249%    65.3 s      4       3
+
+avg range = how precise the shown answer is (smaller is sharper); a single honest fresh reply is ±0.100%

@@ -1,0 +1,8 @@
+BHN brain: 145 numbers at 5 bits -> 53 BH nodes = 106 bytes
+
+detector                              warning before alarm  missed leaks  false alarms/hour
+threshold (oxygen < 19.5%)                   0 s (avg 0 s)             0               0.00
+slope rule (drop > 0.15% in 12 s)          34 s (avg 40 s)             2               0.66
+BHN brain, 106 bytes                       35 s (avg 41 s)             2               0.90
+
+(400 new test runs, 10 minutes each, half with a leak; 'warning' = seconds earlier than the 19.5% alarm)

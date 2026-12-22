@@ -1,0 +1,12 @@
+Life-support program: 120 bytes of nodes + 19 bytes (id, version, 16-byte seal) = 139 bytes
+
+genuine program, version 5: accepted, runs (32 shapes drawn in 8 ticks)
+same program again (replay): refused (version 5 is not newer than 5)
+older version 3 (rollback): refused (version 3 is not newer than 5)
+attacker's program (shows a fake 21.0% oxygen): refused (bad seal)
+
+One random bit flipped in the sealed program (2,000 tries):
+  refused                              100.0%
+  ran, but did something different       0.0%
+  ran the same                           0.0%
+  (before seals: 32.9% refused, 49.9% ran but did something different, 17.2% no change)

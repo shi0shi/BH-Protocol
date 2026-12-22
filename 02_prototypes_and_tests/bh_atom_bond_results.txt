@@ -1,0 +1,31 @@
+SKAB valve1+valve2, 22452 readings per sensor (learn on first 11226, count on last 11226)
+Promise: every value within 0.5% of its range. Guess = last value.
+
+TEMPERATURE of each sensor (bits per reading for the misses; 0 = frozen):
+  Thermocouple              1.12 bits
+  Volume Flow RateRMS       1.79 bits
+  Temperature               2.10 bits
+  Pressure                  2.52 bits
+  Accelerometer2RMS         6.18 bits
+  Accelerometer1RMS         6.59 bits
+  Current                   6.98 bits
+  Voltage                   7.34 bits
+
+BONDING: send A, then B as 'how B differs' (best 8 and worst 4 of all 56 pairs)
+  A (sent first)           B (piggybacks)            tempA  tempB  apart  bonded  saving
+  Voltage                  Current                    7.34   6.98  14.31   14.06    1.7%
+  Current                  Voltage                    6.98   7.34  14.31   14.08    1.6%
+  Accelerometer2RMS        Accelerometer1RMS          6.18   6.59  12.77   12.69    0.6%
+  Accelerometer1RMS        Accelerometer2RMS          6.59   6.18  12.77   12.70    0.6%
+  Temperature              Current                    2.10   6.98   9.08    9.08    0.0%
+  Pressure                 Accelerometer2RMS          2.52   6.18   8.69    8.69    0.0%
+  Volume Flow RateRMS      Accelerometer1RMS          1.79   6.59   8.38    8.38    0.0%
+  Volume Flow RateRMS      Voltage                    1.79   7.34   9.12    9.12    0.0%
+  ...
+  Accelerometer1RMS        Thermocouple               6.59   1.12   7.71    7.71    0.0%
+  Accelerometer1RMS        Temperature                6.59   2.10   8.69    8.69    0.0%
+  Accelerometer1RMS        Pressure                   6.59   2.52   9.10    9.10    0.0%
+  Accelerometer1RMS        Current                    6.59   6.98  13.57   13.57    0.0%
+
+Pairs saving >= 25%: 0 of 56.  >= 10%: 0.  Worse than apart: 0.
+Same-temperature check: pairs within 1 bit of each other save 0.2% on average (20 pairs); pairs more than 1 bit apart save 0.0% (36 pairs).

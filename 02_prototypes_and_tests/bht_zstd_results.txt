@@ -1,0 +1,15 @@
+=== PART 1: bytes for lines 1001-2000, one message per line (history = lines 1-1000) ===
+
+log           raw  zstd each    +dict  zstd strm    +dict  deflate      BHT  BHT+prof   BHT+prof vs best zstd
+Linux     107,845    101,584   56,850     18,037   17,213   13,268    7,159     6,706                   0.39x
+Apache     84,359     88,110   34,202     14,115   13,739    8,756    3,104     2,959                   0.22x
+HDFS      146,246    128,079   46,082     42,288   39,897   37,757   22,888    22,137                   0.55x
+OpenSSH   112,416    109,677   47,559     16,993   16,168   11,343    3,301     3,015                   0.19x
+
+(bytes; the zstd dictionary was trained on lines 1-1000, best of 4/16/64 KB; the BHT profile was learned from the same lines)
+
+=== PART 2: freeze and resync (Linux log, 2,000 messages, 5% lost + 3% corrupted) ===
+
+  no rule:   1921 lines shown, WRONG LINES SHOWN 1913 (100%)
+  the rule:  1788 lines shown, WRONG LINES SHOWN 0; 133 lines held back while frozen (to be re-requested); bytes 43,116 vs 18,422 on a perfect link (2.34x)
+  resend rule: 2000 of 2000 lines shown, WRONG LINES SHOWN 0, none lost; 145 messages re-sent; bytes 19,733 (1.07x a perfect link); 7% of lines waited, longest wait 3 messages

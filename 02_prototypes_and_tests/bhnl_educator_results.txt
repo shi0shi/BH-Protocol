@@ -1,0 +1,23 @@
+BHNL + EDUCATOR on SKAB (real pump, 34 recordings, same scoring as the public leaderboard)
+
+brain                                                   F1  false alarm %  missed %          size
+leaderboard best: Conv-AE (learns per recording)      0.78          13.55     28.02       43.3 KB
+A. BHNL alone (only its own pump)                     0.71          22.85     33.87     286 bytes
+B. TEACHER (big, saw every pump`s normal data)        0.54          10.19     60.18       48.9 KB
+C. BHNL taught by the teacher, then own pump          0.71          17.28     36.43     286 bytes
+D. BHNL on the same data, NO teacher                  0.71          14.40     38.09     286 bytes
+
+Teacher: last 10 s of 8 sensors -> 64 -> 16 -> 64 -> rebuilt, 12,512 weights (32-bit).
+Student: last 5 s -> 4 -> rebuilt, 5-bit weights in BH nodes (286 bytes), alarm after 3 s.
+B-D also learned from the normal (first 400 s) parts of the other recordings: a different setting
+from the leaderboard, like an educator who has seen other pumps of the same kind.
+(71 s on a CPU)
+A NEW PUMP with only a little normal data of its own (test still starts at second 400, same scoring)
+
+ own normal data    BHNL alone  taught by teacher  pooled, no teacher   (F1, higher = better)
+            60 s          0.72               0.73                0.73   false alarms 86% / 78% / 76%
+           120 s          0.73               0.74                0.74   false alarms 65% / 55% / 54%
+           400 s          0.71               0.74                0.73   false alarms 23% / 18% / 17%
+
+Here the educator never saw the pump being tested (it learned from the OTHER pumps' normal data).
+All brains: 5-bit weights in BH nodes, 286 bytes; alarm line from the pump's own normal data only.

@@ -1,0 +1,24 @@
+
+still_carpet: 120 frames (4 s), 640x360 grey
+method                           kbit/s  avg PSNR  worst pixel
+BH promise X=12, every frame fresh    10448     35.6dB        12/255
+BH promise X=12 + skip/change      9777     35.1dB        12/255   (blocks: 7% skip, 35% change, 58% fresh)
+H.264 (x264 slow), same avg         651     35.0dB        58/255
+H.264, same promise (worst<=X)     8484     47.3dB        12/255
+BH promise X=20, every frame fresh     6278     31.4dB        20/255
+BH promise X=20 + skip/change      5402     30.6dB        20/255   (blocks: 15% skip, 42% change, 43% fresh)
+H.264 (x264 slow), same avg         271     30.5dB       111/255
+H.264, same promise (worst<=X)     3891     43.3dB        20/255
+
+moving_carpet: 120 frames (4 s), 640x360 grey
+method                           kbit/s  avg PSNR  worst pixel
+BH promise X=12, every frame fresh    19680     34.9dB        12/255
+BH promise X=12 + skip/change      5295     34.8dB        12/255   (blocks: 23% skip, 76% change, 1% fresh)
+H.264 (x264 slow), same avg         536     34.6dB        45/255
+H.264, same promise (worst<=X)     7169     46.7dB        11/255
+BH promise X=20, every frame fresh    12727     30.6dB        20/255
+BH promise X=20 + skip/change      2789     30.5dB        20/255   (blocks: 38% skip, 61% change, 1% fresh)
+H.264 (x264 slow), same avg         191     30.0dB        67/255
+H.264, same promise (worst<=X)     3476     43.3dB        20/255
+
+[exited with code 0]

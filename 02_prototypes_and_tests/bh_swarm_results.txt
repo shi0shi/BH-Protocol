@@ -1,0 +1,9 @@
+Swarm: 60 drones, 1 hour, 7,151 word needs from commuters
+
+setup       memory/drone  had it already  avg wait (s)  waits > 60 s  never found  air bytes/drone  extra answers  update 50 words
+full              11.7KB          100.0%           0.0          0.0%            0                0           0.00           17.6KB
+job only           1.8KB           88.2%          46.0         25.3%          347            20544           0.27            3.5KB
+tiers              2.4KB           90.0%          37.8         21.5%            6             1194           0.00            1.8KB
+
+memory = library words held (6 bytes each); extra answers = duplicate HAVEs per answered WANT;
+update = bytes the base must send so every drone that should hold the 50 new words gets them

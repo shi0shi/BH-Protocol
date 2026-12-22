@@ -1,0 +1,10 @@
+round trip OK
+
+image      | T=2  quadtree  painter    ratio | T=5  quadtree  painter    ratio | T=12 quadtree  painter    ratio | T=26 quadtree  painter    ratio
+astronaut  |  86,437B  88,551B   1.02x |  54,615B  58,485B   1.07x |  31,747B  37,163B   1.17x |  15,863B  21,874B   1.38x   dB: 28.0/28.0 27.8/27.8 27.0/27.0 25.0/25.2
+coffee     |  67,786B  68,668B   1.01x |  42,088B  44,659B   1.06x |  23,392B  27,499B   1.18x |  13,225B  17,646B   1.33x   dB: 27.7/27.7 27.5/27.5 26.7/26.7 24.3/24.3
+cat        |  30,545B  30,788B   1.01x |  19,415B  20,082B   1.03x |  10,609B  12,241B   1.15x |   5,560B   8,105B   1.46x   dB: 31.5/31.5 31.0/31.0 29.4/29.4 26.0/26.1
+hubble     |  80,015B  80,077B   1.00x |  43,943B  45,316B   1.03x |  21,173B  28,209B   1.33x |  10,940B  20,305B   1.86x   dB: 29.9/29.9 29.6/29.6 28.8/28.9 25.7/26.0
+curves     |  61,101B  65,620B   1.07x |  35,444B  41,489B   1.17x |  22,214B  27,267B   1.23x |  16,369B  20,362B   1.24x   dB: 24.8/24.8 24.7/24.7 24.3/24.3 22.6/22.6
+
+ratio = painter's bytes / quadtree's bytes (above 1.00 = painter is bigger)

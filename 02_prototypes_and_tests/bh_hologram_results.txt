@@ -1,0 +1,16 @@
+Each picture = 4 packets. Quality (dB) when only some packets arrive, averaged over every combination.
+
+picture   way          bytes |  4 arrive  3 arrive  2 arrive  1 arrives
+astronaut tiles       60,309 |     37.3      15.7      12.3       10.0
+astronaut hologram    61,580 |     33.0      31.4      30.1       28.3
+coffee    tiles       67,515 |     36.8      18.2      15.1       12.9
+coffee    hologram    70,565 |     33.4      31.0      29.3       27.6
+cat       tiles       24,644 |     37.2      23.4      20.4       18.5
+cat       hologram    26,657 |     33.6      32.9      32.1       30.7
+hubble    tiles       78,933 |     36.3      25.0      22.0       20.3
+hubble    hologram    74,824 |     34.5      33.1      31.9       30.3
+
+average   tiles              |     36.9      20.6      17.4      15.4 
+          hologram           |     33.6      32.1      30.8      29.2 
+
+bh_hologram_view.png: 1 packet as tiles | 1 packet as hologram | 2 hologram packets | all 4

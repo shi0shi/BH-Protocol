@@ -1,0 +1,63 @@
+bhv_test.py results, Oct 16 2026
+
+Part A - 'game' clip, 100 frames, 384x288, 30 fps. Sprite moves, spins, zooms, fades.
+
+   T |  BHV bytes     dB |  x264 at same dB | BHV / x264
+   4 |     67,829  42.50 |          267,439 |      0.25x
+   8 |     24,974  36.96 |           94,906 |      0.26x
+  14 |     13,006  32.93 |           35,812 |      0.36x
+
+Part B (first try rows and BHI rows):
+
+=== vtest: 80 frames, 384x288, 10 fps (8.0 s)  [x264 color-convert limit 52.6 dB] ===
+variant                    T |     bytes  kbit/s     dB | x264 same dB |  vs x264 |  copy vector back fresh
+BHV + background plane     6 |   572,131     572  37.81 |      114,711 |    4.99x |   88%     4%   8%    0%
+BHV, no background         6 |   613,470     613  37.56 |      109,557 |    5.60x |   95%     4%   0%    1%
+BHI every frame (est.)     6 | 3,186,670    3187  39.08 |      146,848 |   21.70x |
+BHV + background plane    10 |   290,495     290  34.20 |       57,454 |    5.06x |   83%     4%  14%    0%
+BHV, no background        10 |   299,052     299  33.75 |       52,423 |    5.70x |   95%     4%   0%    1%
+BHI every frame (est.)    10 | 1,844,590    1845  34.88 |       65,946 |   27.97x |
+BHV + background plane    16 |   185,936     186  30.98 |       28,691 |    6.48x |   85%     4%  11%    0%
+BHV, no background        16 |   189,437     189  30.42 |       25,260 |    7.50x |   95%     4%   0%    1%
+BHI every frame (est.)    16 | 1,066,250    1066  31.17 |       29,938 |   35.62x |
+(688 s)
+
+=== megamind: 96 frames, 352x256, 24 fps (4.0 s)  [x264 color-convert limit 52.8 dB] ===
+variant                    T |     bytes  kbit/s     dB | x264 same dB |  vs x264 |  copy vector back fresh
+BHV, no background         6 |   820,838    1642  39.33 |       96,633 |    8.49x |   71%    27%   0%    1%
+BHI every frame (est.)     6 | 1,204,548    2409  40.38 |      136,691 |    8.81x |
+BHV, no background        10 |   412,692     825  35.52 |       35,291 |   11.69x |   74%    25%   0%    1%
+BHI every frame (est.)    10 |   699,648    1399  36.36 |       42,930 |   16.30x |
+BHV, no background        16 |   217,148     434  32.39 |       19,351 |   11.22x |   76%    23%   0%    1%
+BHI every frame (est.)    16 |   425,604     851  33.52 |       23,871 |   17.83x |
+(363 s)
+
+Part B (skip rows):
+
+=== vtest: 80 frames, 384x288, 10 fps (8.0 s)  [x264 color-convert limit 52.6 dB] ===
+variant                    T |     bytes  kbit/s     dB | x264 same dB |  vs x264 |  copy vector back fresh
++ skip blocks              6 |   304,651     305  36.45 |       89,466 |    3.41x |   87%     4%   9%    0%
++ skip, NO background      6 |   325,574     326  35.42 |       73,517 |    4.43x |   95%     4%   0%    1%
++ skip blocks             10 |   191,014     191  33.34 |       48,094 |    3.97x |   88%     4%   9%    0%
++ skip, NO background     10 |   201,858     202  32.59 |       41,146 |    4.91x |   95%     4%   0%    1%
++ skip blocks             16 |   118,648     119  30.18 |       24,006 |    4.94x |   88%     3%   9%    0%
++ skip, NO background     16 |   125,044     125  29.36 |       20,016 |    6.25x |   95%     4%   0%    1%
+(439 s)
+
+=== megamind: 96 frames, 352x256, 24 fps (4.0 s)  [x264 color-convert limit 52.8 dB] ===
+variant                    T |     bytes  kbit/s     dB | x264 same dB |  vs x264 |  copy vector back fresh
++ skip blocks              6 |   580,991    1162  36.52 |       44,534 |   13.05x |   72%    27%   0%    1%
++ skip blocks             10 |   258,790     518  32.33 |       19,162 |   13.51x |   75%    24%   0%    1%
++ skip blocks             16 |   114,916     230  29.15 |       11,370 |   10.11x |   78%    21%   0%    1%
+(273 s)
+
+Part C - motion detector on a 1920x1080 frame pair (vtest, upscaled)
+
+method                                time |  people  3 px star  one digit
+full size, numpy                    63.8ms |     935       True       True
+8x thumbnail (mean), numpy          83.7ms |     437      False      False
+8x thumbnail (mean), OpenCV          4.7ms |     431      False      False
+full diff -> 8x8 max, numpy         65.8ms |     935       True       True
+mark pixels, then shrink, OpenCV     3.9ms |     935       True       True
+
+'people' = number of 8x8 tiles flagged as moving. The star and digit columns say if the method saw them.

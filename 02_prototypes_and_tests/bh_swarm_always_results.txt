@@ -1,0 +1,11 @@
+Swarm: 64 drones, 1 hour; 4 broken sensors, 3 hacked drones with real keys. All with 4 mechanics.
+
+rules                                         WRONG  2nd half  blank  shown at once  sharpened  wait to sharpen  fixed/banned
+two witnesses, no fallback                     1.0%      0.0%    43%             no       54% to ±0.25%       43 s        4/3
+two witnesses + always a range                 0.2%      0.0%     0%         ±1.11%       54% to ±0.25%       43 s        4/3
+two witnesses + always a range + bouncers      0.0%      0.0%     0%         ±1.14%       50% to ±0.25%       45 s        4/3
+overlap + always a range + bouncers            0.0%      0.0%     0%         ±0.99%       75% to ±0.33%       26 s        4/3
+overlap + always a range, no bouncers          0.4%      0.0%     0%         ±0.98%       78% to ±0.33%       25 s        4/3
+
+shown at once = the guaranteed range on screen the moment the question is asked (0 s);
+sharpened = questions where trusted replies then narrowed it (and to what); blank = no range at all

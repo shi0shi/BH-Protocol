@@ -1,0 +1,5 @@
+Cat. Fixed 4-of-64: 0.92 bits/px, worst pixel off by 81/255, PSNR 30.1 dB
+Promise X= 8/255: 1.88 bits/px, worst pixel off by 8/255, PSNR 39.1 dB, numbers kept per block: median 7, smoothest 10% 0, edgiest 10% 24
+Promise X=16/255: 0.94 bits/px, worst pixel off by 16/255, PSNR 33.6 dB, numbers kept per block: median 2, smoothest 10% 0, edgiest 10% 11
+Promise X=24/255: 0.55 bits/px, worst pixel off by 24/255, PSNR 30.7 dB, numbers kept per block: median 0, smoothest 10% 0, edgiest 10% 5
+Promise X=32/255: 0.37 bits/px, worst pixel off by 32/255, PSNR 28.9 dB, numbers kept per block: median 0, smoothest 10% 0, edgiest 10% 3

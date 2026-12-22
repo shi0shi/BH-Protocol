@@ -1,0 +1,52 @@
+=== 1. Bytes (message bodies; the 4-byte packet header is the same for all) ===
+
+node layout                                dashboard  rocket HUD    BHT logs
+Current BH: 16-bit, 3 slots x 5 bits         4,342 B       952 B    13,410 B
+Smaller slots: 5 slots x 3 bits                0.78x       0.97x       1.00x
+Bigger slots: 2 slots x 7 bits                 1.13x       1.33x       1.00x
+Nebula: 3 plane bits + 3 x 4 bits              1.05x       1.17x       1.00x
+No STACK/BUBBLE bit: 4 slots x 4 bits          0.82x       0.93x       1.00x
+8-bit node: 1 slot x 7 bits                    1.06x       1.17x       0.93x
+32-bit node: 3 slots x 10 bits                 1.62x       1.53x       1.13x
+
+(x = size compared with current BH; below 1.00x = smaller)
+
+=== 2. What fits in ONE node ===
+
+node layout                               31 base  Vector Ray     screen step   1,024    29 BHB
+                                        primitives      dx, dy     (1920x1080)  groups   opcodes
+Current BH: 16-bit, 3 slots x 5 bits          yes        +-15        8 x 8 px     yes       yes
+Smaller slots: 5 slots x 3 bits            no (7)         +-3        8 x 8 px     yes    no (6)
+Bigger slots: 2 slots x 7 bits                yes        +-63        8 x 8 px     yes       yes
+Nebula: 3 plane bits + 3 x 4 bits         no (15)         +-7        8 x 8 px     yes   no (14)
+No STACK/BUBBLE bit: 4 slots x 4 bits     no (15)         +-7       no BUBBLE     yes   no (14)
+8-bit node: 1 slot x 7 bits                   yes     2 nodes    120 x 135 px      no       yes
+32-bit node: 3 slots x 10 bits                yes       +-511      under 1 px     yes       yes
+
+(current BH splits BUBBLE as 7-bit X, 8-bit Y = 15 x 4 px steps; the table gives the extra bit to X)
+
+=== 3. Damage from ONE flipped bit, if nothing checks the packet (dashboard, 3,000 flips) ===
+
+node layout                               flips that broke   wrong values
+                                                   a value       per flip
+Current BH: 16-bit, 3 slots x 5 bits                 88.0%           1.49
+Smaller slots: 5 slots x 3 bits                      86.8%           1.62
+Bigger slots: 2 slots x 7 bits                       88.5%           1.05
+Nebula: 3 plane bits + 3 x 4 bits                    87.0%           1.54
+No STACK/BUBBLE bit: 4 slots x 4 bits                87.5%           1.25
+8-bit node: 1 slot x 7 bits                          99.9%           1.35
+32-bit node: 3 slots x 10 bits                       75.5%           0.83
+
+=== 4. Same test with the CRC-16 BH already puts on every packet ===
+
+  1 flipped bit              caught 100.000% of 20,000 -> receiver freezes and resyncs instead of showing it
+  2 flipped bits             caught 100.000% of 20,000 -> receiver freezes and resyncs instead of showing it
+  burst of 20 random bits    caught 100.000% of 20,000 -> receiver freezes and resyncs instead of showing it
+  (CRC-16 always catches 1-2 flipped bits and bursts up to 16 bits; bigger damage slips through
+   about 1 time in 65,536, so the core rule needs CRC + sequence numbers + freeze/resync together)
+
+=== 5. 'Number mode': each packet picks 5-bit or 3-bit slots ===
+
+  dashboard   switch = 1 bit in the packet header: 0.78x    switch = a 2-byte Tilde node: 0.95x
+  rocket HUD  switch = 1 bit in the packet header: 0.97x    switch = a 2-byte Tilde node: 0.98x
+  (commands keep 5-bit slots, so all 31 primitives still fit)

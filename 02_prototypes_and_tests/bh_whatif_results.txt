@@ -1,0 +1,58 @@
+=== PART 2: bursts - only send when the receiver's guess is wrong ===
+
+  rule                                    kbit/s  packets/s  avg error   worst
+  send everything, 10 times a second        2.16       10.0       0 px    0 px
+  send only when off by > 2 px              1.57        9.4      0.4px   2.0px
+  send only when off by > 4 px              1.00        7.8      1.5px   4.0px
+  send only when off by > 8 px              0.65        5.5      3.1px   8.0px
+
+  (a heartbeat packet goes out at least once a second, so the receiver always knows the data is fresh)
+
+=== PART 1: 'written in the stars' - a shared library of 32,768 picture pieces ===
+
+8x8 blocks: library learned from 200,000 pieces of 10 other pictures + 2 videos (24 s)
+  picture    flat if <   bytes  bits/px  quality   JPEG, same quality
+  astronaut          2  14,872     0.45    29.1dB     10,129 B (1.47x)
+  astronaut          6  12,834     0.39    29.0dB      9,961 B (1.29x)
+  coffee             2  12,622     0.46    28.3dB      8,785 B (1.44x)
+  coffee             6  10,898     0.39    28.2dB      8,543 B (1.28x)
+  cat                2   7,898     0.49    32.2dB      6,461 B (1.22x)
+  cat                6   7,048     0.44    31.9dB      6,052 B (1.16x)
+  hubble             2  16,384     0.50    30.7dB      8,248 B (1.99x)
+  hubble             6  11,668     0.36    30.4dB      7,973 B (1.46x)
+  rebuild time, 512x512: library 1.28 ms in Python vs JPEG 0.59 ms in C (not a fair race; see PART 3)
+  work per pixel: library = 1 table read + 1 multiply + 1 add; JPEG = bit-by-bit Huffman reading + dequantize + 8x8 inverse DCT (~10 math steps)
+
+4x4 blocks: library learned from 200,000 pieces of 10 other pictures + 2 videos (14 s)
+  picture    flat if <   bytes  bits/px  quality   JPEG, same quality
+  astronaut          2  54,702     1.67    35.9dB     28,725 B (1.90x)
+  astronaut          5  47,426     1.45    35.4dB     26,856 B (1.77x)
+  coffee             2  47,680     1.72    33.6dB     26,811 B (1.78x)
+  coffee             5  40,818     1.48    33.3dB     25,241 B (1.62x)
+  cat                2  29,936     1.86    38.3dB     20,109 B (1.49x)
+  cat                5  25,564     1.59    37.1dB     16,583 B (1.54x)
+  hubble             2  65,492     2.00    36.9dB     48,273 B (1.36x)
+  hubble             5  45,410     1.39    35.1dB     31,245 B (1.45x)
+  rebuild time, 512x512: library 2.21 ms in Python vs JPEG 0.60 ms in C (not a fair race; see PART 3)
+  work per pixel: library = 1 table read + 1 multiply + 1 add; JPEG = bit-by-bit Huffman reading + dequantize + 8x8 inverse DCT (~10 math steps)
+
+
+=== PART 3: the 8x8 library with Morse code, and rebuild speed in C ===
+
+  picture     nodes only  + Morse code  quality   vs JPEG (nodes / Morse)
+  astronaut       12,834        10,967    29.0dB             1.29x / 1.10x
+  coffee          10,898         8,987    28.2dB             1.28x / 1.05x
+  cat              7,048         6,314    31.9dB             1.16x / 1.04x
+  hubble          11,668         7,992    30.4dB             1.46x / 1.00x
+
+  rebuild 512x512 (same quality, 29.0 dB):  library in C 0.222 ms   vs   JPEG (libjpeg) 0.444 ms   -> library 2.0x faster
+  (the C library rebuild is a plain loop with no SIMD tricks; libjpeg-turbo uses SIMD)
+
+=== PART 4: one flipped bit, nothing checking the packet (astronaut, 4,096 blocks, 300 tries) ===
+
+  fixed 2-byte nodes     typical flip:     1 blocks wrong ( 0.0%)   average  3.5%   worst 87.4%   flips that hit 1 block or less:  94%
+  Morse code (smaller)   typical flip:  1960 blocks wrong (47.8%)   average 48.7%   worst 99.5%   flips that hit 1 block or less:   0%
+
+  (fixed nodes: damage usually stays in one block; Morse code: everything after the flip is lost.
+   Either way the CRC catches it, and BH resends or freezes. Smaller costs more to lose.)
+

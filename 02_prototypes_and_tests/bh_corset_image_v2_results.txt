@@ -1,0 +1,18 @@
+
+Cat (fur)   (k = 4 kept of 64, about 1 bit per pixel)
+          fill  PSNR dB   SSIM  DETAIL
+        smooth    30.13  0.806     78%
+         grain    28.38  0.752    184%
+        elijah    29.29  0.782    100%   (grain allowed on 58% of the picture)
+
+Astronaut   (k = 4 kept of 64, about 1 bit per pixel)
+          fill  PSNR dB   SSIM  DETAIL
+        smooth    27.68  0.854     64%
+         grain    25.46  0.803    170%
+        elijah    26.03  0.823    100%   (grain allowed on 51% of the picture)
+
+Coffee   (k = 4 kept of 64, about 1 bit per pixel)
+          fill  PSNR dB   SSIM  DETAIL
+        smooth    27.32  0.781     57%
+         grain    24.99  0.705    157%
+        elijah    25.20  0.719    100%   (grain allowed on 69% of the picture)
