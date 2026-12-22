@@ -1,0 +1,24 @@
+BH screen coder (FLAT / COPY / PALETTE / PIXELS, exact) vs the exact rivals   (grayscale 512x512)
+
+code editor (dark): blocks  flat 56%  copy 21%  palette 8%  pixels 15%
+  EXACT (every pixel true)           bytes   BH vs it
+  BH screen coder                   21,902
+  PNG                               28,801   0.76x
+  WebP lossless                     17,754   1.23x
+  AVIF lossless                     31,469   0.70x
+  NOT EXACT, squeezed to BH size     bytes      dB  worst pixel
+  JPEG (quality 27)                 21,615    27.2          119
+  AVIF (quality 96)                 21,785    58.9            4
+
+document (light): blocks  flat 47%  copy 29%  palette 6%  pixels 17%
+  EXACT (every pixel true)           bytes   BH vs it
+  BH screen coder                   25,425
+  PNG                               32,083   0.79x
+  WebP lossless                     20,640   1.23x
+  AVIF lossless                     41,189   0.62x
+  NOT EXACT, squeezed to BH size     bytes      dB  worst pixel
+  JPEG (quality 17)                 24,967    23.9          133
+  AVIF (quality 94)                 25,037    55.5            7
+
+BH vs it: below 1.00x = BH is smaller.  worst pixel = biggest error on one pixel (0-255).
+(71 s)

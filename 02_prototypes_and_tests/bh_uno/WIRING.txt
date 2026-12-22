@@ -1,0 +1,41 @@
+ONLY 10 WIRES? Use the 10-WIRE VERSION first (picture: wiring_10wires.png). Display only.
+  Keep "#define WIRES10 1" in bh_uno.ino (it is already 1).
+  Bars (no resistors):  pin 11 (A) -> 2   pin 7 (B) -> 3   pin 4 (C) -> 4   pin 2 (D) -> 5
+                        pin 1 (E)  -> 6   pin 10 (F) -> 7  pin 5 (G) -> 8   (no DP wire)
+  Digits: a 220 ohm resistor from the digit pin's column to an empty column, then 1 wire to the Uno:
+                        pin 12 (DIG 1) -> 10    pin 9 (DIG 2) -> 11    pin 6 (DIG 4) -> 13   (DIG 3 unused)
+  No ground wire needed. Oxygen 20.9 shows as "20 9".
+  Fresh: steady number (flashes if under 19.5%).  Link lost: "L", lowest it could be, "H", highest it could be.
+  For the FULL version (all 4 digits, dot, LEDs, buzzer) you need about 23 wires: set WIRES10 to 0.
+
+-------------------------------------------------------------------------------------------------
+BH UNO DEMO - WIRING (matches the pictures wiring_0 ... wiring_4)
+Arduino Uno R3 (CH340) + 3461BS 4-digit display + 3 LEDs + active buzzer. No soldering.
+Unplug the USB cable while wiring.
+
+RESISTORS: all 220 ohm (red, red, brown, gold). You need 7: 4 for the display, 3 for the LEDs.
+
+STEP 1  Display across the middle gap, dots at the bottom (pictures: columns 18-23).
+STEP 2  8 bar wires, NO resistors (display pin -> Uno pin):
+          pin 11 (A) -> 2     pin 7 (B) -> 3     pin 4 (C) -> 4     pin 2 (D) -> 5
+          pin 1 (E)  -> 6     pin 10 (F) -> 7    pin 5 (G) -> 8     pin 3 (DP) -> 9
+STEP 3  4 digit wires, EACH through one 220 ohm resistor:
+          pin 12 (DIG 1) -> resistor -> 10      pin 9 (DIG 2) -> resistor -> 11
+          pin 8 (DIG 3)  -> resistor -> 12      pin 6 (DIG 4) -> resistor -> 13
+STEP 4  LEDs: long leg (+) -> A0 green, A1 yellow, A2 red; short leg -> 220 ohm -> blue (-) line
+        Active buzzer: + -> A3, - -> blue (-) line
+        Uno GND -> blue (-) line. One wire joins the top and bottom blue lines.
+        (Optional sound sensor: AO -> A4, VCC -> 5V, GND -> blue (-) line.)
+
+FIRST RUN
+  1. Install the Arduino IDE. Plug in the Uno. If no port shows up (Tools > Port), install the
+     CH340 driver, then replug.
+  2. Open bh_uno/bh_uno.ino (bh_mini.h must be in the same folder). Board: Arduino Uno. Upload.
+  3. Self-test: "8.8.8.8." and all 3 LEDs for 1 second, then "bH".
+     - A bar that never lights: check that one wire.
+     - Whole display dark: it may be the other kind (common cathode). Change COMMON_ANODE to 0 at
+       the top of the sketch and upload again.
+     - "1" looks brighter than "8": normal with this simpler wiring.
+  4. Close the Arduino IDE's Serial Monitor (only one program can use the port).
+  5. On the PC: pip install pyserial, then: python bh_uno_sender.py   (it asks for the port, then checks the link)
+  6. Try the commands: leak, drop 5, cut / ok, bad, fake.

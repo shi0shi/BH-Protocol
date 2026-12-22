@@ -1,0 +1,40 @@
+<html><body style="margin:0;background:#fff;font:15px/22px 'DejaVu Sans',sans-serif;color:#222">
+<div style="background:#f3f3f3;border-bottom:1px solid #ccc;padding:10px 18px;font-weight:bold">BH Notes - Phone Swarm (draft)</div>
+<div style="padding:14px 22px;white-space:pre-wrap">
+bh_phone_swarm.py - turn your phones into a BH swarm &quot;in the air&quot;.
+
+Run ONE copy on each phone (Termux), all on the same Wi-Fi or one phone&#x27;s hotspot:
+    python bh_phone_swarm.py station  RedMagic1       &lt;- gas station: knows the whole library, stays put
+    python bh_phone_swarm.py commuter Samsung1        &lt;- flies around, needs words and oxygen readings
+    python bh_phone_swarm.py commuter Samsung2
+    python bh_phone_swarm.py idler    RedMagic2       &lt;- drifts slowly, remembers what it overhears
+  and to send a message THROUGH the phones:
+    python bh_phone_swarm.py sender   Laptop          &lt;- sits in one corner. Type a message, press Enter.
+    python bh_phone_swarm.py receiver Computer        &lt;- sits in the far corner (too far to hear the laptop)
+  extra options:  --liar     this drone lies about oxygen (it has the real key, so its seal passes)
+                  --broken   this drone&#x27;s oxygen sensor reads 0.4% too high (it doesn&#x27;t know)
+                  --key X    the shared secret (default: blackhole). A wrong key = an outsider: ignored.
+                  --peers 192.168.1.5,192.168.1.7   only if phones can&#x27;t find each other by themselves
+
+How it works
+  * No server. Every phone SHOUTS its packets to the whole network (UDP broadcast), like a radio.
+  * Each phone has an imaginary position in a 3 x 3 km sky and moves. A packet from a drone more than
+    1.2 km away is ignored: &quot;too far to hear&quot;. So who can talk to whom keeps changing, like real drones.
+  * Every packet is BH nodes (16-bit, three 5-bit slots) with a 4-byte BLAKE2s seal from the shared key.
+  * WORDS: commuters need library words. Missing one, they send WANT; a drone that has it answers HAVE
+    (a gas station answers first). Idlers remember every word they overhear (community memory).
+  * MESSAGES: the laptop and the computer are 3.4 km apart in the pretend sky, too far to hear each other.
+    A phone that flies near the laptop picks the message up, CARRIES it, and passes it to any phone it
+    meets, until one flies near the computer. The computer sends a receipt back the same way.
+    The message has a second seal only the laptop and computer know (--pair), so a phone can carry it
+    but can&#x27;t change it: a changed message is refused.
+  * WEATHER REPORTS: every 5 s each drone shouts the oxygen in the zone under it.
+  * BOUNCER: the gas station compares every report about ITS zone with its own sensor. Impossible -&gt; BAN
+    (everyone ignores that drone). Matches -&gt; STAMP (&quot;checked OK&quot; for 5 minutes).
+  * ANSWERS: commuters ask about a zone and show a range that is NEVER wrong and never blank:
+      - a gas station or stamped drone&#x27;s reading is trusted on its own (sharpest answers)
+      - unchecked drones need TWO that agree (safe as long as at most one of them is bad)
+      - otherwise: the range it is still SURE of (last trusted answer, widened by how fast oxygen can change)
+    The real value is printed next to each answer so you can check it was never wrong.
+Needs only Python 3 (in Termux: pkg install python). Stop with Ctrl+C.
+</div></body></html>

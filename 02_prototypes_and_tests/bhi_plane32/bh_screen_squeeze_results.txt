@@ -1,0 +1,27 @@
+code editor (dark): raw 262,144 B -> BH 16,903 B  (15.5x smaller)
+    pixel by pixel           9,014 B   53%
+    colors                   3,182 B   19%
+    palette indices          2,124 B   13%
+    copy pointers            1,339 B    8%
+    which kind of block      1,243 B    7%
+  promise 'never off by more than X' (0-255):
+       X       BH      JPEG      AVIF      WebP
+       0   16,903     never    31,469    17,754
+       2   13,629   123,512    31,469    17,754
+       4   12,393   108,663    21,785    17,754
+       8   10,290    91,798    19,276    17,754
+
+document (light): raw 262,144 B -> BH 18,403 B  (14.2x smaller)
+    pixel by pixel           9,559 B   52%
+    colors                   2,996 B   16%
+    copy pointers            2,599 B   14%
+    palette indices          2,035 B   11%
+    which kind of block      1,214 B    7%
+  promise 'never off by more than X' (0-255):
+       X       BH      JPEG      AVIF      WebP
+       0   18,403     never    41,189    20,640
+       2   15,132   168,838    41,189    20,640
+       4   13,466   149,332    27,764    20,640
+       8   11,965   127,236    24,012    20,640
+
+JPEG/AVIF/WebP column = the smallest file that keeps EVERY pixel within X (lossless counts).

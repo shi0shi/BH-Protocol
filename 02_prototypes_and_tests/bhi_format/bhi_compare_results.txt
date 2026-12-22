@@ -1,0 +1,30 @@
+
+Cat (451x300)   [.bhi encode 30 ms, decode 24 ms]
+  EXACT     PNG    218,916   WebP-lossless    153,422   .bhi    163,875   (.bhi = 75% of PNG, 107% of WebP)
+  PROMISE X=2: .bhi     92,658 (42% of PNG), worst pixel 2   |  JPEG at same size: q97, worst pixel off by 9
+  PROMISE X=4: .bhi     75,248 (34% of PNG), worst pixel 4   |  JPEG at same size: q95, worst pixel off by 13
+  PROMISE X=8: .bhi     59,299 (27% of PNG), worst pixel 8   |  JPEG at same size: q94, worst pixel off by 14
+
+Astronaut (512x512)   [.bhi encode 53 ms, decode 53 ms]
+  EXACT     PNG    422,355   WebP-lossless    326,438   .bhi    359,151   (.bhi = 85% of PNG, 110% of WebP)
+  PROMISE X=2: .bhi    190,127 (45% of PNG), worst pixel 2   |  JPEG at same size: q97, worst pixel off by 12
+  PROMISE X=4: .bhi    146,802 (35% of PNG), worst pixel 4   |  JPEG at same size: q95, worst pixel off by 21
+  PROMISE X=8: .bhi    110,747 (26% of PNG), worst pixel 8   |  JPEG at same size: q93, worst pixel off by 26
+
+Coffee (600x400)   [.bhi encode 66 ms, decode 67 ms]
+  EXACT     PNG    441,801   WebP-lossless    336,030   .bhi    367,154   (.bhi = 83% of PNG, 109% of WebP)
+  PROMISE X=2: .bhi    199,285 (45% of PNG), worst pixel 2   |  JPEG at same size: q97, worst pixel off by 13
+  PROMISE X=4: .bhi    152,973 (35% of PNG), worst pixel 4   |  JPEG at same size: q95, worst pixel off by 21
+  PROMISE X=8: .bhi    111,260 (25% of PNG), worst pixel 8   |  JPEG at same size: q92, worst pixel off by 32
+
+Your video: carpet (1080x1920)   [.bhi encode 283 ms, decode 283 ms]
+  EXACT     PNG  3,495,539   WebP-lossless  1,788,232   .bhi  1,942,321   (.bhi = 56% of PNG, 109% of WebP)
+  PROMISE X=2: .bhi  1,552,431 (44% of PNG), worst pixel 2   |  JPEG at same size: q97, worst pixel off by 9
+  PROMISE X=4: .bhi  1,342,925 (38% of PNG), worst pixel 4   |  JPEG at same size: q96, worst pixel off by 11
+  PROMISE X=8: .bhi  1,161,971 (33% of PNG), worst pixel 8   |  JPEG at same size: q94, worst pixel off by 13
+
+Your video: room (1080x1920)   [.bhi encode 281 ms, decode 276 ms]
+  EXACT     PNG  3,389,861   WebP-lossless  1,730,062   .bhi  1,883,864   (.bhi = 56% of PNG, 109% of WebP)
+  PROMISE X=2: .bhi  1,527,692 (45% of PNG), worst pixel 2   |  JPEG at same size: q97, worst pixel off by 10
+  PROMISE X=4: .bhi  1,320,788 (39% of PNG), worst pixel 4   |  JPEG at same size: q96, worst pixel off by 10
+  PROMISE X=8: .bhi  1,149,489 (34% of PNG), worst pixel 8   |  JPEG at same size: q94, worst pixel off by 16

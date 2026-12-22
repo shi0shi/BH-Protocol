@@ -1,0 +1,32 @@
+BHA v1 (Black Hole Audio) vs Codec2 and Opus - October 18, 2026
+
+Score: mel-cepstral distortion (MCD), a standard score for voice coders. It measures how close the
+"tone" (the shape of the sound spectrum) is to the original. Lower = closer. It does NOT measure how
+natural the buzz/pitch sounds, so LISTEN to the WAV files too.
+
+1. Shio's 24 s voice memo (an unseen speaker, real room with background noise)
+coder            bit/s    MCD
+BHA-800            799    3.71
+Codec2 700C        799    5.57
+Codec2 1200       1199    6.19
+Codec2 1300       1399    6.67
+BHA-1600          1599    3.56
+Codec2 1600       1599    6.47
+Codec2 3200       3198    5.98
+Opus 6k           6000    2.69
+
+2. 22 s of clean speech: 40 spoken-digit recordings, 6 speakers (FSDD). These recordings were not
+   used to learn BHA's library, but the same 6 speakers were (in other recordings).
+coder            bit/s    MCD
+Codec2 700C        799    5.52
+BHA-800            801    4.34
+Codec2 1300       1399    6.52
+Codec2 1600       1599    6.54
+BHA-1600          1600    4.16
+
+BHA: 2 STACK nodes per frame: [tone pointer: 1,024-shape library + 32 fine-tune] and
+[pitch 7 bits, volume 5 bits, buzz-or-hiss for 3 bands]. 20 ms frames = 1,600 bit/s; every other
+frame sent and the rest regrown by the receiver = 800 bit/s. Library learned from 35,650 frames of
+other people's speech (Codec2's test recordings + half of the Free Spoken Digit Dataset).
+Bug found and fixed on the way: the treble boost was undone and then re-applied (BHA hissed everywhere).
+Note: Codec2 turns background noise into fake buzzing; BHA keeps hiss as hiss (see bha_compare.png).

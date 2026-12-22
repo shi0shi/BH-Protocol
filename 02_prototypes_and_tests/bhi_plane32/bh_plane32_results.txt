@@ -1,0 +1,20 @@
+32-bit '3D plane + edge' node vs JPEG / WebP / AVIF   (grayscale 512x512, decoded from real bits)
+
+picture               BH version                         bytes     dB  worst |  vs JPEG  vs WebP  vs AVIF
+space (Hubble)        FIXED 8x8 (one node per tile)     16,384  28.50    166 |    3.08x    5.14x    6.70x
+space (Hubble)        FIXED + squeezer (xz)             12,612  28.50    166 |    2.37x    3.96x    5.15x
+space (Hubble)        TREE (setting 40)                 18,747  32.22    104 |    1.55x    2.74x    2.90x
+space (Hubble)        TREE (setting 150)                10,589  30.40    149 |    1.38x    2.61x    2.88x
+space (Hubble)        TREE (setting 600)                 4,570  27.53    206 |    0.86x    1.43x    1.87x
+space (Hubble)        TREE (setting 2500)                1,856  24.83    214 |    0.39x    0.58x    0.76x
+
+screen (code editor)  FIXED 8x8 (one node per tile)     16,384  21.79    184 |    2.13x    2.02x    3.16x
+screen (code editor)  FIXED + squeezer (xz)              6,320  21.79    184 |    0.82x    0.78x    1.22x
+screen (code editor)  TREE (setting 40)                 28,687  25.90    166 |    1.58x    3.15x    4.79x
+screen (code editor)  TREE (setting 150)                24,942  25.64    166 |    1.46x    2.74x    4.16x
+screen (code editor)  TREE (setting 600)                13,016  23.31    187 |    1.25x    1.60x    2.51x
+screen (code editor)  TREE (setting 2500)                1,856  19.77    195 |    0.33x    0.23x    0.36x
+
+vs JPEG = BH bytes / bytes JPEG needs for the same quality (dB). Below 1.00x = BH is smaller.
+worst = the biggest error on any single pixel (0-255).
+(54 s)
