@@ -1,0 +1,31 @@
+bhv_residual_test.py - job 4 (Oct 21 evening): native .bhv change frames that also send a small wavelet picture of
+what changed (FRM2), vs v1 change frames (motion copy + fix-ups only). Shio's two phone clips, first 120 frames,
+640x360, colour. Every file is decoded back and checked (same frames as the encoder, every sample within X).
+
+PREDICTIONS (written before running):
+  R1  At the same promise X, average quality (PSNR on Y) goes UP by at least 2 dB on both clips (v1 native was
+      31-41 dB, 2-7 dB under the H.264-base version, because its changes were fix-ups only).
+  R2  Measured as "picture for its size" (same score .bhi v2 uses), the new native files are better on at least
+      6 of the 8 clip/X pairs.
+  R3  0 promise breaks; old v1 decoding of a v1 file is unchanged (FRAM chunks still read the same).
+
+=== still_carpet.mp4 (120 frames, 640x360) ===
+    X | v1 native kbit/s  PSNR-Y | new native kbit/s  PSNR-Y  frames with change picture | better?
+    4 |            5,819   40.68 |             5,772   41.09                          14 | yes
+    8 |            2,945   35.95 |             2,703   37.30                          24 | yes
+   12 |            1,774   33.49 |             1,609   34.72                          15 | yes
+   20 |              842   31.12 |               816   31.48                           3 | yes
+
+=== moving_carpet.mp4 (120 frames, 640x360) ===
+    X | v1 native kbit/s  PSNR-Y | new native kbit/s  PSNR-Y  frames with change picture | better?
+    4 |            5,725   40.52 |             5,725   40.52                           0 | no
+    8 |            3,149   35.94 |             3,157   35.97                           1 | yes
+   12 |            1,957   33.56 |             1,961   33.62                           2 | yes
+   20 |              866   30.97 |               866   30.97                           0 | no
+
+VERDICTS
+  R1 PSNR-Y up by >= 2 dB everywhere: FAIL (from +0.00 to +1.36 dB)
+  R2 better picture for its size on >= 6 of 8: PASS (6 of 8)
+  R3 0 promise breaks, every file decoded back exactly: PASS (checked above)
+
+(time 589s)

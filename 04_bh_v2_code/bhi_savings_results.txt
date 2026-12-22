@@ -1,0 +1,34 @@
+bhi_savings_test.py - Shio's question (Oct 21): how much SMALLER is BH at the SAME picture quality?
+(The other report fixes the size and compares quality; this one fixes the quality and compares size.)
+
+For each picture, every format makes files at many quality settings; then we read off how many bytes each needs to
+reach the same average quality (PSNR 36 = "good enough", 40 = "high", 44 = "very high, close to the original").
+  BH quality   = .bhi v2 base only (wavelet, no promise layer; the file states its measured worst pixel)
+  BH promise   = .bhi v2 with a promise X (every pixel within X)
+Sizes are shown relative to BH quality: 1.30x means that format needs 30% more bytes for the same quality.
+
+cat (451x300):
+  PSNR 36: BH quality 11 KB (1.00x) | BH promise 11 KB (1.00x) | JPEG 21 KB (1.91x) | WebP 14 KB (1.34x) | AVIF 4:4:4 12 KB (1.06x)
+  PSNR 40: BH quality 21 KB (1.00x) | BH promise 22 KB (1.01x) | JPEG 41 KB (1.90x) | WebP 29 KB (1.35x) | AVIF 4:4:4 24 KB (1.11x)
+  PSNR 44: BH quality 41 KB (1.00x) | BH promise 48 KB (1.20x) | JPEG 72 KB (1.77x) | WebP - | AVIF 4:4:4 48 KB (1.17x)
+coffee (600x400):
+  PSNR 36: BH quality 38 KB (1.00x) | BH promise 38 KB (1.01x) | JPEG 79 KB (2.07x) | WebP 51 KB (1.33x) | AVIF 4:4:4 36 KB (0.95x)
+  PSNR 40: BH quality 70 KB (1.00x) | BH promise 71 KB (1.02x) | JPEG - | WebP - | AVIF 4:4:4 75 KB (1.07x)
+  PSNR 44: BH quality 127 KB (1.00x) | BH promise 129 KB (1.02x) | JPEG - | WebP - | AVIF 4:4:4 144 KB (1.14x)
+astronaut (512x512):
+  PSNR 36: BH quality 28 KB (1.00x) | BH promise 28 KB (1.01x) | JPEG 59 KB (2.15x) | WebP 34 KB (1.23x) | AVIF 4:4:4 25 KB (0.92x)
+  PSNR 40: BH quality 56 KB (1.00x) | BH promise 57 KB (1.03x) | JPEG 175 KB (3.14x) | WebP - | AVIF 4:4:4 58 KB (1.03x)
+  PSNR 44: BH quality 121 KB (1.00x) | BH promise 123 KB (1.02x) | JPEG - | WebP - | AVIF 4:4:4 129 KB (1.07x)
+carpet frame (540x960):
+  PSNR 36: BH quality 50 KB (1.00x) | BH promise 51 KB (1.00x) | JPEG 90 KB (1.79x) | WebP 68 KB (1.35x) | AVIF 4:4:4 57 KB (1.14x)
+  PSNR 40: BH quality 102 KB (1.00x) | BH promise 102 KB (1.00x) | JPEG 178 KB (1.75x) | WebP 127 KB (1.25x) | AVIF 4:4:4 117 KB (1.15x)
+  PSNR 44: BH quality 177 KB (1.00x) | BH promise 211 KB (1.19x) | JPEG 293 KB (1.65x) | WebP 209 KB (1.18x) | AVIF 4:4:4 211 KB (1.19x)
+room frame (540x960):
+  PSNR 36: BH quality 159 KB (1.00x) | BH promise 159 KB (1.00x) | JPEG 249 KB (1.57x) | WebP 171 KB (1.08x) | AVIF 4:4:4 171 KB (1.08x)
+  PSNR 40: BH quality 221 KB (1.00x) | BH promise 222 KB (1.00x) | JPEG 330 KB (1.49x) | WebP 237 KB (1.07x) | AVIF 4:4:4 237 KB (1.07x)
+  PSNR 44: BH quality 308 KB (1.00x) | BH promise 312 KB (1.02x) | JPEG 450 KB (1.46x) | WebP 333 KB (1.08x) | AVIF 4:4:4 326 KB (1.06x)
+
+AVERAGE size for the same quality, relative to BH quality (lower = smaller):
+  PSNR 36: BH quality 1.00x | BH promise 1.01x | JPEG 1.90x | WebP 1.27x | AVIF 4:4:4 1.03x
+  PSNR 40: BH quality 1.00x | BH promise 1.01x | JPEG 2.07x | WebP 1.22x | AVIF 4:4:4 1.09x
+  PSNR 44: BH quality 1.00x | BH promise 1.09x | JPEG 1.63x | WebP 1.13x | AVIF 4:4:4 1.13x

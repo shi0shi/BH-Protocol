@@ -1,0 +1,76 @@
+bh_atom_tests2.py - BH Atom follow-ups (job 5) + Shio's two layers of protection (rule A9). Oct 21 evening.
+
+PREDICTIONS (written before running):
+T4. MODE MAP ONLY WHEN IT CHANGES (fix for T2-H). The full map is sent only in a core packet where a mode changed;
+    every core packet carries a 3-bit map version in spare header bits (no extra bytes). A receiver whose version
+    doesn't match stays grey and asks. Moon-base panel, 10% loss, 20 runs.
+    T4a  on the clean panel H2 is no bigger than G (+0.02 B/update at most)       (T2-H failed by 0.1 B)
+    T4b  on the panel with noisy bursts, H2 is smaller than H (map sent every core packet)
+    T4c  0 wrong everywhere
+T5. CRYSTALS (rule D4): a pattern that repeats long enough becomes a library entry. A day cycle (period 60 ticks)
+    plus small noise; once 3 cycles in a row match within the promise, the average cycle is sent ONCE as a crystal
+    (library entry with a hash), then each reading = "crystal value + small fix". Rule B3: only if it pays.
+    T5a  periodic data: crystal saves at least 30% over changes-from-core (G), including the crystal's own cost
+    T5b  non-periodic data (random walk): no crystal forms (rule B3 refuses), so it costs at most +1%
+    T5c  0 wrong; a receiver that missed the crystal stays grey and asks (no wrong values)
+T6. LONGEST CHAIN (rule C4, data for Shio's call). Picture strips (64 rows) where each strip leans on the one
+    above (declared link), but the chain restarts every L strips. 10% of strips lost, the 5 test pictures, exact.
+    Prediction: bytes shrink as L grows but most of the saving is already there at L = 4; grey grows with L.
+T7. TWO LAYERS OF PROTECTION (rule A9). Molecules = 1 core packet then change packets (field nodes), sent over a link
+    with 10% lost packets AND flipped bits (1 in 1,000, plus bursts). Four designs:
+      V0 nothing                V1 layer 1 only: every node in Hamming SEC-DED (the belt)
+      V2 layer 2 only: the electric field = CRC-16 per packet + counter + core tag on change packets
+      V3 both layers
+    T7a  V0 and V1 show wrong values (the belt alone can't see a field attached to the wrong core)
+    T7b  V2 and V3 show 0 wrong
+    T7c  V3 greys less than V2 (the belt fixes single flips, so fewer packets fail the field check)
+    T7d  molecule bigger than one packet: an electric field per PACKET (each with the core tag) greys less than one
+         field around the whole molecule, and both show 0 wrong
+
+T4. Mode map only when it changes (fix for T2-H); moon-base panel, 10% loss, 20 runs
+  panel:   layout                          B/update  right %  grey %  WRONG %
+           G changes-from-core               11.780     89.6    10.4     0.00
+           H map in every core packet        11.892     89.6    10.4     0.00
+           H2 map only on change             11.795     89.6    10.4     0.00
+  panel with noisy bursts:   layout                          B/update  right %  grey %  WRONG %
+                             G changes-from-core               12.894     89.6    10.4     0.00
+                             H map in every core packet        13.005     89.6    10.4     0.00
+                             H2 map only on change             12.908     89.6    10.4     0.00
+  T4a clean panel: H2 no bigger than G (+0.02 B): PASS  (H2 11.795 vs G 11.780 (H 11.892))
+  T4b noisy bursts: H2 smaller than H: PASS  (H2 12.908 vs H 13.005)
+  T4c 0 wrong: PASS  (worst 0.00%)
+
+T5. Crystals (rule D4): a repeating pattern becomes a library entry; 10% loss, 20 runs
+  periodic (day cycle)   G: 6.92 B/reading, right 89.6%, wrong 0.00% | with crystals: 6.08 B/reading, right 90.0%, wrong 0.00%
+  random walk            G: 6.27 B/reading, right 89.6%, wrong 0.00% | with crystals: 6.27 B/reading, right 89.6%, wrong 0.00%
+    (every packet here carries 5 bytes of header + tag + check for ONE reading, so the packet cost hides most of the gain; with many readings per packet the crystal's share grows)
+  T5a periodic: crystal saves >= 30%: FAIL  (12% saved)
+  T5b random walk: costs at most +1%: PASS  (+0.0%)
+  T5c 0 wrong: PASS  (all four)
+
+T6. Longest chain of declared links (rule C4, data for Shio's call): strips of 64 rows, exact,
+    each strip leans on the one above, chain restarts every L strips; 10% of strips lost (expected values)
+     chain L      bytes   vs L=1  grey %
+           1  1,970,430   +0.00%    10.0
+           2  1,961,663   -0.44%    14.2
+           3  1,957,889   -0.64%    18.3
+           4  1,956,220   -0.72%    21.6
+           6  1,954,916   -0.79%    27.3
+           8  1,953,159   -0.88%    33.4
+          16  1,952,169   -0.93%    44.5
+    no limit  1,952,169   -0.93%    44.5
+  T6 most of the saving is there at L = 4: PASS  (L=4 gets 78% of the full saving; grey 10.0% at L=1 -> 21.6% at L=4 -> 44.5% unlimited)
+
+T7. Two layers of protection (rule A9): 10% packets lost + flipped bits (1 in 1,000 + bursts), 4,000 ticks x 5 runs
+    Molecule = a core packet (8 channel values) every 10 ticks; change packets (field nodes: channel + change)
+    design                              B/tick  right %  grey %  WRONG %
+    V0 nothing                            19.0    79.96   10.00   10.039
+    V1 layer 1 only (belt per node)       28.0    81.80   10.03    8.166
+    V2 layer 2 only (electric field)      21.0    58.46   41.54    0.000
+    V3 both layers                        31.0    78.45   21.55    0.000
+  T7a V0 and V1 show wrong values: PASS  (V0 10.039%, V1 8.166%)
+  T7b V2 and V3 show 0 wrong: PASS  (V2 0.000%, V3 0.000%)
+  T7c V3 greys less than V2: PASS  (V3 21.55% vs V2 41.54%)
+    core readings when a molecule is split over 2 packets (loss only): field per packet -> 10.0% grey; one field around the whole molecule -> 18.9% grey
+    full simulation, field per packet, split cores, flips + loss: wrong 0.000%, grey 21.80% of all readings
+  T7d field per packet greys less than one per molecule, 0 wrong: PASS  (10.0% vs 18.9% grey; wrong 0.000%)

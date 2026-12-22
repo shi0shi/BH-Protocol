@@ -1,0 +1,47 @@
+bhi_screen_test.py - .bhi screen mode (Oct 22, 2026): block-colour base + match memory, on real screenshots.
+
+Pictures: 6 real browser screenshots (make_screenshots.py, Chromium, 1280 x 800: code dark, code light, notes
+document, table, the BH viewer app with a photo in it, a web page with a photo), the 2 made-up screens used on Oct 21
+(code, document), and the 5 photos (cat, coffee, astronaut, carpet, room) to check nothing changes there.
+Compared: PNG (optimised), WebP lossless (method 6), .bhi before today (--no-screen) and .bhi with screen mode.
+Every .bhi is decoded again and checked (same pixels as the encoder; worst pixel within X).
+
+PREDICTIONS (written before running this test on the new screenshots):
+  S1  screen mode never makes a file bigger than before (any picture, any X): it is only kept when it pays.
+  S2  photos: the screen tools are not even tried (screen score under 0.3), files are byte-for-byte the same.
+  S3  exact: screen mode beats PNG on every screen.
+  S4  exact: on average within 1.25x of WebP lossless, and beats WebP lossless on at least 2 of the 8 screens.
+  S5  X = 8: screen mode at least 40% smaller than before, on average over the screens.
+  S6  every file decodes back to exactly the encoder's picture, worst pixel within X.
+
+Bytes (exact = every pixel identical; X = every pixel within X/255):
+picture          score       PNG    WebP-L  BH before  BH screen vs WebP-L | X=4 before   screen | X=8 before   screen | base / match
+code_dark         0.91   207,614    52,184    222,566     60,301     1.16x |    214,023   44,535 |    151,114   39,185 | blocks16+m / blocks16+m
+code_light        0.94   155,167    45,958    150,184     54,083     1.18x |    179,667   39,721 |    135,235   33,656 | blocks8+m / blocks8+m
+document          0.90   214,715    56,480    144,185     50,267     0.89x |    212,157   44,194 |    169,012   37,977 | blocks16+m / blocks16+m
+table             0.93   176,762    24,484    138,296     29,661     1.21x |    188,087   26,028 |    145,423   24,277 | blocks8+m / blocks8+m
+app_viewer        0.54   596,735   389,622    367,990    367,990     0.94x |    156,581  156,581 |    107,126  107,126 | none / wavelet
+web_photo         0.81   370,677   198,738    252,756    204,813     1.03x |    184,255  106,540 |    133,780  133,780 | blocks16+m / wavelet
+made-up code      0.91   168,069    41,970    153,872     50,498     1.20x |    177,160   37,858 |    132,392   32,379 | blocks8+m / blocks8+m
+made-up doc       0.84   214,099    45,872    156,002     31,621     0.69x |    225,723   30,615 |    179,880   30,241 | blocks16+m / blocks16+m
+cat               0.07   218,916   153,422    148,683    148,683     0.97x |     51,430   51,430 |     29,305   29,305 | none / wavelet
+coffee            0.03   441,801   336,030    342,195    342,195     1.02x |    139,763  139,763 |     79,799   79,799 | none / wavelet
+astronaut         0.11   422,355   326,438    331,129    331,129     1.01x |    135,930  135,930 |     69,275   69,275 | none / wavelet
+carpet            0.05   832,765   545,812    482,948    482,948     0.88x |    231,952  231,952 |    145,154  145,154 | none / wavelet
+room              0.03 1,143,107   683,652    647,606    647,606     0.95x |    330,980  330,980 |    235,070  235,070 | none / wavelet
+  base: none = pixel coder alone, wavelet, blocks16/blocks8 = screen base; +m = match memory used
+
+Screens, averages:
+  exact: screen mode 0.44x of before; 0.33x of PNG; 1.04x of WebP lossless
+  X=4: screen mode 0.34x of before; 0.76x of WebP lossless (which keeps every pixel exact)
+  X=8: screen mode 0.41x of before; 0.69x of WebP lossless (which keeps every pixel exact)
+
+VERDICTS
+  S1 never bigger than before: PASS
+  S2 photos untouched (score < 0.3, same bytes): PASS (scores 0.07, 0.03, 0.11, 0.05, 0.03)
+  S3 exact beats PNG on every screen: PASS
+  S4 exact within 1.25x of WebP lossless on average, beats it on >= 2 screens: PASS (1.04x; beats it on 3 of 8)
+  S5 X=8 at least 40% smaller than before on average: PASS (59% smaller)
+  S6 every file decodes exactly, within X: PASS
+
+(total 544 s)

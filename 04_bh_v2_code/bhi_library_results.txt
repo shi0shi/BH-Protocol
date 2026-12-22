@@ -1,0 +1,172 @@
+bhi_library_test.py - tests Shio's §94 idea: a picture library that fills all 27,931 BH stack slots.
+
+PREDICTIONS (written before running, Oct 21 evening):
+  L1  Standalone (his literal idea: the picture = block colours + one library stack per 8x8 block, fix-up layer on top
+      for the promise) needs at least 1.5x the bytes of .bhi v2 at the same promise, on photos (X = 8 and 16).
+  L2  As an extra step inside .bhi v2 (wavelet base + library + fix-up), the LEARNED library saves less than 3% on photos
+      at the same promise and the same average quality.
+  L3  It helps more on screens (text, code) than on photos.
+  L4  The learned library beats the shapes-only library in every case.
+  L5  Bigger library helps, with diminishing returns: 31 -> 961 -> 27,931 entries, each step gains less than the last.
+  L6  A library trained with frames from Shio's own clips helps more on his carpet/room frames than the general one
+      (same lesson as the teacher: it learns the footage it saw).
+
+HOW IT'S MEASURED
+  Every result keeps the promise for real: the BH fix-up layer (the same one .bhi v2 uses) checks every pixel, and
+  the picture is decoded back and checked (worst pixel <= X). Wavelet and fix-up bytes are real coded bytes. The
+  library side information (stack length, stack id, size, sign per block) is the exact cost of an adaptive coder
+  (sum of -log2 of the adaptive odds), which a range coder matches within a few bytes; plus 36 bytes for the library
+  link (SHA-256) and a header.
+  Same quality: every method makes many files (different base steps and library strengths); we keep the best ones
+  (most quality for the bytes) and read off how many bytes each needs for the same PSNR as .bhi v2 (average over the
+  range where both have files, "BD-rate"). Negative = the library saves bytes.
+  Training pictures never include the test pictures.
+
+
+=== cat (451x300, photo) ===
+ Promise X=8: .bhi v2 default 29,110 bytes, PSNR 41.96
+   + library 'shapes' (27,931): same quality = +2.9% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 41.1% on average
+   + library 'error' (27,931): same quality = +0.1% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 60.8% on average
+   + learned library, stacks up to 1 primitive (31 entries): +1.0% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.6% bytes (BD-rate)
+   controls: .bhi v2 --smallest 21,972 (38.87 dB); BH pixel coder alone 43,533 (34.87 dB); block colours + fix-ups, NO library 42,386 (34.90 dB)
+   standalone 'shapes': smallest 44,913 bytes = 1.54x .bhi v2 (colours 4,659 + stacks 3,315 + fix-ups 36,939); PSNR 35.05; before fix-ups: 26.26 dB at 7,974 bytes
+   standalone 'texture': smallest 34,122 bytes = 1.17x .bhi v2 (colours 4,659 + stacks 4,405 + fix-ups 25,058); PSNR 36.31; before fix-ups: 31.34 dB at 9,064 bytes
+ Promise X=16: .bhi v2 default 15,999 bytes, PSNR 38.22
+   + library 'shapes' (27,931): same quality = +2.8% bytes (BD-rate), at the default's quality +0.2%; blocks using a stack: 32.0% on average
+   + library 'error' (27,931): same quality = +0.8% bytes (BD-rate), at the default's quality +0.2%; blocks using a stack: 48.3% on average
+   controls: .bhi v2 --smallest 10,360 (34.88 dB); BH pixel coder alone 25,871 (29.44 dB); block colours + fix-ups, NO library 23,042 (30.23 dB)
+   standalone 'shapes': smallest 24,205 bytes = 1.51x .bhi v2 (colours 4,659 + stacks 1,817 + fix-ups 17,729); PSNR 30.45; before fix-ups: 26.16 dB at 6,476 bytes
+   standalone 'texture': smallest 16,650 bytes = 1.04x .bhi v2 (colours 4,659 + stacks 3,603 + fix-ups 8,388); PSNR 32.65; before fix-ups: 31.17 dB at 8,262 bytes
+
+=== coffee (600x400, photo) ===
+ Promise X=8: .bhi v2 default 79,604 bytes, PSNR 40.78
+   + library 'shapes' (27,931): same quality = +2.1% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 42.8% on average
+   + library 'error' (27,931): same quality = +0.1% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 61.5% on average
+   + learned library, stacks up to 1 primitive (31 entries): +0.6% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.5% bytes (BD-rate)
+   controls: .bhi v2 --smallest 63,424 (37.95 dB); BH pixel coder alone 90,668 (34.58 dB); block colours + fix-ups, NO library 87,221 (35.68 dB)
+   standalone 'shapes': smallest 91,836 bytes = 1.15x .bhi v2 (colours 7,786 + stacks 5,152 + fix-ups 78,898); PSNR 35.75; before fix-ups: 23.09 dB at 12,938 bytes
+   standalone 'texture': smallest 79,474 bytes = 1.00x .bhi v2 (colours 7,786 + stacks 7,085 + fix-ups 64,603); PSNR 36.24; before fix-ups: 27.24 dB at 14,871 bytes
+ Promise X=16: .bhi v2 default 44,020 bytes, PSNR 36.91
+   + library 'shapes' (27,931): same quality = +2.8% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 32.9% on average
+   + library 'error' (27,931): same quality = +0.5% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 48.8% on average
+   controls: .bhi v2 --smallest 33,336 (33.79 dB); BH pixel coder alone 56,974 (29.66 dB); block colours + fix-ups, NO library 50,539 (31.18 dB)
+   standalone 'shapes': smallest 52,901 bytes = 1.20x .bhi v2 (colours 7,786 + stacks 3,174 + fix-ups 41,941); PSNR 31.29; before fix-ups: 23.05 dB at 10,960 bytes
+   standalone 'texture': smallest 44,126 bytes = 1.00x .bhi v2 (colours 7,786 + stacks 5,645 + fix-ups 30,695); PSNR 32.09; before fix-ups: 27.17 dB at 13,431 bytes
+
+=== astronaut (512x512, photo) ===
+ Promise X=8: .bhi v2 default 69,080 bytes, PSNR 40.98
+   + library 'shapes' (27,931): same quality = +2.0% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 40.7% on average
+   + library 'error' (27,931): same quality = -0.5% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 57.9% on average
+   + learned library, stacks up to 1 primitive (31 entries): +0.5% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.2% bytes (BD-rate)
+   controls: .bhi v2 --smallest 53,073 (38.60 dB); BH pixel coder alone 77,814 (35.45 dB); block colours + fix-ups, NO library 88,800 (36.01 dB)
+   standalone 'shapes': smallest 94,986 bytes = 1.38x .bhi v2 (colours 8,934 + stacks 5,439 + fix-ups 80,613); PSNR 36.12; before fix-ups: 20.97 dB at 14,373 bytes
+   standalone 'texture': smallest 74,308 bytes = 1.08x .bhi v2 (colours 8,934 + stacks 7,154 + fix-ups 58,220); PSNR 36.78; before fix-ups: 27.42 dB at 16,088 bytes
+ Promise X=16: .bhi v2 default 37,304 bytes, PSNR 37.73
+   + library 'shapes' (27,931): same quality = +2.0% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 28.8% on average
+   + library 'error' (27,931): same quality = +0.1% bytes (BD-rate), at the default's quality +0.1%; blocks using a stack: 43.5% on average
+   controls: .bhi v2 --smallest 27,954 (34.95 dB); BH pixel coder alone 47,918 (30.16 dB); block colours + fix-ups, NO library 54,493 (31.16 dB)
+   standalone 'shapes': smallest 58,945 bytes = 1.58x .bhi v2 (colours 8,934 + stacks 4,075 + fix-ups 45,936); PSNR 31.36; before fix-ups: 20.95 dB at 13,009 bytes
+   standalone 'texture': smallest 42,312 bytes = 1.13x .bhi v2 (colours 8,934 + stacks 5,923 + fix-ups 27,455); PSNR 32.71; before fix-ups: 27.37 dB at 14,857 bytes
+
+=== carpet frame (540x960, photo) ===
+ Promise X=8: .bhi v2 default 144,959 bytes, PSNR 41.44
+   + library 'shapes' (27,931): same quality = +2.7% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 52.3% on average
+   + library 'error' (27,931): same quality = +0.2% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 70.3% on average
+   + library 'error+clips' (27,931): same quality = +0.2% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 70.2% on average
+   + learned library, stacks up to 1 primitive (31 entries): +0.4% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.4% bytes (BD-rate)
+   controls: .bhi v2 --smallest 106,350 (37.78 dB); BH pixel coder alone 205,722 (34.39 dB); block colours + fix-ups, NO library 167,868 (34.53 dB)
+   standalone 'shapes': smallest 180,945 bytes = 1.25x .bhi v2 (colours 17,273 + stacks 15,400 + fix-ups 148,272); PSNR 34.63; before fix-ups: 25.61 dB at 32,673 bytes
+   standalone 'texture': smallest 153,238 bytes = 1.06x .bhi v2 (colours 17,273 + stacks 17,981 + fix-ups 117,984); PSNR 35.10; before fix-ups: 29.22 dB at 35,254 bytes
+ Promise X=16: .bhi v2 default 79,771 bytes, PSNR 37.14
+   + library 'shapes' (27,931): same quality = +3.6% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 45.1% on average
+   + library 'error' (27,931): same quality = +1.5% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 61.8% on average
+   + library 'error+clips' (27,931): same quality = +1.4% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 61.5% on average
+   controls: .bhi v2 --smallest 49,433 (33.59 dB); BH pixel coder alone 133,377 (29.19 dB); block colours + fix-ups, NO library 97,779 (29.33 dB)
+   standalone 'shapes': smallest 103,258 bytes = 1.29x .bhi v2 (colours 17,273 + stacks 10,843 + fix-ups 75,142); PSNR 29.58; before fix-ups: 25.53 dB at 28,116 bytes
+   standalone 'texture': smallest 77,101 bytes = 0.97x .bhi v2 (colours 17,273 + stacks 16,755 + fix-ups 43,073); PSNR 31.03; before fix-ups: 29.18 dB at 34,028 bytes
+
+=== room frame (540x960, photo) ===
+ Promise X=8: .bhi v2 default 234,875 bytes, PSNR 41.10
+   + library 'shapes' (27,931): same quality = +1.5% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 53.7% on average
+   + library 'error' (27,931): same quality = +0.2% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 72.4% on average
+   + library 'error+clips' (27,931): same quality = +0.2% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 72.3% on average
+   + learned library, stacks up to 1 primitive (31 entries): +0.4% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.3% bytes (BD-rate)
+   controls: .bhi v2 --smallest 199,688 (37.07 dB); BH pixel coder alone 276,925 (34.34 dB); block colours + fix-ups, NO library 231,581 (34.61 dB)
+   standalone 'shapes': smallest 244,107 bytes = 1.04x .bhi v2 (colours 17,544 + stacks 16,053 + fix-ups 210,510); PSNR 34.63; before fix-ups: 21.35 dB at 33,597 bytes
+   standalone 'texture': smallest 232,281 bytes = 0.99x .bhi v2 (colours 17,544 + stacks 17,646 + fix-ups 197,091); PSNR 34.73; before fix-ups: 23.42 dB at 35,190 bytes
+ Promise X=16: .bhi v2 default 160,104 bytes, PSNR 36.23
+   + library 'shapes' (27,931): same quality = +2.0% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 49.6% on average
+   + library 'error' (27,931): same quality = +0.7% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 68.6% on average
+   + library 'error+clips' (27,931): same quality = +0.7% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 68.2% on average
+   controls: .bhi v2 --smallest 125,356 (31.76 dB); BH pixel coder alone 220,250 (28.59 dB); block colours + fix-ups, NO library 151,661 (28.97 dB)
+   standalone 'shapes': smallest 162,990 bytes = 1.02x .bhi v2 (colours 17,544 + stacks 14,833 + fix-ups 130,613); PSNR 29.03; before fix-ups: 21.34 dB at 32,377 bytes
+   standalone 'texture': smallest 153,061 bytes = 0.96x .bhi v2 (colours 17,544 + stacks 16,927 + fix-ups 118,590); PSNR 29.16; before fix-ups: 23.41 dB at 34,471 bytes
+
+=== screen: code (1024x768, screen) ===
+ Promise X=8: .bhi v2 default 132,197 bytes, PSNR 45.18
+   + library 'shapes' (27,931): same quality = +1.4% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 16.5% on average
+   + library 'error' (27,931): same quality = +0.5% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 28.9% on average
+   + learned library, stacks up to 1 primitive (31 entries): +1.1% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.9% bytes (BD-rate)
+   controls: .bhi v2 --smallest 109,824 (41.90 dB); BH pixel coder alone 101,347 (34.68 dB); block colours + fix-ups, NO library 79,758 (39.76 dB)
+   standalone 'shapes': smallest 104,077 bytes = 0.79x .bhi v2 (colours 10,721 + stacks 8,188 + fix-ups 85,168); PSNR 40.07; before fix-ups: 22.12 dB at 18,909 bytes
+   standalone 'texture': smallest 88,824 bytes = 0.67x .bhi v2 (colours 10,721 + stacks 9,660 + fix-ups 68,443); PSNR 41.12; before fix-ups: 25.92 dB at 20,381 bytes
+ Promise X=16: .bhi v2 default 93,272 bytes, PSNR 40.99
+   + library 'shapes' (27,931): same quality = +1.4% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 14.7% on average
+   + library 'error' (27,931): same quality = +0.5% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 23.1% on average
+   controls: .bhi v2 --smallest 71,690 (35.72 dB); BH pixel coder alone 84,992 (28.65 dB); block colours + fix-ups, NO library 57,177 (34.13 dB)
+   standalone 'shapes': smallest 74,608 bytes = 0.80x .bhi v2 (colours 10,721 + stacks 7,284 + fix-ups 56,603); PSNR 34.87; before fix-ups: 22.11 dB at 18,005 bytes
+   standalone 'texture': smallest 62,058 bytes = 0.67x .bhi v2 (colours 10,721 + stacks 9,194 + fix-ups 42,143); PSNR 36.31; before fix-ups: 25.92 dB at 19,915 bytes
+
+=== screen: document (1024x768, screen) ===
+ Promise X=8: .bhi v2 default 179,685 bytes, PSNR 47.70
+   + library 'shapes' (27,931): same quality = +1.6% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 15.4% on average
+   + library 'error' (27,931): same quality = +0.3% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 26.2% on average
+   + learned library, stacks up to 1 primitive (31 entries): +0.7% bytes (BD-rate)
+   + learned library, stacks up to 2 primitives (961 entries): +0.6% bytes (BD-rate)
+   controls: .bhi v2 --smallest 129,216 (40.36 dB); BH pixel coder alone 75,405 (36.73 dB); block colours + fix-ups, NO library 95,291 (38.58 dB)
+   standalone 'shapes': smallest 120,690 bytes = 0.67x .bhi v2 (colours 16,776 + stacks 12,221 + fix-ups 91,693); PSNR 39.65; before fix-ups: 16.58 dB at 28,997 bytes
+   standalone 'texture': smallest 105,602 bytes = 0.59x .bhi v2 (colours 16,776 + stacks 13,192 + fix-ups 75,634); PSNR 40.41; before fix-ups: 20.93 dB at 29,968 bytes
+ Promise X=16: .bhi v2 default 137,114 bytes, PSNR 41.99
+   + library 'shapes' (27,931): same quality = +1.9% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 15.7% on average
+   + library 'error' (27,931): same quality = +0.4% bytes (BD-rate), at the default's quality +0.0%; blocks using a stack: 25.1% on average
+   controls: .bhi v2 --smallest 92,944 (34.78 dB); BH pixel coder alone 57,139 (31.38 dB); block colours + fix-ups, NO library 75,578 (32.82 dB)
+   standalone 'shapes': smallest 95,870 bytes = 0.70x .bhi v2 (colours 16,776 + stacks 11,852 + fix-ups 67,242); PSNR 33.79; before fix-ups: 16.58 dB at 28,628 bytes
+   standalone 'texture': smallest 84,235 bytes = 0.61x .bhi v2 (colours 16,776 + stacks 13,140 + fix-ups 54,319); PSNR 34.50; before fix-ups: 20.93 dB at 29,916 bytes
+
+
+SUMMARY (bytes for the same promise AND the same average quality as .bhi v2; negative = library saves)
+picture              X   shapes  learned   +clips  31 only      961  standalone shapes  standalone learned  learned vs no-library
+cat                  8    +2.9%    +0.1%        -    +1.0%    +0.6%              1.54x               1.17x                  0.81x
+cat                 16    +2.8%    +0.8%        -        -        -              1.51x               1.04x                  0.72x
+coffee               8    +2.1%    +0.1%        -    +0.6%    +0.5%              1.15x               1.00x                  0.91x
+coffee              16    +2.8%    +0.5%        -        -        -              1.20x               1.00x                  0.87x
+astronaut            8    +2.0%    -0.5%        -    +0.5%    +0.2%              1.38x               1.08x                  0.84x
+astronaut           16    +2.0%    +0.1%        -        -        -              1.58x               1.13x                  0.78x
+carpet frame         8    +2.7%    +0.2%    +0.2%    +0.4%    +0.4%              1.25x               1.06x                  0.91x
+carpet frame        16    +3.6%    +1.5%    +1.4%        -        -              1.29x               0.97x                  0.79x
+room frame           8    +1.5%    +0.2%    +0.2%    +0.4%    +0.3%              1.04x               0.99x                  1.00x
+room frame          16    +2.0%    +0.7%    +0.7%        -        -              1.02x               0.96x                  1.01x
+screen: code         8    +1.4%    +0.5%        -    +1.1%    +0.9%              0.79x               0.67x                  1.11x
+screen: code        16    +1.4%    +0.5%        -        -        -              0.80x               0.67x                  1.09x
+screen: document     8    +1.6%    +0.3%        -    +0.7%    +0.6%              0.67x               0.59x                  1.11x
+screen: document    16    +1.9%    +0.4%        -        -        -              0.70x               0.61x                  1.11x
+
+average, photos: shapes +2.4%, learned +0.4%, standalone shapes 1.30x, standalone learned 1.04x
+average, screens: shapes +1.6%, learned +0.4%, standalone shapes 0.74x, standalone learned 0.63x
+
+VERDICTS
+  L1 standalone >= 1.5x .bhi v2 on photos: FAIL (range 0.96x - 1.58x of the default file, which also has 3-6 dB more average quality; vs .bhi v2 --smallest: 1.16x - 2.34x)
+  (extra) does the library itself help the standalone picture? learned stacks vs the same picture with NO library: 0.72x - 1.11x (below 1 = the library helps)
+  L2 learned library saves < 3% on photos: PASS (range -0.52% to +1.50%)
+  L3 helps more on screens than photos: FAIL (screens +0.41%, photos +0.38%)
+  L4 learned beats shapes everywhere: PASS (14 of 14)
+  L5 bigger library helps, diminishing: FAIL (31: +0.7%, 961: +0.5%, 27,931: +0.1%; X=8 average)
+  L6 your-clips library helps more on your frames: FAIL +0.2% vs +0.2%, +1.4% vs +1.5%, +0.2% vs +0.2%, +0.7% vs +0.7%
+
+(total time 1976s)

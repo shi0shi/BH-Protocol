@@ -1,0 +1,65 @@
+bh_atom_tests.py - BH Atom rulebook draft 2 tests T1-T3 (Oct 21, 2026). Predictions were written in the rulebook
+(section 6) BEFORE these ran; they are repeated here word for word so they can't be moved afterwards.
+
+T1. BOND ONLY IF IT PAYS (rule B3), on colour channels, .bhi v2 pixel coder, exact mode.
+  T1a photos: bonding red and blue to green saves at least 5% on every picture -> rule B3 bonds
+  T1b three unrelated photos as R, G, B: the bond saves less than 1% (or costs) -> rule B3 refuses
+  T1c evaporation: green = pure noise (hot), red/blue = a photo (cold): bonding costs at least 5% MORE
+T2. TEMPERATURE PICKS THE LAYOUT + MODE SAID OUT LOUD (rules D2, D3), moon-base panel, 10% loss, 20 runs
+  G  changes measured from the last CORE (each change packet names its core: a declared link) + ask:
+     right within 5 points of flat (90.1%) and at least 1.5x smaller than flat, 0 wrong   (= P4 again)
+  H  each channel picks flat or changes-from-core by its own temperature; the choice is written in each core
+     packet (checkpoint): no bigger than G, right within 5 points of flat, 0 wrong
+  Control: the receiver WORKS OUT the modes from the data it got (draft 1's C3): shows wrong values (> 0)
+T3. DEPENDENCY POLICY (rule C), picture strips (64 rows), exact mode, 10% of strips lost, 40 loss patterns
+  S0 strict isolation  S1 library link (shared starting odds)  S2 declared link to the strip above
+  S3 hidden link (S2's file, receiver uses whatever it has)
+  S1 recovers at least half of the bytes S0 loses vs S2; S2 smallest but greys at least 3x as many pixels as S0;
+  S0, S1, S2 show 0 wrong pixels; S3 shows wrong pixels.
+
+T1. Bond only if it pays (colour channels, exact .bhi v2 pixel coder)
+    cat        apart    191,770  bonded    148,564  saving  22.5%  -> rule B3 bonds
+    astronaut  apart    361,803  bonded    331,010  saving   8.5%  -> rule B3 bonds
+    coffee     apart    380,885  bonded    342,076  saving  10.2%  -> rule B3 bonds
+    carpet     apart  2,584,160  bonded  1,114,365  saving  56.9%  -> rule B3 bonds
+    room       apart  3,786,109  bonded  1,567,188  saving  58.6%  -> rule B3 bonds
+  T1a photos save >= 5%: PASS  (every photo)
+  T1b unrelated channels save < 1%: PASS  (apart 278,094 bonded 336,281 saving -20.9% -> rule B3 refuses)
+  T1c hot green + cold red/blue: bonding costs >= 5% more: PASS  (apart 275,143 bonded 428,126 = +55.6%)
+
+T2. Temperature picks the layout; mode said out loud (moon-base panel, 10% loss, 20 runs)
+  panel:   layout                             B/update  right %  grey %  WRONG %
+           A flat                                 24.0     90.1     9.9     0.00
+           G changes-from-core + ask              11.8     89.6    10.4     0.00
+           H temperature switch + ask             11.9     89.6    10.4     0.00
+           control: receiver guesses modes        11.8     89.6    10.4     0.00
+  panel with noisy bursts:   layout                             B/update  right %  grey %  WRONG %
+                             A flat                                 24.0     90.1     9.9     0.00
+                             G changes-from-core + ask              12.9     89.6    10.4     0.00
+                             H temperature switch + ask             13.0     89.6    10.4     0.00
+                             control: receiver guesses modes        12.9     89.6    10.4     0.00
+  pure noise:   layout                             B/update  right %  grey %  WRONG %
+                A flat                                 24.6     90.1     9.9     0.00
+                G changes-from-core + ask              24.9     89.6    10.4     0.00
+                H temperature switch + ask             25.0     89.6    10.4     0.00
+                control: receiver guesses modes        24.9     85.6    10.4     4.00
+  T2-G (P4 again): right within 5 points of flat, >= 1.5x smaller, 0 wrong: PASS  (flat 90.1% vs G 89.6%; 2.04x smaller; wrong 0.00%)
+  T2-H: no bigger than G, right within 5 points of flat, 0 wrong: FAIL  (H 11.9 B vs G 11.8 B; right 89.6%; wrong 0.00%)
+  T2 control: a receiver that guesses the modes shows wrong values: PASS  (wrong % on the three data sets: 0.00, 0.00, 4.00)
+  (extra) on pure noise: flat 24.6 B, G 24.9 B, H 25.0 B -> the temperature switch follows the cheaper (flat) way
+
+T3. Dependency policy (picture strips of 64 rows, exact, 10% of strips lost, 40 loss patterns)
+  library: starting odds from 7 other pictures (6,808 bytes, read-only, named by its hash)
+    cat        S0 149,895  S1 148,928  S2 148,583  S3 148,583
+    astronaut  S0 334,525  S1 333,106  S2 331,042  S3 331,042
+    coffee     S0 345,082  S1 343,793  S2 342,103  S3 342,103
+    carpet     S0 482,125  S1 479,124  S2 476,289  S3 476,289
+    room       S0 623,526  S1 620,391  S2 619,043  S3 619,043
+                                        bytes  right %  grey %  WRONG %
+    S0 strict isolation             1,935,153    83.64   16.36     0.00
+    S1 library link                 1,925,342    83.64   16.36     0.00
+    S2 declared link (strip above)  1,917,060    41.91   58.09     0.00
+    S3 hidden link (undeclared)     1,917,060    42.11   16.36    41.53
+  S1 recovers at least half of what S0 loses vs S2: PASS  (S0-S2 gap 18,093 bytes; S1 recovers 9,811 (54%))
+  S2 smallest, but greys at least 3x as many pixels as S0: PASS  (grey S2 58.1% vs S0 16.4% = 3.5x)
+  S0, S1, S2 show 0 wrong; S3 shows wrong pixels: PASS  (wrong: S0 0.00%, S1 0.00%, S2 0.00%, S3 41.53%)

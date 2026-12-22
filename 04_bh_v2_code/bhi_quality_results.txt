@@ -1,0 +1,216 @@
+bhi_quality_report.py - how good is .bhi v2 with every photo idea combined? (Oct 21, 2026)
+
+For each picture and each promise X:
+  SAME SIZE    : JPEG / WebP / AVIF squeezed to the .bhi file's size -> average quality (PSNR, SSIM),
+                 worst pixel, and how many pixels break the promise X
+  SAME PROMISE : how big JPEG / AVIF have to be so that no pixel is more than X off (WebP can't do colour
+                 without halving it, so it usually can't keep a small promise at all)
+  IDEAS        : what each idea adds, one at a time (old v1 -> better guess -> wavelet base + fix-up -> teacher -> grain)
+Scores: PSNR (dB, higher = closer on average), SSIM (1 = same structure), WORST (worst pixel, 0-255),
+BLOCKY (jump across 8x8 borders / jump inside blocks; 1.0 = no grid), DETAIL (texture vs original, 100% = same).
+
+
+=== Cat (451x300) ===
+
+ Promise X=4: .bhi v2 = 51,430 bytes (3.04 bits/pixel; base 49,898 + fixes 1,337; base step 3.0; encode 0.6s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         51,430   45.24  0.990      4   0.00%    1.00     96%
+   .bhi smallest    40,566   42.87  0.985      4   0.00%    1.00     97%   (--smallest: fewest bytes, same promise)
+   JPEG            50,163   41.28  0.982     20  13.79%    1.03    101%   (quality 95)
+   WebP            49,344   43.14  0.987     20   5.86%    1.03    100%   (quality 97)
+   AVIF 4:4:4      51,166   44.47  0.991     12   2.33%    1.01     98%   (quality 94)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 116,152 bytes = 2.3x .bhi; AVIF 4:4:4 140,915 bytes = 2.7x .bhi; WebP lossless 153,422 bytes = 3.0x .bhi
+
+ Promise X=8: .bhi v2 = 29,305 bytes (1.73 bits/pixel; base 28,787 + fixes 323; base step 6.0; encode 0.2s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         29,305   41.96  0.982      8   0.00%    0.99     94%
+   .bhi smallest    21,972   38.87  0.967      8   0.00%    0.99     93%   (--smallest: fewest bytes, same promise)
+   JPEG            29,208   37.92  0.965     46   5.95%    1.11    104%   (quality 86)
+   WebP            28,230   39.86  0.975     20   1.91%    1.10     98%   (quality 90)
+   AVIF 4:4:4      29,165   41.13  0.981     17   0.71%    1.03     94%   (quality 86)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 93,584 bytes = 3.2x .bhi; AVIF 4:4:4 65,987 bytes = 2.3x .bhi; WebP lossless 153,422 bytes = 5.2x .bhi
+
+ Promise X=16: .bhi v2 = 16,195 bytes (0.96 bits/pixel; base 15,869 + fixes 130; base step 12.0; encode 0.2s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         16,195   38.22  0.963     16   0.00%    0.99     88%
+   .bhi smallest    10,360   34.88  0.926     16   0.00%    0.99     82%   (--smallest: fewest bytes, same promise)
+   .bhi grain 1    16,358   37.33  0.952     16   0.00%    1.01     90%   (looks-real, labelled)
+   .bhi grain 2    16,667   36.71  0.945     16   0.00%    1.02     93%   (looks-real, labelled; bigger file)
+   .bhi+teacher    16,195   38.22  0.963     16   0.00%    0.99     88%
+   JPEG            16,109   34.64  0.932     50   1.53%    1.39     87%   (quality 61)
+   WebP            15,912   36.52  0.951     31   0.29%    1.13     88%   (quality 80)
+   AVIF 4:4:4      15,668   37.61  0.961     37   0.10%    1.09     83%   (quality 66)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 57,478 bytes = 3.5x .bhi; AVIF 4:4:4 27,546 bytes = 1.7x .bhi; WebP lossless 153,422 bytes = 9.5x .bhi
+
+ IDEAS ONE AT A TIME (promise X=8):
+   1. old .bhi v1 (guess from neighbours, promise rounding, colour bond): 59,299 bytes
+   2. + better guess (8 guessers blended, bias fix, subtract-green bond): 45,120 bytes, PSNR 34.41
+   3. + wavelet base, promise kept by the fix-up layer: 29,305 bytes, PSNR 41.96, BLOCKY 0.99 (no grid to deblock)
+      (colour bond in the fix-up layer: 325 vs 323 bytes without)
+   4. + teacher (test_image_teacher_cpu.bhm): 29,305 bytes, PSNR 41.96
+   5a. + Shio grain level 1 (looks-real, still within 8): 29,406 bytes, DETAIL 94% (without grain 94%)
+   5b. + Shio grain level 2 (looks-real, still within 8): 29,406 bytes, DETAIL 94% (without grain 94%)
+
+=== Coffee (600x400) ===
+
+ Promise X=4: .bhi v2 = 139,763 bytes (4.66 bits/pixel; base 135,091 + fixes 4,477; base step 3.0; encode 1.1s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        139,763   44.52  0.986      4   0.00%    0.99     98%
+   .bhi smallest   111,122   42.12  0.977      4   0.00%    0.99     99%   (--smallest: fewest bytes, same promise)
+   JPEG           133,002   38.49  0.971     63  22.72%    0.99     99%   (quality 97)
+   WebP           121,296   38.93  0.975     60  19.16%    1.01     97%   (quality 100)
+   AVIF 4:4:4     124,897   43.13  0.983     16   5.98%    1.00     98%   (quality 95)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 371,311 bytes = 2.7x .bhi; AVIF 4:4:4 304,998 bytes = 2.2x .bhi; WebP lossless 336,030 bytes = 2.4x .bhi
+
+ Promise X=8: .bhi v2 = 79,799 bytes (2.66 bits/pixel; base 77,780 + fixes 1,824; base step 6.0; encode 0.5s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         79,799   40.78  0.972      8   0.00%    0.99     96%
+   .bhi smallest    63,424   37.95  0.953      8   0.00%    0.99     97%   (--smallest: fewest bytes, same promise)
+   JPEG            76,031   35.82  0.949     64  13.14%    1.02    102%   (quality 91)
+   WebP            79,476   37.88  0.966     62   6.33%    1.02     97%   (quality 94)
+   AVIF 4:4:4      73,842   39.91  0.972     37   2.54%    1.01     97%   (quality 89)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 303,626 bytes = 3.8x .bhi; AVIF 4:4:4 209,862 bytes = 2.6x .bhi; WebP lossless 336,030 bytes = 4.2x .bhi
+
+ Promise X=16: .bhi v2 = 44,216 bytes (1.47 bits/pixel; base 43,335 + fixes 685; base step 12.0; encode 0.4s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         44,216   36.91  0.946     16   0.00%    0.99     93%
+   .bhi smallest    33,336   33.79  0.907     16   0.00%    0.99     95%   (--smallest: fewest bytes, same promise)
+   .bhi grain 1    44,373   36.51  0.935     16   0.00%    1.00     93%   (looks-real, labelled)
+   .bhi grain 2    45,165   35.36  0.906     16   0.00%    1.01     95%   (looks-real, labelled; bigger file)
+   .bhi+teacher    44,216   36.91  0.946     16   0.00%    0.99     93%
+   JPEG            44,203   32.73  0.913     86   5.58%    1.12     99%   (quality 77)
+   WebP            44,098   35.32  0.941     70   1.61%    1.06     95%   (quality 84)
+   AVIF 4:4:4      42,599   36.93  0.954     61   0.61%    1.04     92%   (quality 74)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 188,089 bytes = 4.3x .bhi; AVIF 4:4:4 124,897 bytes = 2.8x .bhi; WebP lossless 336,030 bytes = 7.6x .bhi
+
+ IDEAS ONE AT A TIME (promise X=8):
+   1. old .bhi v1 (guess from neighbours, promise rounding, colour bond): 111,260 bytes
+   2. + better guess (8 guessers blended, bias fix, subtract-green bond): 90,553 bytes, PSNR 34.58
+   3. + wavelet base, promise kept by the fix-up layer: 79,799 bytes, PSNR 40.78, BLOCKY 0.99 (no grid to deblock)
+      (colour bond in the fix-up layer: 1,877 vs 1,824 bytes without)
+   4. + teacher (test_image_teacher_cpu.bhm): 79,799 bytes, PSNR 40.78
+   5a. + Shio grain level 1 (looks-real, still within 8): 79,901 bytes, DETAIL 96% (without grain 96%)
+   5b. + Shio grain level 2 (looks-real, still within 8): 79,912 bytes, DETAIL 96% (without grain 96%)
+
+=== Astronaut (512x512) ===
+
+ Promise X=4: .bhi v2 = 135,930 bytes (4.15 bits/pixel; base 130,218 + fixes 5,517; base step 3.0; encode 1.1s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        135,930   44.55  0.982      4   0.00%    1.03     98%
+   .bhi smallest   102,150   42.32  0.973      4   0.00%    1.03     99%   (--smallest: fewest bytes, same promise)
+   JPEG           127,603   39.17  0.976     49  17.39%    1.03    101%   (quality 97)
+   WebP           110,724   39.55  0.979     52  14.95%    1.04     99%   (quality 100)
+   AVIF 4:4:4     128,201   43.98  0.987     11   4.11%    1.04     99%   (quality 97)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 360,401 bytes = 2.7x .bhi; AVIF 4:4:4 291,842 bytes = 2.1x .bhi; WebP lossless 326,438 bytes = 2.4x .bhi
+
+ Promise X=8: .bhi v2 = 69,275 bytes (2.11 bits/pixel; base 67,062 + fixes 2,018; base step 6.0; encode 0.4s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         69,275   40.98  0.968      8   0.00%    1.03     97%
+   .bhi smallest    53,073   38.60  0.954      8   0.00%    1.02     97%   (--smallest: fewest bytes, same promise)
+   JPEG            68,052   36.69  0.960     58   9.33%    1.09    101%   (quality 90)
+   WebP            67,484   38.59  0.970     54   4.90%    1.09     98%   (quality 94)
+   AVIF 4:4:4      64,248   40.50  0.976     31   1.87%    1.05     98%   (quality 89)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 296,153 bytes = 4.3x .bhi; AVIF 4:4:4 194,319 bytes = 2.8x .bhi; WebP lossless 326,438 bytes = 4.7x .bhi
+
+ Promise X=16: .bhi v2 = 37,500 bytes (1.14 bits/pixel; base 36,700 + fixes 604; base step 12.0; encode 0.5s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         37,500   37.73  0.950     16   0.00%    1.02     92%
+   .bhi smallest    27,954   34.95  0.927     16   0.00%    1.02     92%   (--smallest: fewest bytes, same promise)
+   .bhi grain 1    37,711   36.40  0.919     16   0.00%    1.04     94%   (looks-real, labelled)
+   .bhi grain 2    38,378   35.62  0.904     16   0.00%    1.03     95%   (looks-real, labelled; bigger file)
+   .bhi+teacher    37,500   37.73  0.950     16   0.00%    1.02     92%
+   JPEG            36,800   33.52  0.925     84   4.60%    1.22     98%   (quality 70)
+   WebP            37,158   36.40  0.954     60   1.43%    1.07     95%   (quality 85)
+   AVIF 4:4:4      36,948   37.90  0.964     56   0.43%    1.08     94%   (quality 75)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 149,376 bytes = 4.0x .bhi; AVIF 4:4:4 94,048 bytes = 2.5x .bhi; WebP lossless 326,438 bytes = 8.7x .bhi
+
+ IDEAS ONE AT A TIME (promise X=8):
+   1. old .bhi v1 (guess from neighbours, promise rounding, colour bond): 110,747 bytes
+   2. + better guess (8 guessers blended, bias fix, subtract-green bond): 83,882 bytes, PSNR 34.97
+   3. + wavelet base, promise kept by the fix-up layer: 69,275 bytes, PSNR 40.98, BLOCKY 1.03 (no grid to deblock)
+      (colour bond in the fix-up layer: 2,059 vs 2,018 bytes without)
+   4. + teacher (test_image_teacher_cpu.bhm): 69,275 bytes, PSNR 40.98
+   5a. + Shio grain level 1 (looks-real, still within 8): 69,383 bytes, DETAIL 97% (without grain 97%)
+   5b. + Shio grain level 2 (looks-real, still within 8): 69,383 bytes, DETAIL 97% (without grain 97%)
+
+=== Your carpet frame (half size) (540x960) ===
+
+ Promise X=4: .bhi v2 = 214,096 bytes (3.30 bits/pixel; base 210,345 + fixes 3,556; base step 3.0; encode 2.1s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        214,096   45.30  0.992      4   0.00%    0.98     95%
+   .bhi smallest   173,706   42.42  0.984      4   0.00%    0.98     96%   (--smallest: fewest bytes, same promise)
+   JPEG           202,588   40.83  0.979     22  13.10%    1.00    105%   (quality 94)
+   WebP           200,892   43.70  0.989     18   3.15%    1.01    100%   (quality 96)
+   AVIF 4:4:4     206,352   43.86  0.990     15   2.53%    1.00     97%   (quality 93)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 599,043 bytes = 2.8x .bhi; AVIF 4:4:4 522,305 bytes = 2.4x .bhi; WebP lossless 538,736 bytes = 2.5x .bhi
+
+ Promise X=8: .bhi v2 = 127,999 bytes (1.98 bits/pixel; base 127,162 + fixes 642; base step 6.0; encode 0.8s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        127,999   41.52  0.981      8   0.00%    0.99     94%
+   .bhi smallest    90,594   38.05  0.959      8   0.00%    0.99     90%   (--smallest: fewest bytes, same promise)
+   JPEG           124,707   37.70  0.961     25   4.05%    1.11     99%   (quality 86)
+   WebP           127,082   40.02  0.976     19   0.88%    1.08     96%   (quality 90)
+   AVIF 4:4:4     123,438   40.33  0.977     19   0.56%    1.04     92%   (quality 83)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 382,617 bytes = 3.0x .bhi; AVIF 4:4:4 318,712 bytes = 2.5x .bhi; WebP lossless 538,736 bytes = 4.2x .bhi
+
+ Promise X=16: .bhi v2 = 66,734 bytes (1.03 bits/pixel; base 66,357 + fixes 181; base step 12.0; encode 0.8s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2         66,734   37.45  0.954     16   0.00%    0.99     85%
+   .bhi smallest    39,975   34.14  0.909     16   0.00%    0.98     77%   (--smallest: fewest bytes, same promise)
+   .bhi grain 1    67,168   35.90  0.931     16   0.00%    1.01     89%   (looks-real, labelled)
+   .bhi grain 2    70,547   34.42  0.905     16   0.00%    1.02     98%   (looks-real, labelled; bigger file)
+   .bhi+teacher    66,780   37.79  0.958     16   0.00%    0.99     77%
+   JPEG            66,037   34.49  0.926     38   0.95%    1.38     75%   (quality 62)
+   WebP            64,822   35.73  0.941     35   0.29%    1.27     88%   (quality 78)
+   AVIF 4:4:4      64,606   36.58  0.950     32   0.13%    1.12     75%   (quality 63)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 263,069 bytes = 3.9x .bhi; AVIF 4:4:4 164,532 bytes = 2.5x .bhi; WebP lossless 538,736 bytes = 8.1x .bhi
+
+ IDEAS ONE AT A TIME (promise X=8):
+   1. old .bhi v1 (guess from neighbours, promise rounding, colour bond): 237,495 bytes
+   2. + better guess (8 guessers blended, bias fix, subtract-green bond): 188,224 bytes, PSNR 34.42
+   3. + wavelet base, promise kept by the fix-up layer: 127,999 bytes, PSNR 41.52, BLOCKY 0.99 (no grid to deblock)
+      (colour bond in the fix-up layer: 648 vs 642 bytes without)
+   4. + teacher (test_image_teacher_cpu.bhm): 127,999 bytes, PSNR 41.52
+   5a. + Shio grain level 1 (looks-real, still within 8): 128,100 bytes, DETAIL 94% (without grain 94%)
+   5b. + Shio grain level 2 (looks-real, still within 8): 128,110 bytes, DETAIL 94% (without grain 94%)
+
+=== Your room frame (half size) (540x960) ===
+
+ Promise X=4: .bhi v2 = 341,992 bytes (5.28 bits/pixel; base 336,813 + fixes 4,984; base step 3.0; encode 2.4s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        341,992   45.02  0.996      4   0.00%    1.00     97%
+   .bhi smallest   297,884   42.06  0.992      4   0.00%    1.00     97%   (--smallest: fewest bytes, same promise)
+   JPEG           336,903   40.28  0.991     34  16.57%    1.00    102%   (quality 95)
+   WebP           330,800   44.00  0.996     25   3.62%    1.01     99%   (quality 98)
+   AVIF 4:4:4     324,085   43.96  0.996     11   2.54%    1.01     98%   (quality 94)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 769,196 bytes = 2.2x .bhi; AVIF 4:4:4 648,823 bytes = 1.9x .bhi; WebP lossless 668,870 bytes = 2.0x .bhi
+
+ Promise X=8: .bhi v2 = 239,891 bytes (3.70 bits/pixel; base 238,452 + fixes 1,244; base step 6.0; encode 0.8s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        239,891   40.99  0.991      8   0.00%    1.00     96%
+   .bhi smallest   202,507   37.02  0.980      8   0.00%    1.00     95%   (--smallest: fewest bytes, same promise)
+   JPEG           237,033   35.38  0.977     40  10.72%    0.99    106%   (quality 89)
+   WebP           230,352   39.64  0.990     27   1.30%    1.01     99%   (quality 90)
+   AVIF 4:4:4     228,714   39.45  0.989     25   1.23%    1.02     96%   (quality 86)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 645,393 bytes = 2.7x .bhi; AVIF 4:4:4 422,885 bytes = 1.8x .bhi; WebP lossless 668,870 bytes = 2.8x .bhi
+
+ Promise X=16: .bhi v2 = 161,828 bytes (2.50 bits/pixel; base 161,276 + fixes 356; base step 12.0; encode 0.8s)
+   SAME SIZE        bytes    PSNR   SSIM  WORST   >X px  BLOCKY  DETAIL
+   .bhi v2        161,828   36.17  0.977     16   0.00%    1.00     92%
+   .bhi smallest   126,344   31.72  0.946     16   0.00%    1.00     94%   (--smallest: fewest bytes, same promise)
+   .bhi grain 1   161,981   36.04  0.974     16   0.00%    1.00     92%   (looks-real, labelled)
+   .bhi grain 2   162,413   35.76  0.967     16   0.00%    1.00     93%   (looks-real, labelled; bigger file)
+   .bhi+teacher   161,828   36.17  0.977     16   0.00%    1.00     92%
+   JPEG           159,981   30.84  0.945     46   5.25%    1.05    108%   (quality 77)
+   WebP           155,416   34.85  0.974     37   0.30%    1.03    100%   (quality 79)
+   AVIF 4:4:4     158,965   35.12  0.975     33   0.22%    1.04     93%   (quality 71)
+   SAME PROMISE (no pixel off by more than X): JPEG 4:4:4 422,891 bytes = 2.6x .bhi; AVIF 4:4:4 287,693 bytes = 1.8x .bhi; WebP lossless 668,870 bytes = 4.1x .bhi
+
+ IDEAS ONE AT A TIME (promise X=8):
+   1. old .bhi v1 (guess from neighbours, promise rounding, colour bond): 341,420 bytes
+   2. + better guess (8 guessers blended, bias fix, subtract-green bond): 278,763 bytes, PSNR 34.35
+   3. + wavelet base, promise kept by the fix-up layer: 239,891 bytes, PSNR 40.99, BLOCKY 1.00 (no grid to deblock)
+      (colour bond in the fix-up layer: 1,262 vs 1,244 bytes without)
+   4. + teacher (test_image_teacher_cpu.bhm): 239,891 bytes, PSNR 40.99
+   5a. + Shio grain level 1 (looks-real, still within 8): 240,010 bytes, DETAIL 96% (without grain 96%)
+   5b. + Shio grain level 2 (looks-real, still within 8): 240,013 bytes, DETAIL 96% (without grain 96%)

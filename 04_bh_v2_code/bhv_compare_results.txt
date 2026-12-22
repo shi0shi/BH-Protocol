@@ -1,0 +1,87 @@
+bhv_compare.py - .bhv video vs H.264 and AV1 on Shio's phone clips (Oct 21, 2026).
+
+Clips: still_carpet.mp4 and moving_carpet.mp4 (Samsung 1080p30), first 120 frames (4 s), scaled to 640x360,
+colour (Y, U, V 4:2:0: the phone's own format). Promise X = every Y, U and V sample within X of the original.
+
+Methods
+  H.264 normal        x264 'slow', CRF 23 (what a phone/app would do). No promise: worst sample is whatever it is.
+  H.264 same promise  x264 'slow', constant QP lowered until no sample is more than X off
+  AV1 same promise    SVT-AV1 preset 8, CRF lowered until no sample is more than X off
+  BH native           .bhv base 0: wavelet keyframe every 30 frames + motion copy + fix-ups (dark matter skips)
+  BH + H.264 base     .bhv base 1: x264 at the best CRF for that X + BH fix-ups (only where H.264 breaks the promise)
+  BH + AV1 base       .bhv base 2: SVT-AV1 at the best CRF + BH fix-ups
+  ... + teacher       same as the best wrapped one, with the learned clean-up filter (if --teacher is given)
+Every .bhv is decoded again and checked: same frames as the encoder, and worst sample <= X.
+
+
+=== still_carpet: 120 frames (4 s), 640x360, colour ===
+  H.264 normal (CRF 23):   1,008 kbit/s  PSNR-Y 38.32  worst sample 41  (no promise)
+  AV1 normal (CRF 35):       626 kbit/s  PSNR-Y 38.30  worst sample 42  (no promise)
+
+  Promise X=4:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 AV1 cannot keep this promise even at the best quality setting
+                 H.264 same promise (QP 8)                      14,587   52.07    52.42      4   (1.00x H.264 same promise)
+                 BH native                                       5,819   40.68    41.19      4   (0.40x H.264 same promise)
+                 BH + H.264 base (CRF 16)                        4,115   43.50    44.47      4   (0.28x H.264 same promise)
+                 BH + AV1 base (CRF 18)                          3,272   43.19    44.14      4   (0.22x H.264 same promise)
+                 BH + H.264 + teacher (CRF 16) [not used: did not pay]    4,115   43.50    44.47      4   (0.28x H.264 same promise)
+
+  Promise X=8:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 AV1 cannot keep this promise even at the best quality setting
+                 H.264 same promise (QP 13)                      7,628   47.84    48.50      8   (1.00x H.264 same promise)
+                 BH native                                       2,945   35.95    36.81      8   (0.39x H.264 same promise)
+                 BH + H.264 base (CRF 20)                        1,903   40.42    41.63      8   (0.25x H.264 same promise)
+                 BH + AV1 base (CRF 32)                          1,285   39.85    41.04      8   (0.17x H.264 same promise)
+                 BH + H.264 + teacher (CRF 20)                   1,901   40.45    41.65      8   (0.25x H.264 same promise)
+
+  Promise X=12:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 AV1 cannot keep this promise even at the best quality setting
+                 H.264 same promise (QP 14)                      6,563   46.97    47.70      9   (1.00x H.264 same promise)
+                 BH native                                       1,774   33.49    34.53     12   (0.27x H.264 same promise)
+                 BH + H.264 base (CRF 24)                        1,095   37.82    39.18     12   (0.17x H.264 same promise)
+                 BH + AV1 base (CRF 40)                            717   37.99    39.30     12   (0.11x H.264 same promise)
+                 BH + H.264 + teacher (CRF 24)                   1,086   37.97    39.32     12   (0.17x H.264 same promise)
+
+  Promise X=20:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 H.264 same promise (QP 22)                      1,932   41.06    42.25     20   (1.00x H.264 same promise)
+                 AV1 same promise (CRF 4)                        7,709   46.92    47.76     19   (3.99x H.264 same promise)
+                 BH native                                         842   31.12    32.29     20   (0.44x H.264 same promise)
+                 BH + H.264 base (CRF 28)                          596   35.23    36.71     20   (0.31x H.264 same promise)
+                 BH + AV1 base (CRF 40)                            517   37.86    39.18     20   (0.27x H.264 same promise)
+                 BH + H.264 + teacher (CRF 28)                     591   35.40    36.86     20   (0.31x H.264 same promise)
+
+=== moving_carpet: 120 frames (4 s), 640x360, colour ===
+  H.264 normal (CRF 23):   1,096 kbit/s  PSNR-Y 38.13  worst sample 30  (no promise)
+  AV1 normal (CRF 35):       504 kbit/s  PSNR-Y 38.71  worst sample 38  (no promise)
+
+  Promise X=4:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 AV1 cannot keep this promise even at the best quality setting
+                 H.264 same promise (QP 7)                      13,824   52.84    53.22      4   (1.00x H.264 same promise)
+                 BH native                                       5,725   40.52    41.54      4   (0.41x H.264 same promise)
+                 BH + H.264 base (CRF 16)                        3,828   43.80    44.81      4   (0.28x H.264 same promise)
+                 BH + AV1 base (CRF 18)                          2,174   43.33    44.42      4   (0.16x H.264 same promise)
+                 BH + H.264 + teacher (CRF 16) [not used: did not pay]    3,828   43.80    44.81      4   (0.28x H.264 same promise)
+
+  Promise X=8:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 AV1 cannot keep this promise even at the best quality setting
+                 H.264 same promise (QP 13)                      6,175   47.31    48.02      8   (1.00x H.264 same promise)
+                 BH native                                       3,149   35.94    37.29      8   (0.51x H.264 same promise)
+                 BH + H.264 base (CRF 24)                        1,828   37.80    39.20      8   (0.30x H.264 same promise)
+                 BH + AV1 base (CRF 32)                            836   40.66    41.98      8   (0.14x H.264 same promise)
+                 BH + H.264 + teacher (CRF 24) [not used: did not pay]    1,828   37.80    39.20      8   (0.30x H.264 same promise)
+
+  Promise X=12:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 H.264 same promise (QP 15)                      4,514   45.54    46.40     10   (1.00x H.264 same promise)
+                 AV1 same promise (CRF 3)                        5,515   47.04    48.05     12   (1.22x H.264 same promise)
+                 BH native                                       1,957   33.56    35.02     12   (0.43x H.264 same promise)
+                 BH + H.264 base (CRF 24)                        1,084   37.43    38.86     12   (0.24x H.264 same promise)
+                 BH + AV1 base (CRF 40)                            504   38.85    40.27     12   (0.11x H.264 same promise)
+                 BH + H.264 + teacher (CRF 24) [not used: did not pay]    1,084   37.43    38.86     12   (0.24x H.264 same promise)
+
+  Promise X=20:   method                                       kbit/s  PSNR-Y PSNR-YUV  worst
+                 H.264 same promise (QP 22)                      1,501   39.71    41.01     19   (1.00x H.264 same promise)
+                 AV1 same promise (CRF 10)                       2,061   43.91    44.97     19   (1.37x H.264 same promise)
+                 BH native                                         866   30.97    32.52     20   (0.58x H.264 same promise)
+                 BH + H.264 base (CRF 28)                          563   34.37    35.91     20   (0.38x H.264 same promise)
+                 BH + AV1 base (CRF 40)                            438   38.80    40.22     20   (0.29x H.264 same promise)
+                 BH + H.264 + teacher (CRF 28)                     563   34.42    35.96     20   (0.38x H.264 same promise)

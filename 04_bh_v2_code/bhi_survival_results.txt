@@ -1,0 +1,84 @@
+bhi_survival_test.py - job 3 (Oct 21 evening): the survival dial for the BASE picture.
+
+Before: a .bhi v2 file whose BASE chunk is damaged is refused (never wrong, but nothing to show), and a lost fix-up
+strip is shown grey. The base is ~95% of the file, so almost any damage meant "no picture".
+Now (--levels): the base is cut into one chunk per wavelet level (coarsest first, each with its own CRC). A lost
+level -> the coarser levels are shown, blurry but true, with the encoder's measured worst pixel (whole picture, and
+per 32x32 area for the two most likely losses). A lost fix-up strip -> the base is shown there with its bound.
+(--survive = --levels + --strips 64.)
+
+PREDICTIONS (written before running):
+  S1  Cost: --levels costs under 1% more bytes on the two 540x960 frames, under 3% on the small pictures;
+      --survive (levels + strips) under 2% / 4%.
+  S2  Never wrong: in every damage case, 0 pixels are outside the bound the decoder states.
+  S3  Losing only the finest level still shows PSNR >= 30 dB on every picture (X = 8).
+  S4  One random damaged byte: the old file shows a picture in <= 10% of the cases; the --survive file shows a true
+      picture (exact strip, promise or stated bound) in >= 95% of the cases.
+
+=== cat (451x300), promise X = 8 ===
+ bytes: plain 29,305 | --levels 29,854 (+1.87%) | --survive 30,175 (+2.97%)
+  levels received    PSNR  whole-picture bound  median 32x32 bound  wrong
+            all 6   41.96   within 8 (promise)                   -      0
+           5 of 6   34.32                   67                  16      0
+           4 of 6   30.65                  157                  25      0
+           3 of 6   27.66                  174                   -      0
+           2 of 6   24.17                  199                   -      0
+           1 of 6   21.53                  196                   -      0
+ fix-up strip 2 lost: strips [2] lost: shown from the base, every pixel there within 11/255 (rest within 8); grey pixels 0; wrong 0
+ one random damaged byte, 150 tries: old file shows a picture 0% of the time, --survive file 96%
+
+=== coffee (600x400), promise X = 8 ===
+ bytes: plain 79,799 | --levels 80,632 (+1.04%) | --survive 81,343 (+1.93%)
+  levels received    PSNR  whole-picture bound  median 32x32 bound  wrong
+            all 6   40.78   within 8 (promise)                   -      0
+           5 of 6   29.83                  157                  38      0
+           4 of 6   26.19                  191                  58      0
+           3 of 6   23.98                  241                   -      0
+           2 of 6   21.26                  240                   -      0
+           1 of 6   19.14                  249                   -      0
+ fix-up strip 2 lost: strips [2] lost: shown from the base, every pixel there within 13/255 (rest within 8); grey pixels 0; wrong 0
+ one random damaged byte, 150 tries: old file shows a picture 0% of the time, --survive file 99%
+
+=== astronaut (512x512), promise X = 8 ===
+ bytes: plain 69,275 | --levels 70,097 (+1.19%) | --survive 70,934 (+2.39%)
+  levels received    PSNR  whole-picture bound  median 32x32 bound  wrong
+            all 6   40.98   within 8 (promise)                   -      0
+           5 of 6   31.06                  191                  31      0
+           4 of 6   26.05                  205                  49      0
+           3 of 6   22.00                  219                   -      0
+           2 of 6   18.71                  240                   -      0
+           1 of 6   16.13                  255                   -      0
+ fix-up strip 2 lost: strips [2] lost: shown from the base, every pixel there within 12/255 (rest within 8); grey pixels 0; wrong 0
+ one random damaged byte, 150 tries: old file shows a picture 0% of the time, --survive file 98%
+
+=== carpet frame (540x960), promise X = 8 ===
+ bytes: plain 145,154 | --levels 146,272 (+0.77%) | --survive 147,427 (+1.57%)
+  levels received    PSNR  whole-picture bound  median 32x32 bound  wrong
+            all 6   41.44   within 8 (promise)                   -      0
+           5 of 6   32.25                   60                  28      0
+           4 of 6   27.81                   82                  40      0
+           3 of 6   25.23                   98                   -      0
+           2 of 6   23.81                   98                   -      0
+           1 of 6   22.75                  111                   -      0
+ fix-up strip 2 lost: strips [2] lost: shown from the base, every pixel there within 11/255 (rest within 8); grey pixels 0; wrong 0
+ one random damaged byte, 150 tries: old file shows a picture 0% of the time, --survive file 98%
+
+=== room frame (540x960), promise X = 8 ===
+ bytes: plain 235,070 | --levels 236,334 (+0.54%) | --survive 237,574 (+1.07%)
+  levels received    PSNR  whole-picture bound  median 32x32 bound  wrong
+            all 6   41.10   within 8 (promise)                   -      0
+           5 of 6   25.27                  106                  57      0
+           4 of 6   22.06                  114                  73      0
+           3 of 6   20.77                  120                   -      0
+           2 of 6   20.03                  120                   -      0
+           1 of 6   19.35                  129                   -      0
+ fix-up strip 2 lost: strips [2] lost: shown from the base, every pixel there within 11/255 (rest within 8); grey pixels 0; wrong 0
+ one random damaged byte, 150 tries: old file shows a picture 0% of the time, --survive file 100%
+
+VERDICTS
+  S1 cost: PASS (--levels: big +0.77%, +0.54%; small +1.87%, +1.04%, +1.19%; --survive: big +1.57%, +1.07%; small +2.97%, +1.93%, +2.39%)
+  S2 never wrong: PASS (0 pixels outside their stated bound)
+  S3 finest level lost still >= 30 dB: FAIL
+  S4 random damage: PASS (old shows a picture 0%, --survive 98%)
+
+(time 44s)
