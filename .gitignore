@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.dll
+*.so
+*.exe
+*.zip
+*log.txt
+*.csv
+!01_vocabulary/*.csv
