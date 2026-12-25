@@ -1,0 +1,12 @@
+Run by Shio on Windows, Dec 25 2026, zstandard Python package (copied from a screenshot)
+
+log           raw  zstd each    +dict  zstd strm    +dict  deflate      BHT  BHT+prof   BHT+prof vs best zstd
+Linux     107,845    101,584   56,850     18,037   17,213   13,268    7,159     6,706   0.39x
+Apache     84,359     88,110   34,202     14,115   13,739    8,756    3,104     2,959   0.22x
+HDFS      146,246    128,079   46,082     42,288   39,897   37,757   22,888    22,137   0.55x
+OpenSSH   112,416    109,677   47,559     16,993   16,168   11,343    3,301     3,015   0.19x
+
+Freeze and resync (Linux, 2,000 messages, simulated 5% lost + 3% corrupted)
+  no rule:     1921 lines shown, 1913 wrong
+  the rule:    1788 lines shown, 0 wrong, 133 held back; 43,116 bytes vs 18,422 (2.34x)
+  resend rule: 2000 of 2000 shown, 0 wrong; 145 re-sent; 19,733 bytes (1.07x); longest wait 3 messages
