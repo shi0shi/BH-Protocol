@@ -1,0 +1,65 @@
+Real telescope crops, 512 x 512 pixels, 16-bit values. Sizes in bits per pixel (raw = 16).
+
+=== horsehead: values 4035-22849, noise about 294 ===
+  EXACT (every pixel perfect)
+    xz                                  8.08 bits/px   (0.72x Rice)
+    PNG 16-bit                          7.60 bits/px   (0.67x Rice)
+    JPEG 2000 lossless                 10.72 bits/px   (0.95x Rice)
+    Rice (astronomy standard)          11.26 bits/px   (1.00x Rice)
+    BH star coder                       8.93 bits/px   (0.79x Rice)
+    BH guess + Rice codes (fast)       10.90 bits/px   (0.97x Rice)
+    BH + written in the stars           8.99 bits/px   (0.80x Rice)   [100 stars, star list 591 B]
+  NEVER OFF BY MORE THAN X
+         X  X / noise  Rice, rounded  BH fast      BH  BH + stars  BH vs Rice  noise added  worst error
+        37       0.13           4.89     4.53    4.18        4.20       0.85x         0.3%           37
+        73       0.25           3.98     3.63    3.39        3.41       0.85x         1.0%           73
+       147       0.50           3.09     2.66    2.53        2.54       0.82x         4.1%          147
+       294       1.00           2.12     1.91    1.84        1.85       0.87x        15.5%          294
+  STARS: 100 found; their 9x9 shapes cover 3.1% of the pixels, so even a perfect
+         star shape could only save a few percent. The bits are in the sky's noise.
+  STAR LIST ONLY (send stars, not pixels): 591 bytes (0.018 bits/px) - but the sky between the stars is lost
+  (45 s)
+
+=== m13 raw: values 286-701, noise about 24 ===
+  EXACT (every pixel perfect)
+    xz                                  7.54 bits/px   (1.00x Rice)
+    PNG 16-bit                         10.09 bits/px   (1.33x Rice)
+    JPEG 2000 lossless                  7.32 bits/px   (0.97x Rice)
+    Rice (astronomy standard)           7.56 bits/px   (1.00x Rice)
+    BH star coder                       7.53 bits/px   (1.00x Rice)
+    BH guess + Rice codes (fast)        7.65 bits/px   (1.01x Rice)
+    BH + written in the stars           7.53 bits/px   (1.00x Rice)   [7 stars, star list 137 B]
+  NEVER OFF BY MORE THAN X
+         X  X / noise  Rice, rounded  BH fast      BH  BH + stars  BH vs Rice  noise added  worst error
+         3       0.12           4.78     4.86    4.69        4.70       0.98x         0.3%            3
+         6       0.25           3.95     4.01    3.82        3.83       0.97x         1.2%            6
+        12       0.50           3.15     3.24    2.96        2.96       0.94x         4.4%           12
+        24       1.00           2.22     2.28    2.19        2.20       0.99x        16.3%           24
+  STARS: 7 found; their 9x9 shapes cover 0.2% of the pixels, so even a perfect
+         star shape could only save a few percent. The bits are in the sky's noise.
+  STAR LIST ONLY (send stars, not pixels): 137 bytes (0.004 bits/px) - but the sky between the stars is lost
+  (46 s)
+
+=== m13 stack: values 2073-3109, noise about 81 ===
+  EXACT (every pixel perfect)
+    xz                                  9.39 bits/px   (1.02x Rice)
+    PNG 16-bit                         11.43 bits/px   (1.25x Rice)
+    JPEG 2000 lossless                  8.93 bits/px   (0.97x Rice)
+    Rice (astronomy standard)           9.18 bits/px   (1.00x Rice)
+    BH star coder                       9.11 bits/px   (0.99x Rice)
+    BH guess + Rice codes (fast)        9.21 bits/px   (1.00x Rice)
+    BH + written in the stars           9.11 bits/px   (0.99x Rice)   [0 stars, star list 0 B]
+  NEVER OFF BY MORE THAN X
+         X  X / noise  Rice, rounded  BH fast      BH  BH + stars  BH vs Rice  noise added  worst error
+        10       0.12           4.82     4.85    4.70        4.70       0.97x         0.3%           10
+        20       0.25           3.92     3.95    3.75        3.75       0.96x         1.1%           20
+        40       0.50           3.08     3.15    2.85        2.85       0.92x         4.1%           40
+        81       1.00           2.08     2.14    2.06        2.06       0.99x        16.0%           81
+  STARS: 0 found; their 9x9 shapes cover 0.0% of the pixels, so even a perfect
+         star shape could only save a few percent. The bits are in the sky's noise.
+  STAR LIST ONLY (send stars, not pixels): 0 bytes (0.000 bits/px) - but the sky between the stars is lost
+  (45 s)
+
+noise added = how much the rounding raises the picture's natural noise (0% = none).
+horsehead is a scanned photo plate: 17% of its pixels exactly repeat their neighbour (from the
+scanner's value table), which PNG and xz exploit. The two M13 frames are real camera (CCD) data.

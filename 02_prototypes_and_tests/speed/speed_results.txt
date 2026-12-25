@@ -1,0 +1,149 @@
+Windows-10-10.0.26300-SP0
+CPU: Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+gcc.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 16.2.0
+flags: -O3 -DNDEBUG -D__USE_MINGW_ANSI_STDIO=1
+zstd 1.6.0. Bytes and times are for lines 1001-2000. Memory in KB (BHT: its model; zstd: its context).
+
+../logs/Linux_2k.log  (107845 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                     6706     6.2%      1.48      1.24       301       301 
+  zstd -1 stream                         19169    17.8%      0.57      0.08      1337       989 
+  zstd -3 stream                         19649    18.2%      0.60      0.08      3577      2525 
+  zstd -9 stream                         18866    17.5%      1.29      0.08     15097      4573 
+  zstd -19 stream                        17432    16.2%     13.60      0.10     91648      8669 
+  zstd -1 stream + dict                  19212    17.8%      0.61      0.09      1368      1032 
+  zstd -3 stream + dict                  19135    17.7%      0.62      0.09      3608      2568 
+  zstd -9 stream + dict                  18572    17.2%      1.58      0.09      5528      4616 
+  zstd -19 stream + dict                 17397    16.1%      9.73      0.09     10783      8712 
+  zstd -1 each line alone + dict         51513    47.8%      0.44      0.15        90       136 
+  zstd -3 each line alone + dict         50088    46.4%      0.54      0.15       443       136 
+  zstd -9 each line alone + dict         50890    47.2%      2.62      0.11       378       136 
+  zstd -19 each line alone + dict        49324    45.7%     10.24      0.12       722       136 
+  (dictionary used: 16384 bytes, not counted in the sizes)
+  zstd -19 BULK                           6175   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/Apache_2k.log  (84359 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                     2959     3.5%      0.76      0.60       161       161 
+  zstd -1 stream                         16279    19.3%      0.60      0.09      1337       989 
+  zstd -3 stream                         16248    19.3%      0.60      0.08      3577      2525 
+  zstd -9 stream                         14151    16.8%      1.09      0.07     15097      4573 
+  zstd -19 stream                        13794    16.4%      9.49      0.07     91648      8669 
+  zstd -1 stream + dict                  16272    19.3%      0.59      0.08      1368      1032 
+  zstd -3 stream + dict                  16246    19.3%      0.62      0.08      3608      2568 
+  zstd -9 stream + dict                  14146    16.8%      1.33      0.08      5528      4616 
+  zstd -19 stream + dict                 13802    16.4%      8.15      0.08     10783      8712 
+  zstd -1 each line alone + dict         30717    36.4%      0.34      0.08        89       136 
+  zstd -3 each line alone + dict         30479    36.1%      0.38      0.09       441       136 
+  zstd -9 each line alone + dict         27697    32.8%      1.67      0.07       377       136 
+  zstd -19 each line alone + dict        28381    33.6%      4.56      0.07       719       136 
+  (dictionary used: 16384 bytes, not counted in the sizes)
+  zstd -19 BULK                           3411   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/HDFS_2k.log  (146246 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                    22137    15.1%      2.84      2.72       311       310 
+  zstd -1 stream                         51301    35.1%      0.74      0.11      1337       989 
+  zstd -3 stream                         47840    32.7%      0.84      0.14      3577      2525 
+  zstd -9 stream                         47346    32.4%      2.34      0.13     15097      4573 
+  zstd -19 stream                        40554    27.7%     26.67      0.21     91648      8669 
+  zstd -1 stream + dict                  44739    30.6%      0.80      0.15      1416      1080 
+  zstd -3 stream + dict                  44643    30.5%      1.08      0.18      3656      2616 
+  zstd -9 stream + dict                  44945    30.7%      3.19      0.18      6216      4664 
+  zstd -19 stream + dict                 39657    27.1%     35.16      0.18     12879      8760 
+  zstd -1 each line alone + dict         46457    31.8%      0.51      0.17       176       184 
+  zstd -3 each line alone + dict         45861    31.4%      0.60      0.17       544       184 
+  zstd -9 each line alone + dict         52872    36.2%      3.32      0.15       792       184 
+  zstd -19 each line alone + dict        42082    28.8%     22.48      0.17      1876       184 
+  (dictionary used: 65536 bytes, not counted in the sizes)
+  zstd -19 BULK                          21759   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/OpenSSH_2k.log  (112416 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                     3015     2.7%      0.90      0.72       219       219 
+  zstd -1 stream                         20184    18.0%      0.51      0.07      1337       989 
+  zstd -3 stream                         20105    17.9%      0.59      0.09      3577      2525 
+  zstd -9 stream                         17352    15.4%      1.13      0.07     15097      4573 
+  zstd -19 stream                        15707    14.0%     18.80      0.08     91648      8669 
+  zstd -1 stream + dict                  19472    17.3%      0.58      0.08      1420      1020 
+  zstd -3 stream + dict                  19864    17.7%      0.62      0.09      3020      2556 
+  zstd -9 stream + dict                  16745    14.9%      1.47      0.08      5132      4604 
+  zstd -19 stream + dict                 15927    14.2%      9.61      0.08     10003      8700 
+  zstd -1 each line alone + dict         36431    32.4%      0.38      0.11       110       124 
+  zstd -3 each line alone + dict         36114    32.1%      0.43      0.11       143       124 
+  zstd -9 each line alone + dict         41147    36.6%      1.81      0.08       176       124 
+  zstd -19 each line alone + dict        42784    38.1%     10.39      0.08       326       124 
+  (dictionary used: 4096 bytes, not counted in the sizes)
+  zstd -19 BULK                           4412   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/Zookeeper_2k.log  (139919 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                     7120     5.1%      1.67      1.43       314       312 
+  zstd -1 stream                         26035    18.6%      0.69      0.09      1337       989 
+  zstd -3 stream                         25069    17.9%      0.67      0.11      3577      2525 
+  zstd -9 stream                         20392    14.6%      1.54      0.10     15097      4573 
+  zstd -19 stream                        19648    14.0%     43.78      0.10     91648      8669 
+  zstd -1 stream + dict                  24609    17.6%      0.70      0.11      1368      1032 
+  zstd -3 stream + dict                  24520    17.5%      0.74      0.13      3608      2568 
+  zstd -9 stream + dict                  20302    14.5%      1.79      0.11      5528      4616 
+  zstd -19 stream + dict                 19838    14.2%     22.85      0.11     10783      8712 
+  zstd -1 each line alone + dict         33726    24.1%      0.38      0.11        93       136 
+  zstd -3 each line alone + dict         32568    23.3%      0.42      0.11       447       136 
+  zstd -9 each line alone + dict         32301    23.1%      2.00      0.10       382       136 
+  zstd -19 each line alone + dict        31503    22.5%     14.90      0.11       727       136 
+  (dictionary used: 16384 bytes, not counted in the sizes)
+  zstd -19 BULK                           8130   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/Proxifier_2k.log  (119068 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                    11532     9.7%      2.02      1.80       248       243 
+  zstd -1 stream                         28546    24.0%      0.71      0.10      1337       989 
+  zstd -3 stream                         28006    23.5%      0.70      0.12      3577      2525 
+  zstd -9 stream                         23463    19.7%      1.78      0.11     15097      4573 
+  zstd -19 stream                        23127    19.4%     17.62      0.11     91648      8669 
+  zstd -1 stream + dict                  28877    24.3%      0.73      0.12      1378      1042 
+  zstd -3 stream + dict                  28242    23.7%      0.76      0.13      3618      2578 
+  zstd -9 stream + dict                  23286    19.6%      2.31      0.12      5538      4626 
+  zstd -19 stream + dict                 23111    19.4%     14.31      0.11     10793      8722 
+  zstd -1 each line alone + dict         60841    51.1%      0.52      0.17       100       146 
+  zstd -3 each line alone + dict         56412    47.4%      0.58      0.16       453       146 
+  zstd -9 each line alone + dict         53025    44.5%      2.91      0.13       389       146 
+  zstd -19 each line alone + dict        52639    44.2%      8.71      0.14       732       146 
+  (dictionary used: 26961 bytes, not counted in the sizes)
+  zstd -19 BULK                          11083   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/HPC_2k.log  (79394 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                     8867    11.2%      0.99      0.85       236       236 
+  zstd -1 stream                         26917    33.9%      0.64      0.08      1337       989 
+  zstd -3 stream                         25890    32.6%      0.66      0.09      3577      2525 
+  zstd -9 stream                         26766    33.7%      1.40      0.08     15097      4573 
+  zstd -19 stream                        23889    30.1%      9.38      0.09     91648      8669 
+  zstd -1 stream + dict                  25133    31.7%      0.67      0.10      1400      1064 
+  zstd -3 stream + dict                  25059    31.6%      0.75      0.11      3640      2600 
+  zstd -9 stream + dict                  26084    32.9%      1.84      0.09      6200      4648 
+  zstd -19 stream + dict                 23332    29.4%     10.24      0.09     11839      8744 
+  zstd -1 each line alone + dict         47739    60.1%      0.44      0.15       125       168 
+  zstd -3 each line alone + dict         45717    57.6%      0.49      0.14       479       168 
+  zstd -9 each line alone + dict         47449    59.8%      2.17      0.11       734       168 
+  zstd -19 each line alone + dict        44644    56.2%      6.41      0.10      1271       168 
+  (dictionary used: 49308 bytes, not counted in the sizes)
+  zstd -19 BULK                           8867   (all 1000 lines in one block; BHT has no such mode)
+
+../logs/Mac_2k.log  (160619 raw bytes)
+  one message per line                   bytes   of raw    enc us    dec us    enc KB    dec KB
+  BHT                                    21025    13.1%      3.86      3.25       944       942 
+  zstd -1 stream                         34567    21.5%      0.80      0.15      1337       989 
+  zstd -3 stream                         34646    21.6%      0.80      0.16      3577      2525 
+  zstd -9 stream                         29809    18.6%      2.07      0.15     15097      4573 
+  zstd -19 stream                        28064    17.5%     23.08      0.15     91648      8669 
+  zstd -1 stream + dict                  36025    22.4%      0.83      0.16      1416      1080 
+  zstd -3 stream + dict                  33999    21.2%      0.85      0.17      3656      2616 
+  zstd -9 stream + dict                  29421    18.3%      2.61      0.15      6216      4664 
+  zstd -19 stream + dict                 27973    17.4%     25.92      0.15     12879      8760 
+  zstd -1 each line alone + dict         55664    34.7%      0.52      0.19       156       184 
+  zstd -3 each line alone + dict         51314    31.9%      0.58      0.19       516       184 
+  zstd -9 each line alone + dict         48719    30.3%      3.22      0.17       768       184 
+  zstd -19 each line alone + dict        48651    30.3%     16.76      0.17      1830       184 
+  (dictionary used: 65536 bytes, not counted in the sizes)
+  zstd -19 BULK                          16036   (all 1000 lines in one block; BHT has no such mode)

@@ -1,0 +1,35 @@
+DARK MATTER rebuild: 35 recordings, 46,806 seconds, 8 sensors, 10% of packets lost.
+Fastest change (vmax, in noise units): Accel1 326, Accel2 307, Current 5, Pressure 8, Temp 10, Thermocouple 61, Voltage 5, Flow 266
+
+=== Promise X = 1 x each sensor's noise ===
+way                                                       pkts/hr  bytes/hr guaranteed  wrong range width record ok
+A. every second, guess = last value                         4,048    44,488      79.0%      0      224.0x       yes
+B. every second, smart guess                                4,048    41,258      79.0%      0      224.0x       yes
+C. only on surprise, guess = last value                     3,992    44,113      78.0%      0      221.8x       yes
+D. only on surprise, smart guess (original dark matter)     3,905    40,240      76.4%      0      218.9x       yes
+D+center (send the noise center)                            3,872    39,082      75.8%      0      218.4x       yes
+C+center (hold + noise center)                              3,908    40,382      76.5%      0      219.4x       yes
+C+center, heartbeat 3 s                                     3,910    40,389      76.5%      0      219.5x       yes
+D+center, heartbeat 3 s                                     3,873    39,105      75.8%      0      218.1x       yes
+E. industry send-on-change, no BH safety                    3,536    49,134   (always)  14315   = 30.6% of seconds wrong
+Which sensors made D speak (share of seconds each one broke the promise): Accel1 24.3%, Accel2 39.9%, Current 22.6%, Pressure 40.1%, Temp 25.4%, Thermocouple 46.6%, Voltage 39.2%, Flow 50.5%
+Range after 1 silent second, per sensor (1 + vmax/X, in units of 2X): Accel1 327.0x, Accel2 308.2x, Current 5.8x, Pressure 9.2x, Temp 10.5x, Thermocouple 62.0x, Voltage 5.6x, Flow 267.3x
+
+=== Promise X = 3 x each sensor's noise ===
+way                                                       pkts/hr  bytes/hr guaranteed  wrong range width record ok
+A. every second, guess = last value                         4,048    30,444      79.0%      0       75.3x       yes
+B. every second, smart guess                                4,048    29,247      79.0%      0       75.3x       yes
+C. only on surprise, guess = last value                     2,297    18,185      45.6%      0      131.9x       yes
+D. only on surprise, smart guess (original dark matter)     1,404    10,738      28.2%      0      154.9x       yes
+D+center (send the noise center)                            1,161     8,782      23.5%      0      170.4x       yes
+C+center (hold + noise center)                              1,264     9,581      25.4%      0      166.5x       yes
+C+center, heartbeat 3 s                                     1,891    13,965      39.1%      0       77.0x       yes
+D+center, heartbeat 3 s                                     1,834    13,494      37.9%      0       77.0x       yes
+E. industry send-on-change, no BH safety                    1,178     9,453   (always)  11282   = 24.1% of seconds wrong
+Which sensors made D speak (share of seconds each one broke the promise): Accel1 6.9%, Accel2 10.5%, Current 1.2%, Pressure 3.5%, Temp 2.9%, Thermocouple 9.3%, Voltage 2.0%, Flow 7.5%
+Range after 1 silent second, per sensor (1 + vmax/X, in units of 2X): Accel1 109.7x, Accel2 103.4x, Current 2.6x, Pressure 3.7x, Temp 4.2x, Thermocouple 21.3x, Voltage 2.5x, Flow 89.8x
+
+guaranteed = seconds the receiver KNOWS every reading is within X right now.
+range width = average width of the guaranteed range on unconfirmed seconds, in units of 2X (1.0x = as tight as a confirmed number).
+record ok = after resends, every second of the final record is within X (exact record).
+pkts/bytes per hour include resends. Bytes: 5 B header/counter/CRC + BH node body.

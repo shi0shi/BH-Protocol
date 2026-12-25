@@ -1,0 +1,13 @@
+Raw M13 frame (512 x 512), noise 24. 400 fake faint objects hidden (2 rounds x 200).
+The finder already knew 12 real objects before the fakes were added.
+
+  promise                                        bits/px   S/N 3   S/N 4   S/N 5   S/N 7  S/N 10  false finds
+  uncompressed                                         -      2%      8%     24%     82%     99%          3.0
+  same X everywhere, X = 1/4 noise                  3.83      2%      9%     26%     81%     99%          6.0
+  same X everywhere, X = 1/2 noise                  2.96      2%      6%     25%     78%     99%          3.5
+  same X everywhere, X = 1 x noise                  2.19      2%      6%     11%     59%     99%          1.0
+  tight near known stars (1/4), loose sky (2x)      1.64     25%     49%     62%     90%     99%        401.5
+
+  % = share of the hidden faint objects the finder still found (S/N 3 = barely there, 10 = clear).
+  The loose-sky version also sends a 1-bit-per-16x16-block map of where the tight zones are.
+  (19 s)
