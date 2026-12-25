@@ -1,0 +1,22 @@
+REAL screen recording: 75 screenshots, 1024x768, 5 per second (browser search + typing, image results,
+switching to another window). Grayscale. Raw = 58,982,400 bytes.
+
+BH exact:          612,019 bytes  (96x smaller than raw)  first frame 44,773 B
+BH promise X=4:    389,169 bytes  (152x smaller than raw)
+   blocks after frame 0: same 88.6%  moved 2.9%  flat 5.3%  palette 0.3%  pixels 1.1%  split 1.7%
+
+EXACT (every pixel true)                      bytes   BH is
+PNG, every screenshot on its own          6,354,560   0.10x
+H.264 lossless                              627,147   0.98x
+AV1 screen lossless                         614,540   1.00x
+
+NEVER OFF BY MORE THAN 4                      bytes   BH is
+H.264 (smallest that keeps it)              627,147   0.62x
+AV1 screen (smallest that keeps it)         614,540   0.63x
+
+SQUEEZED TO BH-EXACT SIZE (not exact)         bytes     dB  worst
+H.264                                       590,405   60.1      7
+AV1 screen                                  541,736   55.0     12
+
+BH is: below 1.00x = BH is smaller.  worst = biggest error on any pixel of any frame (0-255).
+(412 s)

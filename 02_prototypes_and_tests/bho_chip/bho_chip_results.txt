@@ -1,0 +1,34 @@
+BHO tiny-chip test, 2026-10-16
+
+lossy = 5% of packets lost + 3% with a flipped bit; lossy_ask = same, but the screen asks for a refresh (back channel)
+
+definition (sent once): 268 bytes
+updates: 600 packets, 6,306 bytes total = 10.5 B/update (0.84 kbit/s); keyframes 24.0 B, other updates 9.8 B
+== link: stream
+packets 600, bytes 6306 (10.5 B/packet), bad CRC 0, sequence gaps 0
+pixels pushed: keyframe/full redraw avg 4282; normal update avg 983, max 9712 (full screen = 57600)
+steps with screen frozen (stale) 0; numbers checked 4200; WRONG NUMBERS SHOWN 0
+PC time per packet (decode + draw into memory): 6.95 microseconds
+== link: lossy
+packets 577, bytes 6086 (10.5 B/packet), bad CRC 19, sequence gaps 235
+pixels pushed: keyframe/full redraw avg 19952; normal update avg 954, max 9712 (full screen = 57600)
+steps with screen frozen (stale) 254; numbers checked 2261; WRONG NUMBERS SHOWN 0
+PC time per packet (decode + draw into memory): 10.61 microseconds
+== link: lossy_ask
+packets 577, bytes 6608 (11.5 B/packet), bad CRC 19, sequence gaps 21
+pixels pushed: keyframe/full redraw avg 13182; normal update avg 945, max 9712 (full screen = 57600)
+steps with screen frozen (stale) 40; numbers checked 3759; WRONG NUMBERS SHOWN 0
+PC time per packet (decode + draw into memory): 10.72 microseconds
+== program size for real chips (clang -Os, decoder only; board supplies 2 tiny screen functions)
+-- bho_pico.o
+.text               3372      0
+.bss                2280      0
+.data                  1      0
+.rodata              319      0
+-- bho_esp32c3.o
+.text                 4128      0
+.rodata                343      0
+.bss                  2256      0
+
+== same panel as video (from the test above):
+  H.264: 369-697 B/update (29.6-55.8 kbit/s) at 37.5-49.2 dB; JPEG per frame: 8.9-17.1 KB/update; BHO: 10.5 B/update, exact

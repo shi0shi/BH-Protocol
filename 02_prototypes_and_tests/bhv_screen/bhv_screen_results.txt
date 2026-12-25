@@ -1,0 +1,21 @@
+BHV screen video: 100 frames, 512x512 grayscale, 10 fps (typing, scrolling, a terminal printing)
+raw = 26,214,400 bytes
+
+BH, promise X=0 (exact): 44,884 bytes  (584x smaller than raw)   keyframe 13,563 B, other frames avg 314 B, worst pixel 0
+BH, promise X=4: 34,757 bytes  (754x smaller than raw)   keyframe 9,765 B, other frames avg 250 B, worst pixel 4
+   8x8 blocks after frame 0: same 81.8%  moved 17.8%  flat 0.0%  palette 0.0%  pixels 0.0%  split 0.4%
+
+EXACT (every pixel true)                         bytes   BH is
+H.264 lossless                                  86,144   0.52x
+AV1 screen mode lossless                       148,100   0.30x
+
+NEVER OFF BY MORE THAN 4 (smallest that keeps it)     bytes   BH is
+H.264                                           86,144   0.40x
+AV1 screen mode                                148,100   0.23x
+
+SQUEEZED TO BH-EXACT SIZE (not exact)            bytes     dB  worst
+H.264                                           44,161   37.3     63
+AV1 screen mode                                 41,635   43.8    141
+
+BH is: below 1.00x = BH is smaller.  worst = biggest error on any pixel of any frame (0-255).
+(270 s)

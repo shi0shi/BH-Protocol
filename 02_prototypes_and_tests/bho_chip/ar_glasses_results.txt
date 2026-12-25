@@ -1,0 +1,13 @@
+Moon-base HUD on smart glasses: 600 updates (10 a second for 60 s)
+
+way                                        bytes/update  BLE pkts @20B  BLE pkts @244B  vs BHO sealed
+bitmap (G1 style, whole 1-bit screen)            9792.0         490.00           51.00         776.5x
+Lua text, every number every time                 254.5          15.00            8.00          20.2x
+Lua text, changed numbers only                    126.0           7.39            4.19          10.0x
+JSON, changed readings only                        33.8           2.33            1.00           2.7x
+BHO (CRC)                                          10.5           1.05            1.00           0.8x
+BHO sealed + hidden (BHK)                          12.6           1.05            1.00           1.0x
+
+(bitmap at 244B column uses Even's real 194-byte picture packets; BHO packets always fit one BLE packet at 244 B; at 20 B, 95% of sealed updates fit in one)
+
+bho_glasses_view.png: the HUD at 576 x 136 in one colour (shown 2x), during the leak

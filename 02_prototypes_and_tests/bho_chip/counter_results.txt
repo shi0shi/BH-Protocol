@@ -1,0 +1,5 @@
+packets sent 1000000, restarts (random power cuts, some mid-save) 656
+COUNTER NUMBERS USED TWICE: 0
+numbers skipped (harmless) 12858 of 1012858 (1.3%)
+most writes to any one EEPROM byte: 180 (rated ~100,000)
+at 4 packets/s nonstop: 3716 saves a day, 58 per EEPROM spot -> about 4.7 years to 100,000

@@ -1,0 +1,10 @@
+Noisy screen video: first 40 frames of the test clip + camera-like noise (+-1.5, up to ~6)
+BH noise meter: about +-1.53 (the noise added was +-1.5)
+
+ promise X   BH center       H.264         AV1   BH vs best rival
+         4     516,373   2,443,022   3,917,075   0.21x
+         6     107,392   1,658,290   3,917,075   0.06x
+         8      75,035   1,374,692   3,917,075   0.05x
+
+Without the 'center of the noise' trick (snap and send), X=8 cost 783,488 B: 10x more.
+Every BH result: no pixel of any frame more than X from the real noisy frame; decoder checked.

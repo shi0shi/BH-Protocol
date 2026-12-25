@@ -1,0 +1,31 @@
+MOVIE (animated film, camera moves and cuts): 96 frames, 352x256, 24 fps, grayscale. Raw 8,650,752 B
+
+ promise X   BH before    BH + FIX       H.264         AV1   BH+FIX vs best rival
+         0   2,172,039   1,906,709   1,679,744   1,772,387   1.14x
+         2           -     868,950   1,534,676   1,772,387   0.57x
+         4     784,411     616,530     709,323   1,772,387   0.87x
+         8           -     379,533     388,559   1,772,387   0.98x
+
+For comparison, NORMAL video quality (no promise; AV1 picks where to be wrong):
+   H.264 at 45 dB: 165,972 B, but worst pixel off by 19
+   H.264 at 50 dB: 489,192 B, but worst pixel off by 7
+   AV1 at 45 dB: 122,189 B, but worst pixel off by 22
+   AV1 at 50 dB: 386,138 B, but worst pixel off by 11
+
+YOUR SCREEN RECORDING (75 screenshots, 1024x768):
+   promise X=0: BH before 612,019 B -> BH + FIX 578,983 B   (best rival keeping that promise: 614,540 B)  = 0.94x
+   promise X=4: BH before 389,169 B -> BH + FIX 366,080 B   (best rival keeping that promise: 614,540 B)  = 0.60x
+
+All BH results checked: every pixel of every frame within X, decoder rebuilds the same frames.
+H.264/AV1 columns = smallest file that keeps every pixel within X.
+(1401 s)
+Noisy screen video: first 40 frames of the test clip + camera-like noise (+-1.5, up to ~6)
+BH noise meter: about +-1.53 (the noise added was +-1.5)
+
+ promise X   BH center       H.264         AV1   BH vs best rival
+         4     516,373   2,443,022   3,917,075   0.21x
+         6     107,392   1,658,290   3,917,075   0.06x
+         8      75,035   1,374,692   3,917,075   0.05x
+
+Without the 'center of the noise' trick (snap and send), X=8 cost 783,488 B: 10x more.
+Every BH result: no pixel of any frame more than X from the real noisy frame; decoder checked.

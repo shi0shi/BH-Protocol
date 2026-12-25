@@ -1,0 +1,13 @@
+Same panel, same 60 s of telemetry, 10 updates per second.
+
+                                     ARINC 661     BHO  BHO sealed
+bytes per update (average)               120.2    10.5        12.5
+  full refresh (every 2 s)               296.0    24.0            
+  normal update                          111.0     9.8            
+kbit/s                                    9.62    0.84        1.00
+
+Bad link (5% lost + 3% corrupted, dropped):
+  ARINC 661: numbers checked 3906, WRONG NUMBERS SHOWN 93 (2.4%) - old values shown as if current, nothing greyed out
+  BHO:       numbers checked 2261, WRONG NUMBERS SHOWN 0 (frozen/greyed instead)
+
+ARINC 661 is 11.5x the bytes of BHO (9.6x sealed BHO), before its network headers.

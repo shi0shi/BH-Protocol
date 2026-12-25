@@ -1,0 +1,28 @@
+=== TEST 1: size (bytes; every message decoded and checked exactly) ===
+Old coders: v4 = word mode in nodes (as before); logs = template mode packed (as before).
+
+set                        raw | v4 nodes  logs pk |  tmpl nd  MERGED nd |  word pk  MERGED pk | merged nd: word/tmpl msgs
+--------------------------------------------------------------------------------------------------------------------------
+8 short messages           359 |      158      292 |      406        158 |      156        156 |           8 / 0          
+8 telemetry messages       301 |      238      286 |      392        238 |      234        229 |           8 / 0          
+Linux cold             107,845 |   97,062    7,159 |   15,240     14,894 |   49,904      7,064 |          30 / 970        
+Linux + profile        107,845 |   97,062    6,706 |   14,752     14,552 |   50,040      6,623 |          23 / 977        
+Apache cold             84,359 |   71,914    3,104 |    9,420      9,352 |   25,676      3,057 |           2 / 998        
+Apache + profile        84,359 |   71,914    2,959 |    9,068      9,068 |   25,697      2,959 |           0 / 1,000      
+HDFS cold              146,246 |  133,338   22,888 |   47,460     47,408 |   79,094     22,877 |           3 / 997        
+HDFS + profile         146,246 |  133,338   22,137 |   47,586     47,554 |   78,955     22,122 |           1 / 999        
+OpenSSH cold           112,416 |  100,888    3,301 |    8,610      8,552 |   55,496      3,269 |           2 / 998        
+OpenSSH + profile      112,416 |  100,888    3,015 |    7,716      7,716 |   55,597      3,015 |           0 / 1,000      
+
+nd = 2-byte nodes (5-bit slots, 3 per node, whole nodes only). pk = packed (arithmetic coder).
+MERGED = per message, the smaller of word mode and template mode. Mode bit rides in the packet header.
+
+=== TEST 2: one flipped bit per message, nothing checking (Linux log, 300 messages, with profile) ===
+nodes   decoder refused it: 150   came out the same:  28   came out WRONG: 122   median damage in a wrong line: 2% (mean 5%)   lines more than half wrong: 4
+packed  decoder refused it:  72   came out the same:  45   came out WRONG: 183   median damage in a wrong line: 3% (mean 8%)   lines more than half wrong: 6
+
+=== TEST 3: Python decode time per line, template mode (Linux, with profile) ===
+nodes         61 microseconds per line
+packed       401 microseconds per line
+
+total time 85 s

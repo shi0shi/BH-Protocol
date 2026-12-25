@@ -1,0 +1,70 @@
+bht_sms_test.py - BHT on real text messages, one message at a time.
+
+DATA: SMS Spam Collection (Almeida, Gomez Hidalgo & Yamakami, 2011; UCI). Only the 4,827 "ham" messages
+(real people texting, mostly Singapore and UK, slang like "u", "lar", "wat"). Spam is left out.
+Messages 1-2,400 = TRAINING (only used by the "warm" methods to learn), 2,401-4,827 = TEST.
+Every number below is from the TEST messages only.
+
+EACH MESSAGE IS SENT ON ITS OWN (like a text). Two groups:
+
+COLD - nothing learned from this person's or anyone's texts; only a built-in library:
+  UTF-8             plain text bytes
+  GSM 7-bit         the real SMS standard (160 letters in 140 bytes; any emoji/odd letter -> UCS-2, 2 B/letter)
+  deflate           zip-style, each message alone
+  zstd -19          each message alone (magicless frame, no checksum: the smallest zstd can go)
+  Brotli -q11       each message alone; has a built-in 120 KB English/web dictionary (closest rival to BHT v4)
+  BHT v4 nodes      bht_codec.py: 32,768-word dictionary, prefixes, suffixes, chunks; 2-byte nodes
+WARM - allowed to learn from the 2,400 training messages and/or from the conversation so far:
+  zstd + dictionary         dictionary trained on the training texts (best-known trick for short messages)
+  WebSocket deflate stream  permessage-deflate: one long session, keeps history (starts empty at test start)
+  zstd stream               one long session, warm context, flushed every message (starts empty at test start)
+  BHT stream cold           bht_logs.py coder (templates, word memory, arithmetic coder), learns as it goes
+  BHT stream + profile      same coder, but both sides first load a profile learned from the training texts
+  BHT stream + safe profile profile with the remembered words wiped (only odds and templates kept)
+
+Every BHT message is decoded back and checked to be exactly the original.
+
+PREDICTIONS (written before running):
+  Q1. Cold: BHT v4 beats deflate and zstd per message (they have no built-in dictionary).
+  Q2. Cold: BHT v4 vs Brotli is close (both lean on an English dictionary). Unknown who wins.
+  Q3. Cold: BHT v4 does NOT beat GSM 7-bit by much on slang-heavy texts (slang isn't in the dictionary).
+  Q4. Warm: BHT stream + profile beats zstd + dictionary.
+
+TEST: 2,427 messages, 172,564 bytes of UTF-8, average 71.1 bytes (median 52). Ran in 20 s.
+
+COLD (each message alone, built-in library only)
+Method                         avg B/msg  vs UTF-8   vs GSM  first 50  SMS parts
+UTF-8                               71.1     1.00x    1.10x      68.9      2,747
+GSM 7-bit (real SMS)                64.7     0.91x    1.00x      63.3      2,596
+deflate, alone                      61.3     0.86x    0.95x      60.6      2,491
+zstd -19, alone                     63.5     0.89x    0.98x      62.5      2,495
+Brotli -q11, alone                  59.8     0.84x    0.92x      59.2      2,468
+BHT v4 nodes, alone                 42.4     0.60x    0.66x      40.0      2,488
+
+WARM (learned from training texts and/or the conversation so far)
+Method                         avg B/msg  vs UTF-8   vs GSM  first 50  SMS parts
+zstd + 16 KB dictionary             47.1     0.66x    0.73x      45.7      2,452
+WebSocket deflate stream            40.4     0.57x    0.62x      50.7      2,459
+zstd stream (warm)                  43.0     0.61x    0.66x      57.3      2,455
+BHT stream, cold                    34.1     0.48x    0.53x      41.5      2,445
+BHT stream + profile                31.3     0.44x    0.48x      27.3      2,437
+BHT stream + safe profile           31.3     0.44x    0.48x      28.1      2,437
+
+vs = size compared with that format (lower is better). 'first 50' = average bytes over the first 50
+test messages (a conversation just starting). SMS parts = how many SMS it takes to send all test
+messages (GSM: 160 letters per SMS; binary methods: 140 bytes per SMS, 134 when split).
+
+Message by message, BHT v4 vs Brotli: BHT smaller 95%, tie 1%, Brotli smaller 5%
+Message by message, BHT v4 vs GSM 7-bit: BHT smaller 95%, tie 1%, GSM smaller 5%
+
+Average bytes by message length:
+    0-30   chars ( 436 msgs):  GSM 7-bit 20.4  Brotli -q11 26.4  BHT v4 nodes 14.4  zstd + 16 KB dictionary 23.5  BHT stream + profile 11.4
+   30-80   chars (1237 msgs):  GSM 7-bit 43.9  Brotli -q11 49.1  BHT v4 nodes 28.8  zstd + 16 KB dictionary 37.4  BHT stream + profile 23.2
+   80-160  chars ( 637 msgs):  GSM 7-bit 108.8  Brotli -q11 88.5  BHT v4 nodes 70.7  zstd + 16 KB dictionary 69.0  BHT stream + profile 50.4
+  160-     chars ( 117 msgs):  GSM 7-bit 210.1  Brotli -q11 140.9  BHT v4 nodes 137.1  zstd + 16 KB dictionary 117.3  BHT stream + profile 87.2
+
+PREDICTIONS
+Q1 BHT v4 beats deflate and zstd per message: PASS
+Q2 BHT v4 vs Brotli is close: BHT is 0.71x Brotli's size (NOT close)
+Q3 BHT v4 not much better than GSM 7-bit (within 10%): FAIL (BHT 0.66x GSM)
+Q4 BHT stream + profile beats zstd + dictionary: PASS (0.66x)

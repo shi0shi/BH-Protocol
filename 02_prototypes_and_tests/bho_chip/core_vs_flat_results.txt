@@ -1,0 +1,96 @@
+core_vs_flat_test.py - does the information-gravity layout (core + changes) earn its keep?
+
+Same moon-base panel telemetry as bho_chip/make_stream.py (7 channels, 600 updates = 60 s at 10/s),
+same BH 5-bit slot packing, same 2-byte header + CRC-16 on every packet. Only the LAYOUT changes.
+
+LAYOUTS  (every "+ seq" layout gets the same tools: sequence numbers, and a reading turns grey the
+          moment its packet is missed; it turns live again only when the screen can PROVE it is right)
+  A. Flat + seq            every packet carries every channel's full value. Heals on the next packet.
+  D. Send-on-change + seq  changed channels sent as full values. After a loss, each channel stays grey
+                           until that channel's own next value arrives.
+  C. Changes only + seq    one core at the start, then only changes. After a loss: grey for good.
+  E. Core + changes + seq  BHO as built: core (keyframe) every 20 packets, changes in between.
+  F. E + ask               same, but the screen asks for a core right away (back channel).
+  Naive references (no seq, no grey, the screen just shows whatever it has):
+  B. Changes only, naive
+  D0. Send-on-change, naive (the usual industry way)
+
+SCORE, every channel, every update (0.1 s):
+  right   shown live and exactly correct
+  grey    screen knows it might be stale and shows it grey
+  WRONG   shown live but wrong (the dangerous one)
+
+PREDICTION (from the gravity model) - written BEFORE running, so it can fail:
+  P1. On the structured panel data, E is at least 2x smaller than A and still 0 WRONG.
+  P2. Naive layouts with no core (B, D0) show WRONG values once packets are lost.
+  P3. On pure noise data (every value random each update), core + changes saves nothing:
+      E is NOT smaller than A by more than 10%. "You can't compress noise."
+  P4. With a back channel, the core layout (F) keeps nearly all of flat's right-%:
+      within 5 points of A at 10% loss, while staying at least 2x smaller.
+If any of P1-P4 fails, the gravity layout is not doing what the theory says.
+
+STRUCTURED: moon-base panel (simulated telemetry)  |  0% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                24.0    100.0      0.0     0.00
+D.  Send-on-change + seq                      16.1    100.0      0.0     0.00
+C.  Changes only + seq (no core)              10.0    100.0      0.0     0.00
+E.  Core + changes + seq (BHO)                10.5    100.0      0.0     0.00
+F.  Core + changes + seq + ask                10.5    100.0      0.0     0.00
+B.  naive: changes only                       10.0    100.0      0.0     0.00
+D0. naive: send-on-change (industry)          16.1    100.0      0.0     0.00
+
+STRUCTURED: moon-base panel (simulated telemetry)  |  5% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                24.0     95.2      4.8     0.00
+D.  Send-on-change + seq                      16.1     77.6     22.4     0.00
+C.  Changes only + seq (no core)              10.0      3.3     96.7     0.00
+E.  Core + changes + seq (BHO)                10.5     61.7     38.3     0.00
+F.  Core + changes + seq + ask                11.2     91.0      9.0     0.00
+B.  naive: changes only                       10.0     25.7      0.0    74.30
+D0. naive: send-on-change (industry)          16.1     94.8      0.0     5.21
+
+STRUCTURED: moon-base panel (simulated telemetry)  |  10% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                24.0     90.1      9.9     0.00
+D.  Send-on-change + seq                      16.1     68.3     31.7     0.00
+C.  Changes only + seq (no core)              10.0      2.1     97.9     0.00
+E.  Core + changes + seq (BHO)                10.5     39.9     60.1     0.00
+F.  Core + changes + seq + ask                11.8     82.5     17.5     0.00
+B.  naive: changes only                       10.0     21.0      0.0    78.97
+D0. naive: send-on-change (industry)          16.1     90.6      0.0     9.45
+
+STRUCTURED: moon-base panel (simulated telemetry)  |  20% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                24.0     80.0     20.0     0.00
+D.  Send-on-change + seq                      16.1     54.5     45.5     0.00
+C.  Changes only + seq (no core)              10.0      1.0     99.0     0.00
+E.  Core + changes + seq (BHO)                10.5     19.8     80.2     0.00
+F.  Core + changes + seq + ask                13.2     67.9     32.1     0.00
+B.  naive: changes only                       10.0     17.9      0.0    82.07
+D0. naive: send-on-change (industry)          16.1     81.8      0.0    18.15
+
+NOISE: every value random every update  |  0% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                23.4    100.0      0.0     0.00
+D.  Send-on-change + seq                      28.6    100.0      0.0     0.00
+C.  Changes only + seq (no core)              25.5    100.0      0.0     0.00
+E.  Core + changes + seq (BHO)                25.4    100.0      0.0     0.00
+F.  Core + changes + seq + ask                25.4    100.0      0.0     0.00
+B.  naive: changes only                       25.5    100.0      0.0     0.00
+D0. naive: send-on-change (industry)          28.6    100.0      0.0     0.00
+
+NOISE: every value random every update  |  10% packets lost  |  20 runs averaged
+Layout                                    B/update  right %   grey %  WRONG %
+A.  Flat + seq                                23.4     90.1      9.9     0.00
+D.  Send-on-change + seq                      28.6     90.1      9.9     0.00
+C.  Changes only + seq (no core)              25.5      2.1     97.9     0.00
+E.  Core + changes + seq (BHO)                25.4     39.9     60.1     0.00
+F.  Core + changes + seq + ask                25.2     82.5     17.5     0.00
+B.  naive: changes only                       25.5      2.2      0.0    97.80
+D0. naive: send-on-change (industry)          28.6     90.1      0.0     9.87
+
+VERDICT
+P1 core+changes >= 2x smaller than flat AND 0 wrong (panel, 10% loss): PASS  (flat 24.0 B vs core 10.5 B = 2.28x; wrong 0.00%)
+P2 no-core layouts show wrong values after loss: PASS  (B wrong 79.0%, D0 wrong 9.4%)
+P4 with ask, core keeps flat's right-% within 5 points, >= 2x smaller: FAIL  (right: flat 90.1% vs F 82.5%; size 2.03x smaller)
+P3 on noise, core+changes saves nothing (within 10% of flat): PASS  (flat 23.4 B vs core 25.4 B)
