@@ -4,7 +4,7 @@ A few months of experiments by **Shio**: tiny command and sensor packets, text, 
 
 > **Never show a wrong value. If you aren't sure, say so.**
 
-I got bored on my shift and made my own conlang then was like fuck it lets make a protocol with shapes so i did but im uneducated so ai helped a lot no other eyes have been on this so be kind and also yay lets have FUN!!
+This is a hobby project, not a product or a standard. It was built with heavy AI help (Claude wrote most of the code and tests, Gemini was used for ideas), and **no outside engineer has checked it**. Poke it, break it, tell me what already does it better.
 
 ## Start here
 | You want | Go to |
@@ -36,10 +36,5 @@ Test photos, video clips and third-party datasets are left out, so some benchmar
 
 **Do not use this for anything where safety or security matters.** The encryption and seal code is homemade and unreviewed.
 
-## license
-**The Unlicense** (public domain). Do whatever you want with it, zero strings attached. Honor system only: if you actually turn this into something cool, throw a shout-out to `shi0shi` (the original senpai / kami).
-
-## Contact
-Discord: `shi0shi`
-
-hit me up if you wanna talk about this, talk about literally anything else, or just come hate on me. i'm open to all of it :D
+## Using it
+Public domain under the [Unlicense](LICENSE). Use it for anything. No credit required, though a tag would be nice ;P

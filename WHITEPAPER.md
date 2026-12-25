@@ -22,7 +22,7 @@ In the newer formats a slot is mostly a small number: 0-30 fits in one slot, and
 |---|---|---|
 | BHE | Commands | A shared library of commands; arguments packed into slots. Latest variant `leanc` adds a 1-slot count (`08_bhe_audit/bhe_lean_test.py`) |
 | BHO | Sensor readings | Keyframes plus changes from a prediction. Runs on an Arduino Uno (`02_prototypes_and_tests/bh_uno/bh_uno/bh_mini.h`) |
-| BHT-P | Text | An arithmetic coder driven by a predictor; a good guess costs almost nothing |
+| BHT / BHT-P | Logs / short messages | An arithmetic coder driven by a predictor; a good guess costs almost nothing |
 | BHI / BHV | Pictures / video | A lossy base plus fix-ups so that no sample is more than X away from the original |
 | BHK | Protection | Counter, seal and optional encryption. Experimental, do not rely on it |
 
@@ -56,4 +56,4 @@ Delta and predictive coding, arithmetic coding, shared dictionaries, CRCs, seque
 - Picture and video results come from a handful of images and two phone clips.
 
 ## 8. Open questions
-Does the never-wrong layer solve a real problem that existing link protocols don't? Does BHT-P hold up against log-specific compressors? How does `.bhi` do against JPEG-LS and JPEG XL? If you know, open an issue.
+Does the never-wrong layer solve a real problem that existing link protocols don't? Does BHT hold up against log-specific compressors? How does `.bhi` do against JPEG-LS and JPEG XL? If you know, open an issue.
