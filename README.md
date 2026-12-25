@@ -1,40 +1,28 @@
-# Black Hole (BH): a compression sandbox
+# Black Hole (BH)
 
-A few months of experiments by **Shio**: tiny command and sensor packets, text, pictures, video, and one stubborn rule:
+Got bored on shift, made a geometric conlang, and thought "fuck it, let's build a protocol out of shapes." Ended up with a few months of experiments covering tiny command/sensor packets, text logs, pictures, and video, all built around one rule:
 
-> **Never show a wrong value. If you aren't sure, say so.**
+**Never show a wrong value. If you aren't sure, say so.**
 
-This is a hobby project, not a product or a standard. It was built with heavy AI help (Claude wrote most of the code and tests, Gemini was used for ideas), and **no outside engineer has checked it**. Poke it, break it, tell me what already does it better.
+## What's inside
+- 16-bit nodes: `STACK` (three 5-bit slots, 31 = escape) + `BUBBLE` (7-bit X, 8-bit Y)
+- `BHO` (sensors/telemetry + Arduino Uno code), `BHT` (logs), `BHT-P` (short text/SMS), `BHI`/`BHV` (bounded-error images/video), `BHE` (`leanc` commands)
+- Counters + CRC-16 + refuse/freeze/range instead of guessing on bad packets
 
-## Start here
-| You want | Go to |
-|---|---|
-| How it works, in one sitting | [WHITEPAPER.md](WHITEPAPER.md) |
-| Numbers, including where it loses | [RESULTS.md](RESULTS.md) |
-| The story: what was tried, what flopped, what's next | [NOTES.md](NOTES.md) |
+## Numbers (including where it loses)
+- **Log lines, one at a time (BHT, C vs C):** `0.19x-0.75x` the size of the best one-line `zstd` setup tested, smaller on all 8 logs, including 4 it wasn't developed on.
+- **The catch with logs:** about `9-22x` slower than `zstd` to decode, uses `161-944 KB` of memory per side (too big for tiny chips), and if you batch the lines, `zstd` wins 4 logs, BHT wins 3, 1 tie. Log-specific tools not tested yet.
+- **SMS (UCI dataset, BHT-P):** `2.22 bits/letter` streamed with a learned profile (`2.36` with each message on its own) vs uncompressed GSM 7-bit's `7.28`.
+- **Pictures (`.bhi`, hard per-pixel ±X limit):** JPEG needed `2.2-4.3x` and AVIF `1.7-2.8x` the bytes for the same limit (JPEG-LS/JXL not tested yet).
+- **Where it loses:** CCSDS 121 is about `2x` smaller on NASA SMAP space telemetry. Plain varints beat `BHE leanc` on ops and big numbers. The crypto (`BHK`) is unreviewed, so don't use it for anything real.
 
-## Folders
-| Folder | Inside |
-|---|---|
-| `01_vocabulary`, `01_early_code` | The original shape language and first scripts |
-| `02_prototypes_and_tests` | The lab drawer: Arduino Uno code (`bh_uno`), fan telemetry (`bh_fan`), phone swarm, many experiments |
-| `04_bh_v2_code` | `.bhi` pictures, `.bhv` video, browser viewer, `bh_os` setup |
-| `05_bht_text_model` | BHT-P, the text compressor with a predictor |
-| `08_bhe_audit` | Command packets (BHE), fair comparisons, Reed-Solomon, fuzz tests |
+## Read more
+- [WHITEPAPER.md](WHITEPAPER.md): how it works
+- [RESULTS.md](RESULTS.md): the full numbers
+- [NOTES.md](NOTES.md): what was tried, what flopped, what's next
 
-Folder numbers have gaps on purpose. The names are kept so scripts can still find each other.
+## Caveat
+I'm self-taught and leaned heavily on AI for both code and tests. I've rerun some of them on my own PC, and someone on Discord already caught a `ctypes` problem (thank you!), but nobody has properly audited it. Public domain (The Unlicense): rip it apart, rerun the tests, tell me where it breaks, or just come hang out.
 
-## Quick start
-Needs Python 3, numpy and gcc. Some scripts need more (Pillow, ffmpeg, pyserial).
-```
-cd 04_bh_v2_code && python selftest.py      # pictures, video, model file
-cd 08_bhe_audit  && python bhe_ref.py       # command packet round trips and refusals
-```
-
-## Not included
-Test photos, video clips and third-party datasets are left out, so some benchmarks need you to add your own files. The SMS text test uses the public *SMS Spam Collection* (UCI). Telemetry tests use NASA SMAP and SKAB pump data.
-
-**Do not use this for anything where safety or security matters.** The encryption and seal code is homemade and unreviewed.
-
-## Using it
-Public domain under the [Unlicense](LICENSE). Use it for anything. No credit required, though a tag would be nice ;P
+Repo: https://github.com/shi0shi/BH-Protocol
+Discord: `shi0shi` (open to feedback, roasting, or literally anything)
