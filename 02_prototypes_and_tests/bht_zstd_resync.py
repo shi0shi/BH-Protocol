@@ -10,7 +10,7 @@ PART 1  Size, one message per log line. Lines 1-1000 of each log are "history" (
           zstd stream + dictionary
           deflate stream (WebSocket permessage-deflate, minus its 4-byte trailer per message)
           BHT stream (cold), BHT stream + profile
-        zstd built from the official source (v1.6.0), called directly, level 19, no checksum/dict-ID.
+        zstd through the Python "zstandard" package, level 19, no checksum/dict-ID.
 
 PART 2  Freeze and resync. BHT (like any stream compressor) remembers earlier messages, so a lost
         message knocks the receiver out of step. Link: 5% of messages lost, 3% corrupted.
@@ -23,86 +23,39 @@ PART 2  Freeze and resync. BHT (like any stream compressor) remembers earlier me
 Run: python3 bht_zstd_resync.py
 """
 import copy
-import ctypes
 import zlib
 
 import numpy as np
+import zstandard
 
 from bht_logs import BHT
 from bhg_v3_photo import Coder
 
-Z = ctypes.CDLL("/home/claude/zstd_build/src/lib/libzstd.so")
-Z.ZSTD_createCCtx.restype = ctypes.c_void_p
-Z.ZSTD_createDCtx.restype = ctypes.c_void_p
-Z.ZSTD_compress2.restype = ctypes.c_size_t
-Z.ZSTD_compress2.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t]
-Z.ZSTD_CCtx_setParameter.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
-Z.ZSTD_CCtx_loadDictionary.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
-Z.ZSTD_DCtx_loadDictionary.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
-Z.ZSTD_isError.argtypes = [ctypes.c_size_t]
-Z.ZDICT_trainFromBuffer.restype = ctypes.c_size_t
-Z.ZDICT_trainFromBuffer.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p,
-                                    ctypes.POINTER(ctypes.c_size_t), ctypes.c_uint]
-
-class Buf(ctypes.Structure):
-    _fields_ = [("ptr", ctypes.c_void_p), ("size", ctypes.c_size_t), ("pos", ctypes.c_size_t)]
-
-Z.ZSTD_compressStream2.restype = ctypes.c_size_t
-Z.ZSTD_compressStream2.argtypes = [ctypes.c_void_p, ctypes.POINTER(Buf), ctypes.POINTER(Buf), ctypes.c_int]
-Z.ZSTD_decompressStream.restype = ctypes.c_size_t
-Z.ZSTD_decompressStream.argtypes = [ctypes.c_void_p, ctypes.POINTER(Buf), ctypes.POINTER(Buf)]
-LEVEL, C_LEVEL, C_CHECKSUM, C_CONTENT, C_DICTID = 19, 100, 201, 200, 202
+# Needs: python -m pip install zstandard
+LEVEL = 19
 
 def cctx(dictionary=None):
-    c = Z.ZSTD_createCCtx()
-    for p, v in ((C_LEVEL, LEVEL), (C_CHECKSUM, 0), (C_CONTENT, 0), (C_DICTID, 0)):
-        Z.ZSTD_CCtx_setParameter(c, p, v)
-    if dictionary:
-        Z.ZSTD_CCtx_loadDictionary(c, dictionary, len(dictionary))
-    return c
+    d = zstandard.ZstdCompressionDict(dictionary) if dictionary else None
+    return zstandard.ZstdCompressor(level=LEVEL, dict_data=d, write_checksum=False,
+                                    write_content_size=False, write_dict_id=False)
 
 def train(samples, size):
-    data = b"".join(samples)
-    sizes = (ctypes.c_size_t * len(samples))(*[len(s) for s in samples])
-    out = ctypes.create_string_buffer(size)
-    n = Z.ZDICT_trainFromBuffer(out, size, data, sizes, len(samples))
-    assert not Z.ZSTD_isError(n), "dictionary training failed"
-    return out.raw[:n]
+    return zstandard.train_dictionary(size, samples).as_bytes()
 
 def zstd_each(msgs, dictionary=None):
-    c, total = cctx(dictionary), 0
-    dst = ctypes.create_string_buffer(65536)
-    for m in msgs:
-        if dictionary:
-            Z.ZSTD_CCtx_loadDictionary(c, dictionary, len(dictionary))
-        n = Z.ZSTD_compress2(c, dst, 65536, m, len(m))
-        assert not Z.ZSTD_isError(n)
-        total += n
-    return total
+    c = cctx(dictionary)
+    return sum(len(c.compress(m)) for m in msgs)
 
 def zstd_stream(msgs, dictionary=None, check=True):
-    c = cctx(dictionary)
-    d = Z.ZSTD_createDCtx()
-    if dictionary:
-        Z.ZSTD_DCtx_loadDictionary(d, dictionary, len(dictionary))
-    dst = ctypes.create_string_buffer(65536)
-    back = ctypes.create_string_buffer(65536)
+    enc = cctx(dictionary).compressobj()
+    d = zstandard.ZstdCompressionDict(dictionary) if dictionary else None
+    dec = zstandard.ZstdDecompressor(dict_data=d).decompressobj()
     total = 0
     for m in msgs:
-        src = ctypes.create_string_buffer(m, len(m))
-        inb, outb = Buf(ctypes.cast(src, ctypes.c_void_p), len(m), 0), Buf(ctypes.cast(dst, ctypes.c_void_p), 65536, 0)
-        while True:
-            r = Z.ZSTD_compressStream2(c, ctypes.byref(outb), ctypes.byref(inb), 1)   # flush per message
-            assert not Z.ZSTD_isError(r)
-            if r == 0:
-                break
-        total += outb.pos
-        if check:                                       # the receiver gets exactly this message back
-            got = dst.raw[:outb.pos]
-            i2, o2 = Buf(ctypes.cast(ctypes.create_string_buffer(got, len(got)), ctypes.c_void_p), len(got), 0), \
-                Buf(ctypes.cast(back, ctypes.c_void_p), 65536, 0)
-            Z.ZSTD_decompressStream(d, ctypes.byref(o2), ctypes.byref(i2))
-            assert back.raw[:o2.pos] == m, "zstd stream round trip failed"
+        out = enc.compress(m) + enc.flush(zstandard.COMPRESSOBJ_FLUSH_BLOCK)   # flush per message
+        total += len(out)
+        if check:
+            assert dec.decompress(out) == m, "zstd stream round trip failed"
     return total
 
 def deflate_stream(msgs):
